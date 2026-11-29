@@ -34,25 +34,10 @@
 "headline": "UTAH PAPER: NEWS, SPORTS, FAITH ALL IN ONE...",
 "title": "Utah News, Sports, Religion & Entertainment"
 },
-"064a2012cc": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "HUSBAND WHO DRUGGED, RAPED WIFE FOR 20 YEARS: 'GUILT AND SHAME'...",
-"title": "Husband who admitted drugging and raping his wife over 20 years told jurors he feels 'guilt and shame for the pain I've caused'"
-},
-"08aa7bfbfe": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "TRUMP TO DEPORTEES: HAPPY HOLIDAYS FROM 'FARAWAY LANDS'...",
-"title": "Trump wishes 'murderers and drug dealers' a happy holiday from 'Faraway Lands' in wild Thanksgiving tirade"
-},
 "093ee148d6": {
 "at": "2026-11-28T17:45:25+00:00",
 "headline": "REAL SALT LAKE'S SEASON ENDS WITH A THUD...",
 "title": "Real Salt Lake\u2019s season ends with a thud. Was it ultimately a failure?"
-},
-"0949b1a41c": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "CLAUDE NOW TURNS ARTIFACTS INTO APPS...",
-"title": "Anthropic's Claude now lets you turn artifacts into apps"
 },
 "096da7fed2": {
 "at": "2026-11-28T17:45:25+00:00",
@@ -64,11 +49,6 @@
 "headline": "GIROUX LIGHTS THE LAMP...",
 "title": "Claude Giroux lights the lamp"
 },
-"0a7378cae5": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "UTAH CHRISTKINDLMARKT TACKLES PARKING LINES...",
-"title": "Utah\u2019s massive Christkindlmarkt aims to drop one tradition: The long lines for parking"
-},
 "0c418c3c2e": {
 "at": "2026-11-27T01:54:06+00:00",
 "headline": "FATHER, SON SCAM IRS FOR $46M -- SON RAPPED ABOUT IT...",
@@ -79,10 +59,20 @@
 "headline": "OPENAI TURNS TABLES ON APPLE WITH OWN THEFT CLAIM...",
 "title": "OpenAI Turns the Tables on Apple With Its Own Trade-Secret Theft Claims"
 },
+"11edb22b39": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "CANADA SHUTS DOWN REMOTE BORDER CROSSING PROGRAM...",
+"title": "Canada makes dramatic change to border crossing rules in rural, scenic areas that will affect thousands of Americans"
+},
 "13752e1869": {
 "at": "2026-11-29T07:53:44+00:00",
 "headline": "OPENAI, CISCO UNVEIL 'SHIRUDO' AI SECURITY TOOL...",
 "title": "OpenAI and Cisco Introduce Shirudo for AI Security"
+},
+"16844bd634": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "13 YEARS LATER, 'GTA VI' HAS UTAH JAZZ HOOKED...",
+"title": "After 13 long years, \u2018Grand Theft Auto VI\u2019 is living up to the hype for Utah Jazz players"
 },
 "172f44cce2": {
 "at": "2026-11-28T17:45:25+00:00",
@@ -179,6 +169,11 @@
 "headline": "MOD CALLS UP RESERVISTS -- SHORT ON RIFLES...",
 "title": "Don't panic... but the MoD is 'short of rifles': Veterans unlikely to be given weapons despite being told to prepare to return to service"
 },
+"3041df9dfe": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "CHATGPT FOR ALL: A SUBSTACK ON LIVING WITH AI...",
+"title": "ChatGPT for All (@chatgptforall)"
+},
 "30cdfc36e5": {
 "at": "2026-11-28T08:21:25+00:00",
 "headline": "OPENAI COUNTERSUES APPLE...",
@@ -219,11 +214,6 @@
 "headline": "CLAUDE CODE RUNS 7 HOURS, WRITES 45,000 LINES...",
 "title": "Andrej Karpathy let Claude Code run for 7 hours. It wrote 45,000 lines of code and skipped a few states."
 },
-"3ceb261bc4": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "ANTHROPIC FOUNDERS CASH OUT $1.96B IN IPO...",
-"title": "Anthropic founders sold $1.96B worth of shares in IPO"
-},
 "3e202eccc8": {
 "at": "2026-11-28T23:56:00+00:00",
 "headline": "W.VA. MAN ACCUSED OF KILLING EX'S MOM, GRANDPARENTS...",
@@ -233,11 +223,6 @@
 "at": "2026-11-28T08:21:25+00:00",
 "headline": "ANTHROPIC: WE DIDN'T TRAIN CLAUDE TO SABOTAGE YOU...",
 "title": "Anthropic Denies Training Claude to Sabotage Users\u2019 Work"
-},
-"403cbdf803": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "KUSHNER: PUTIN A 'GRANDMASTER OF POLITICS'...",
-"title": "Jared Kushner is condemned for hailing Putin as 'a grandmaster of politics who wants peace' and praising him for 'agreeing not to use nuclear weapons'"
 },
 "42e3dfc7db": {
 "at": "2026-11-28T17:45:25+00:00",
@@ -264,6 +249,11 @@
 "headline": "REPORT: CLAUDE BEATS CHATGPT ON DEAL TRACKING...",
 "title": "I asked ChatGPT and Claude to build me a Cyber Monday deal tracker \u2014 and there\u2019s a clear winner"
 },
+"5111d99d9c": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "'ANTI-FASCIST' RIOTERS TORCH BINS AT FRENCH FEAST...",
+"title": "'Anti-fascist' protesters try to block French feast celebrating traditional cuisine"
+},
 "5186bb217e": {
 "at": "2026-11-29T07:53:44+00:00",
 "headline": "BLACK FRIDAY ONLINE SALES HIT $13.1 BILLION...",
@@ -279,10 +269,15 @@
 "headline": "UTAH ROLLS TO 12-0, SCORES 52...",
 "title": "Heisman chants, 52 points and a 12-0 season: 3 takeaways from Utah football\u2019s blowout win over West Virginia"
 },
-"56eb4e06f2": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "OPENAI FIXES BILLING BUG, VOWS NEXT ONE 40% WORSE...",
-"title": "OpenAI Fixes ChatGPT Billing Error, Promises to Make it 40% Worse"
+"570b221e6e": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "I GAVE CLAUDE MY FITBIT DATA -- IT FIGURED OUT SOMETHING I NEVER SAID...",
+"title": "I gave Claude access to my Fitbit data, and it figured out something I never told it"
+},
+"5766709e7b": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "AI HEDGE FUND BLOWS $49,315 A DAY ON CLAUDE -- STILL LOSES 65%...",
+"title": "AI-Driven Hedge Fund Spends $49,315 a Day On Claude \u2014 and Still Lost 65% Last Quarter"
 },
 "5949847a52": {
 "at": "2026-11-29T07:53:44+00:00",
@@ -293,6 +288,11 @@
 "at": "2026-11-27T23:41:03+00:00",
 "headline": "CAPTAIN TOM CHARITY TO CLOSE AFTER SCANDAL...",
 "title": "Captain Tom charity set to close down after years of controversy involving hero fundraiser's daughter Hannah Ingram-Moore"
+},
+"5c6945448b": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "SHOPPING WITH AN AI AGENT THIS CYBER MONDAY? READ THIS FIRST...",
+"title": "Using Muse, ChatGPT's dots or Grok Bot on Cyber Monday? How to let an AI agent shop without getting burned"
 },
 "5c8fb086ef": {
 "at": "2026-11-28T17:45:25+00:00",
@@ -349,11 +349,6 @@
 "headline": "ANTI-BIAS CHARITY: FREE FOR STATE KIDS, \u00a3450 FOR PRIVATE ONES...",
 "title": "Anti-bias charity runs free lessons for state pupils - but charges private schools \u00a3450 per day of workshops"
 },
-"65d9b9c377": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "CHATGPT QUOTING TOOL HITS INSURANCE AGENTS...",
-"title": "MGT brings ChatGPT quoting to independent agents"
-},
 "670bc6872e": {
 "at": "2026-11-27T01:54:06+00:00",
 "headline": "RUNAWAY FLAMINGO HITS GAS STATION, FOUND SAFE...",
@@ -363,6 +358,11 @@
 "at": "2026-11-27T01:54:06+00:00",
 "headline": "PUB MANAGER STABBED TO DEATH AT GERMAN TRAIN STATION...",
 "title": "British pub manager, 31, died after being stabbed in the chest 'by a homeless man' at a German train station, inquest hears"
+},
+"6ac5bd0700": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "MEET THE UTAH ARTIST BEHIND THE BESTSELLERS...",
+"title": "This Utah artist helps bestselling authors become bestsellers"
 },
 "6ad4e05e6e": {
 "at": "2026-11-27T01:54:06+00:00",
@@ -389,20 +389,15 @@
 "headline": "BYU ROUTS CINCINNATI 42-10, MAKES PLAYOFF CASE...",
 "title": "\u2018They absolutely belong\u2019: No. 10 BYU makes its playoff case with 42-10 rout of Cincinnati"
 },
+"6de02d3d24": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "ANTHROPIC STOCK AT $91.88 AS MUSK EYES MORE SPACEX COMPUTE...",
+"title": "Anthropic Stock Closes at $91.88 as Musk Says Anthropic May Want More SpaceX Compute"
+},
 "6fdde835f3": {
 "at": "2026-11-28T17:45:25+00:00",
 "headline": "CHATGPT ADS OPEN ACCOUNTS TO PARTNER APPS BY DEFAULT...",
 "title": "ChatGPT Ads Opens Accounts to Partner Apps by Default"
-},
-"70eb62be84": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "TAYLOR FRANKIE PAUL: 'HE IS MINE'...",
-"title": "SLOMW's Taylor Frankie Paul Declares Chase McWhorter \u201cIs Mine\u201d"
-},
-"71d2f8a1f7": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "ANTHROPIC PRICES RECORD IPO...",
-"title": "Anthropic prices record IPO as Grand Theft Auto VI smashes entertainment launch marks"
 },
 "72e6d64c25": {
 "at": "2026-11-29T07:53:44+00:00",
@@ -419,6 +414,11 @@
 "headline": "NFL STAR: NEVER EAT THE MVP TURKEY LEG...",
 "title": "NFL star reveals why players should never eat the turkey they give Thanksgiving games MVPs"
 },
+"75c2dc04b1": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "CLAUDE 'SUPERPOWERS': WHAT IT IS, HOW TO USE IT...",
+"title": "Claude Superpowers: What It Is, How to Install It and How to Use It"
+},
 "7619621dc9": {
 "at": "2026-11-28T08:21:25+00:00",
 "headline": "ANTHROPIC STOCK CLIMBS BACK ABOVE IPO PRICE...",
@@ -429,10 +429,20 @@
 "headline": "OPENAI TOLD INVESTORS: STEER CLEAR OF ANTHROPIC...",
 "title": "OpenAI asked investors to steer clear of xAI, Anthropic and three other named rivals"
 },
+"774ccd04d0": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "PREDICTION MARKETS: WHEN DOES CLAUDE 6 ARRIVE?...",
+"title": "When will Anthropic release Claude 6 Odds & Prediction Market Analysis"
+},
 "788c540b5a": {
 "at": "2026-11-28T17:45:25+00:00",
 "headline": "NBC SLAMMED OVER 'ROCKY HORROR' AT MACY'S PARADE...",
 "title": "NBC slammed over scantily-clad performance during Macy's Thanksgiving parade as furious viewers erupt after thrusting men in leotards take center stage: 'It's supposed to be a children's program'"
+},
+"7adcf9f871": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "OPENAI FILES PATENT FOR SILENT-COMMUNICATION EARBUDS...",
+"title": "OpenAI files patent application for earbuds that could enable silent communication with AI"
 },
 "7d7cc4c8a1": {
 "at": "2026-11-28T23:56:00+00:00",
@@ -454,16 +464,6 @@
 "headline": "PROFESSOR: ANTHROPIC STAFF TALK WORLD DOMINATION AFTER DRINKS...",
 "title": "Anthropic employees let dreams of world domination slip after \u2018couple of drinks\u2019: MIT professor"
 },
-"8747499159": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "ANTHROPIC DOWN 7% SINCE IPO...",
-"title": "Anthropic Is Down 7% Since Its IPO. History Says a $5,000 Investment Could Be Worth This Much in a Year."
-},
-"89f5ebdfe0": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "CHILD-PORN CONVICT HUW EDWARDS BACK ON TV...",
-"title": "Channel 4 brings Huw Edwards back to television screens: Disgraced presenter features in documentary after conviction for possessing child pornography"
-},
 "8a4ea137eb": {
 "at": "2026-11-28T08:21:25+00:00",
 "headline": "DATING CEO TO CLAUDE: 'DO NOT IMPOSE YOUR IDEOLOGY'...",
@@ -484,11 +484,6 @@
 "headline": "IRISH COMEDIAN PJ GALLAGHER DEAD AT 51...",
 "title": "Irish comedian PJ Gallagher dies aged 51: Tributes pour in for 'much-loved' actor and funnyman"
 },
-"8be36f23f8": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "O'LEARY: ANTHROPIC IS 'SHEER GENIUS'...",
-"title": "Kevin O\u2019Leary Calls Anthropic \u2018Sheer Genius\u2019 for Running Amazon\u2019s Playbook \u2018At an Unprecedented Pace\u2019"
-},
 "8c016d321a": {
 "at": "2026-11-29T07:53:44+00:00",
 "headline": "THUNBERG UNDER FIRE OVER PALESTINE ACTION TIES...",
@@ -498,11 +493,6 @@
 "at": "2026-11-28T17:45:25+00:00",
 "headline": "EL CHOLO CLOSES SUGAR HOUSE LOCATION...",
 "title": "El Cholo says goodbye to Utah, closes its Sugar House restaurant"
-},
-"8d027145cf": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "TODAY IN HISTORY: NOV. 26...",
-"title": "Today in History: Nov. 26"
 },
 "9114629fb3": {
 "at": "2026-11-28T08:21:25+00:00",
@@ -544,11 +534,6 @@
 "headline": "UTAH STATE SIGNS NEW DEAL WITH SHOSHONE TRIBE...",
 "title": "Utah State University has a new agreement with Utah\u2019s Shoshone tribe. Here\u2019s what it now includes."
 },
-"9d4ab1e310": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "TRIBUNE: FUND LEGAL DEFENSE FOR APPEALS...",
-"title": "Tribune editorial: Justice demands that Utah fund legal defense for those appealing convictions"
-},
 "9fbf25ebbe": {
 "at": "2026-11-28T17:45:25+00:00",
 "headline": "LOCAL AI VS. CHATGPT, CLAUDE AND GEMINI, TIMED...",
@@ -569,20 +554,10 @@
 "headline": "GAS STATION BLAST TORCHES CARS IN HOLLYWOOD...",
 "title": "Dramatic moment huge explosion sparks fire at Hollywood gas station as cars are engulfed by massive flames"
 },
-"a189290e01": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "ANTHROPIC STOCK SINKS BELOW ITS IPO PRICE...",
-"title": "Anthropic stock slips below its IPO price as growth worries surface"
-},
-"a1927471a7": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "FIVE UK PRIME MINISTERS HONOR WIDDECOMBE...",
-"title": "Five Prime Ministers pay tribute to Ann Widdecombe: Burnham, Johnson, Cameron, Truss and Sunak attend memorial service for former Tory minister"
-},
-"a23b737c7c": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "LETTER: BIGOTRY AIMED AT MUSLIM SENATOR...",
-"title": "Letter: What to consider in light of all the bigotry and hand wringing regarding America\u2019s first Muslim senator"
+"a38a43507c": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "CLAUDE ACES PENN LAW EXAMS, BEATS TOP STUDENTS...",
+"title": "Claude AI Aces Penn Law Exams, Outperforming Top Students"
 },
 "a393daa3a3": {
 "at": "2026-11-28T23:56:00+00:00",
@@ -624,10 +599,25 @@
 "headline": "ANTHROPIC DOWN 7% SINCE IPO -- COULD IT TURN?...",
 "title": "Anthropic Is Down 7% Since Its IPO. History Says a $5,000 Investment Could Be Worth This Much in a Year."
 },
+"b26ba0d440": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "2,500 MIGRANTS LAND ON CRETE IN TWO DAYS...",
+"title": "Migrant crisis in Greece as 2,500 asylum seekers land in Crete in just two days, overwhelming local authorities"
+},
 "b45c2ed3da": {
 "at": "2026-11-29T07:53:44+00:00",
 "headline": "ANTHROPIC: NO, CLAUDE ISN'T SABOTAGING YOU...",
 "title": "Is Claude sabotaging people's work? Anthropic says no, and blames 'overcaution'"
+},
+"b5537400a8": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "CHINA: TAIWAN UNIFICATION 'INEVITABLE'...",
+"title": "China issues chilling warning to Taiwan claiming unification is 'inevitable' after island nation's ruling party makes gains in elections"
+},
+"bad8843a7a": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "BAGLEY: VACCINES, BIRD FLU, BLAMING BIDEN...",
+"title": "This week from Bagley: Vaccinations, bird flu, blaming Joe Biden"
 },
 "bbeb76f9b0": {
 "at": "2026-11-27T01:54:06+00:00",
@@ -654,10 +644,10 @@
 "headline": "CHILE COURT BACKS EXPULSION OVER EXAM CHATGPT USE...",
 "title": "Chile's appeals court upholds university expulsion after dentistry student used ChatGPT during a supervised exam"
 },
-"c3f315cf6f": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "ANTHROPIC CHIEF DENIES WANTING HUMANS TO 'SURRENDER' TO AI...",
-"title": "Anthropic chief denies wanting humans to 'surrender' free will to AI"
+"c0216af022": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "PYLE: CREDIT DUE FOR OUSTING UTAH'S BOOK-BAN AUTHOR...",
+"title": "George Pyle: Credit to the first-time candidate who knocked out Utah\u2019s book ban author"
 },
 "c542cf4eaf": {
 "at": "2026-11-27T23:41:03+00:00",
@@ -679,11 +669,6 @@
 "headline": "ANTHROPIC: CLAUDE DOESN'T SABOTAGE, BLAMES OVERCAUTION...",
 "title": "Anthropic Denies Claude Sabotages AI Research and Blames Overcaution"
 },
-"c9af76b878": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "VET: PHASE OUT UTAH'S MINK FARMS...",
-"title": "Voices: I\u2019m a veterinarian. It\u2019s time for a permanent, publicly funded phaseout of mink farming in Utah."
-},
 "cd30d9489d": {
 "at": "2026-11-28T23:56:00+00:00",
 "headline": "FDIC SHUTTERS $6BN LENDER -- BIGGEST BANK FAILURE IN 2 YEARS...",
@@ -698,6 +683,11 @@
 "at": "2026-11-27T23:41:03+00:00",
 "headline": "ANTHROPIC SHARES SURGE 11% ON AI RALLY...",
 "title": "Anthropic Shares Surge 11% as AI Stocks Rally \u2014 A Sharp Reversal From Below IPO Price"
+},
+"cff0857d9d": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "LOST HER LEGS IN BEAR LAKE CRASH -- NOW SHE'S SUING...",
+"title": "She lost her legs in a boating accident on Bear Lake. Now, she\u2019s suing the boat manufacturer."
 },
 "d039e83411": {
 "at": "2026-11-27T23:41:03+00:00",
@@ -744,11 +734,6 @@
 "headline": "OPENAI COUNTERSUES APPLE OVER TRADE SECRETS...",
 "title": "OpenAI files countersuit at US Federal Court against Apple in trade secrets case"
 },
-"db8ba8faca": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "A 35-HOUR WORKWEEK FOR LDS MISSIONARIES?...",
-"title": "Latest from Mormon Land: A 35-hour \u2018workweek\u2019 for LDS missionaries?"
-},
 "dc33ac77d3": {
 "at": "2026-11-27T01:54:06+00:00",
 "headline": "BYU'S DAMUNI: THANKFUL FOR EVERY MOMENT...",
@@ -774,20 +759,20 @@
 "headline": "FITNESS WRITER: STRONGER IN MY 60S THAN MY 20S...",
 "title": "Forget weight-loss jabs and dieting: I'm hotter, stronger and more energetic in my 60s than I was in my 20s... these are my secrets"
 },
+"ddc8c0ddc8": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "CLAUDE VS CHATGPT: A 12-STEP, 70-MINUTE TEST...",
+"title": "Claude vs ChatGPT for Everyday Tasks: 12 Steps, 70 Min"
+},
+"def12f3c17": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "KALSHI: 64% ODDS OPENAI DECLARES AGI BY 2030...",
+"title": "Kalshi traders assign 64% chance of OpenAI announcing AGI before 2030"
+},
 "e1245e03ad": {
 "at": "2026-11-28T08:21:25+00:00",
 "headline": "MAN CHAINSAWS 'HAUNTED' TREE -- THEN IT GETS SPOOKY...",
 "title": "A Utah man took a chainsaw to a haunted tree. Then something spooky happened."
-},
-"e13b089fd3": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "AMODEI DEFENDS AI SAFETY AS STOCK SLUMPS...",
-"title": "Anthropic CEO Dario Amodei \u2014 Defends AI Safety Amid Stock Slump"
-},
-"e156c202fc": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "CONTROLLER WARNED DAD BEFORE CRASH KILLED SIX...",
-"title": "Air traffic controller gave pilot dad chilling warning before plane crash killed six family members, including three children aged 10, 12 and 16, on way back from fishing trip"
 },
 "e157bb74c2": {
 "at": "2026-11-28T17:45:25+00:00",
@@ -799,20 +784,10 @@
 "headline": "COLUMN: BYU FINALLY GIVES CFP WHAT IT WANTED...",
 "title": "Gordon Monson: BYU finally put on the show the CFP committee wanted \u2014 no, required \u2014 from the Cougars"
 },
-"e55d760035": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "UTAH SIBLINGS REINVENT THE SKI POLE...",
-"title": "An oxygen-deprived daydream led these outdoorsy Utah siblings to reinvent the ski pole"
-},
 "e773267436": {
 "at": "2026-11-28T17:45:25+00:00",
 "headline": "BANNED FROM EVERY M&S IN BRITAIN, DISOWNED BY FAMILY...",
 "title": "She's not just a thief, she's an M&S thief: Shoplifter banned from every Marks & Spencer in Britain is disowned by family for shaming them"
-},
-"e88183f140": {
-"at": "2026-11-26T17:15:08+00:00",
-"headline": "CLAUDE CODE VS CODEX: $8 VS $2 PER MILLION TOKENS...",
-"title": "Claude Code vs Codex: $8/$40 vs $2/$10 per Million Tokens"
 },
 "ea85f18fb6": {
 "at": "2026-11-28T17:45:25+00:00",
@@ -834,10 +809,25 @@
 "headline": "OPENAI COUNTERSUES APPLE OVER TRADE SECRETS...",
 "title": "OpenAI countersues Apple in trade secrets fight"
 },
+"f03d6a32d4": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "UK MPS GIVE ANTHROPIC UNTIL DEC. 4 TO UNREDACT AI REPORT...",
+"title": "UK MPs give Anthropic until December 4 to unredact METR's AI acceleration report"
+},
+"f19dcf9a94": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "LETTER: AFTER MAGA'S 'HISTORIC REPUDIATION,' REVISIT THIS EXPERIMENT...",
+"title": "Letter: After a historic repudiation of MAGA, it would do Americans well to revisit a stunning social experiment"
+},
 "f33baa1ff1": {
 "at": "2026-11-28T23:56:00+00:00",
 "headline": "WIDOW WINS 'GRAMPY' FIGHT AT GRAVEYARD THAT BANNED 'NANNY'...",
 "title": "Row as widow is allowed to write 'Grampy' on her husband's gravestone - at church that banned the word 'Nanny' four years ago"
+},
+"f35dc5015c": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "LABOUR TO MAKE NETFLIX VIEWERS PAY \u00a3180 BBC FEE...",
+"title": "Furious backlash over Labour's plan to force Netflix viewers to pay \u00a3180-a-year BBC licence fee - regardless of whether they watch its programmes"
 },
 "f3bf221360": {
 "at": "2026-11-28T08:21:25+00:00",
@@ -868,5 +858,15 @@
 "at": "2026-11-28T08:21:25+00:00",
 "headline": "CHATGPT WRITES TESTS, FLUNKS AS EXPERT JUDGE...",
 "title": "ChatGPT Generates Clinical Tests but Fails as an Expert Scoring Panel"
+},
+"fe6631a707": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "I DITCHED THE LAPTOP -- NOW I RUN CLAUDE CODE FROM MY PHONE...",
+"title": "I stopped sitting at my laptop to use Claude Code, and started controlling it from my phone"
+},
+"ff831f8569": {
+"at": "2026-11-29T18:12:31+00:00",
+"headline": "KHANNA FORCED TO DEFEND AI PHOTO WITH DAD...",
+"title": "Ro Khanna is forced to defend himself after he was called out for using AI-generated picture of him watching football with dad"
 }
 }
