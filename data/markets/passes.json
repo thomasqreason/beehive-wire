@@ -6961,5 +6961,71 @@
 "day": 41,
 "pass": 3,
 "no": "41.3"
+},
+{
+"kind": "movers",
+"date": "2026-11-30",
+"at": "2026-11-30T15:51:24+00:00",
+"href": "movers/2026-11-30-0851.html",
+"syms": [
+"SAIL",
+"LUNR",
+"ZS",
+"DELL",
+"PANW",
+"MU",
+"CRWD",
+"TRGP",
+"COHR",
+"SNOW",
+"OKTA",
+"TTWO",
+"ULTA",
+"NET",
+"RBRK",
+"BE",
+"IREN",
+"NBIS",
+"CRWV",
+"ASTS"
+],
+"heads": [
+"SAIL +1.4% on 2.9x volume, nearing buy point",
+"LUNR +9.4% on 2.5x volume, big move on the day",
+"ZS +7.3% on 2.3x volume, nearing buy point",
+"DELL +4.1% on 2.3x volume, big move on the day",
+"PANW +10.2% on 2.2x volume, big move on the day",
+"MU +6.0% on 2.2x volume, big move on the day",
+"CRWD +6.7% on 2.1x volume, big move on the day",
+"TRGP +3.3% on 2.1x volume, in base",
+"COHR +7.0% on 2.0x volume, big move on the day",
+"SNOW +5.4% on 2.0x volume, big move on the day"
+],
+"extra": "16 qualifiers",
+"live": true,
+"day": 41,
+"pass": 4,
+"no": "41.4"
+},
+{
+"kind": "open",
+"date": "2026-11-30",
+"at": "2026-11-30T15:54:29+00:00",
+"href": "2026-11-30.html#pass-open",
+"syms": [
+"ZS",
+"AMGN",
+"FAST"
+],
+"heads": [
+"Zscaler Jumps 7.5% After CrowdStrike Agrees To Buy It For $43.9 Billion",
+"Amgen Slips 1% Early, Trading 3% Below Its 52-Week High",
+"Fastenal Edges Lower After Raising Its Dividend Twice In 2026"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 41,
+"pass": 5,
+"no": "41.5"
 }
 ]
