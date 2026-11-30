@@ -6916,5 +6916,50 @@
 "day": 41,
 "pass": 2,
 "no": "41.2"
+},
+{
+"kind": "movers",
+"date": "2026-11-30",
+"at": "2026-11-30T14:51:12+00:00",
+"href": "movers/2026-11-30-0751.html",
+"syms": [
+"DELL",
+"MU",
+"COHR",
+"PANW",
+"LUNR",
+"TRGP",
+"CRWD",
+"BE",
+"MRVL",
+"ZS",
+"RBRK",
+"ANET",
+"RKLB",
+"NET",
+"AMD",
+"STX",
+"SAIL",
+"WDC",
+"OKTA",
+"HPE"
+],
+"heads": [
+"DELL +5.6% on 3.3x volume, big move on the day",
+"MU +6.3% on 3.0x volume, big move on the day",
+"COHR +8.1% on 2.9x volume, big move on the day",
+"PANW +7.4% on 2.6x volume, big move on the day",
+"LUNR +9.8% on 2.4x volume, big move on the day",
+"TRGP +3.4% on 2.4x volume, in base",
+"CRWD +3.7% on 2.2x volume, in base",
+"BE +9.7% on 2.1x volume, big move on the day",
+"MRVL +4.0% on 2.1x volume, big move on the day",
+"ZS +4.1% on 2.0x volume, big move on the day"
+],
+"extra": "20 qualifiers",
+"live": true,
+"day": 41,
+"pass": 3,
+"no": "41.3"
 }
 ]
