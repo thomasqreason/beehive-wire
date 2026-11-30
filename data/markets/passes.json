@@ -6844,5 +6844,77 @@
 "day": 40,
 "pass": 10,
 "no": "40.10"
+},
+{
+"kind": "premarket",
+"date": "2026-11-30",
+"at": "2026-11-30T13:52:07+00:00",
+"href": "2026-11-30.html#premarket",
+"syms": [
+"STX",
+"WDC",
+"COHR",
+"MU",
+"MCHP",
+"LITE",
+"FIX",
+"TSLA",
+"STRL",
+"TSM",
+"CIEN",
+"CRDO",
+"IESC",
+"DELL",
+"ALAB",
+"GLW",
+"LRCX",
+"RBRK",
+"VRT",
+"FLEX",
+"SNDK",
+"SHOP",
+"LVS",
+"MSTR"
+],
+"heads": [
+"STX +7.5% premarket, in base",
+"WDC +5.8% premarket, in base",
+"COHR +4.1% premarket, in base",
+"MU +4.1% premarket, in base",
+"MCHP +3.8% premarket, in base",
+"LITE +3.5% premarket, in base",
+"FIX +3.4% premarket, in base",
+"TSLA +3.3% premarket, extended",
+"STRL +3.2% premarket, in base",
+"TSM +3.1% premarket, in base",
+"CIEN +3.0% premarket, in base",
+"CRDO +3.0% premarket, in base"
+],
+"extra": "28 movers",
+"live": false,
+"day": 41,
+"pass": 1,
+"no": "41.1"
+},
+{
+"kind": "premarket",
+"date": "2026-11-30",
+"at": "2026-11-30T13:54:36+00:00",
+"href": "2026-11-30.html#pass-premarket",
+"syms": [
+"RBRK",
+"STX",
+"WDC"
+],
+"heads": [
+"Rubrik Gains 2.7% Premarket With Quarterly Earnings Due Today",
+"Seagate Jumps 7.3% Premarket As Memory Stocks Extend Rebound",
+"Western Digital Climbs 5.8% Premarket On AI Storage Demand"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 41,
+"pass": 2,
+"no": "41.2"
 }
 ]
