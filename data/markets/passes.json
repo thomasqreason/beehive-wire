@@ -7027,5 +7027,71 @@
 "day": 41,
 "pass": 5,
 "no": "41.5"
+},
+{
+"kind": "movers",
+"date": "2026-11-30",
+"at": "2026-11-30T23:14:38+00:00",
+"href": "movers/2026-11-30-1614.html",
+"syms": [
+"TRGP",
+"RBRK",
+"DIS",
+"MRNA",
+"WST",
+"SNOW",
+"VRSN",
+"SAIL",
+"ULTA",
+"NET",
+"PANW",
+"WAT",
+"CRWD",
+"WDC",
+"ZS",
+"LNG",
+"NTRA",
+"APP",
+"CBOE",
+"HPE"
+],
+"heads": [
+"TRGP +3.3% on 2.9x volume, in base",
+"RBRK +3.4% on 2.8x volume, in base",
+"DIS +1.1% on 2.5x volume, new 52-week high",
+"MRNA +6.6% on 2.5x volume, big move on the day",
+"WST +1.3% on 2.5x volume, breaks 50-day line",
+"SNOW +5.4% on 2.4x volume, big move on the day",
+"VRSN +1.0% on 2.3x volume, still in buy range after breakout",
+"SAIL +1.7% on 2.1x volume, nearing buy point",
+"ULTA +1.1% on 2.1x volume, in base",
+"NET +11.8% on 1.8x volume, big move on the day"
+],
+"extra": "20 qualifiers",
+"live": false,
+"day": 41,
+"pass": 6,
+"no": "41.6"
+},
+{
+"kind": "midday",
+"date": "2026-11-30",
+"at": "2026-11-30T23:18:10+00:00",
+"href": "2026-11-30.html#pass-midday",
+"syms": [
+"ZETA",
+"GWW",
+"AAPL"
+],
+"heads": [
+"Zeta Global Rises 2.8% As Athena Adoption Climbs And Guidance Expands",
+"Grainger Holds Steady As Quarterly Earnings More Than Double",
+"Apple Slips 1.3% As It Partners With CNN, BBC, AP On Siri"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 41,
+"pass": 7,
+"no": "41.7"
 }
 ]
