@@ -7162,5 +7162,77 @@
 "day": 41,
 "pass": 9,
 "no": "41.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-01",
+"at": "2026-12-01T13:52:01+00:00",
+"href": "2026-12-01.html#premarket",
+"syms": [
+"MSTR",
+"COIN",
+"BLSH",
+"HOOD",
+"BE",
+"CRCL",
+"STRL",
+"TEM",
+"CRDO",
+"IREN",
+"PRIM",
+"LITE",
+"FSLR",
+"COHR",
+"ALAB",
+"APLD",
+"MRVL",
+"NVDA",
+"RIOT",
+"SMCI",
+"RBRK",
+"SNDK",
+"CPRT",
+"PANW"
+],
+"heads": [
+"MSTR +7.5% premarket, in base",
+"COIN +7.3% premarket, in base",
+"BLSH +7.0% premarket, in base",
+"HOOD +6.8% premarket, in base",
+"BE +6.5% premarket, in base",
+"CRCL +6.3% premarket, in base",
+"STRL +5.0% premarket, in base",
+"TEM +4.7% premarket, in base",
+"CRDO +4.3% premarket, in base",
+"IREN +4.2% premarket, in base",
+"PRIM +4.2% premarket, in base",
+"LITE +4.1% premarket, in base"
+],
+"extra": "28 movers",
+"live": false,
+"day": 42,
+"pass": 1,
+"no": "42.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-01",
+"at": "2026-12-01T13:54:35+00:00",
+"href": "2026-12-01.html#pass-premarket",
+"syms": [
+"RBRK",
+"CRDO",
+"MRVL"
+],
+"heads": [
+"Rubrik Falls 16.1% Premarket As Guidance Points To Sequential Revenue Decline",
+"Credo Rises 4.3% Premarket Ahead Of Its Earnings Report Today",
+"Marvell Rises 3.8% Premarket As Earnings And Lumentum Bet Loom"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 42,
+"pass": 2,
+"no": "42.2"
 }
 ]
