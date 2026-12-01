@@ -7279,5 +7279,71 @@
 "day": 42,
 "pass": 3,
 "no": "42.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-01",
+"at": "2026-12-01T15:51:09+00:00",
+"href": "movers/2026-12-01-0851.html",
+"syms": [
+"XYZ",
+"BE",
+"CHYM",
+"NBIS",
+"MRVL",
+"TRGP",
+"SNOW",
+"NCLH",
+"MU",
+"RIOT",
+"DELL",
+"COHR",
+"TTWO",
+"LUNR",
+"GNRC",
+"Q",
+"IREN",
+"MSTR",
+"APLD",
+"HOOD"
+],
+"heads": [
+"XYZ +5.5% on 7.0x volume, slips back below buy point",
+"BE +16.0% on 6.6x volume, big move on the day",
+"CHYM +2.8% on 2.6x volume, nearing buy point",
+"NBIS +12.4% on 2.6x volume, big move on the day",
+"MRVL +3.8% on 2.5x volume, in base",
+"TRGP +3.8% on 2.2x volume, nearing buy point",
+"SNOW +3.4% on 2.2x volume, in base",
+"NCLH +6.9% on 2.0x volume, big move on the day",
+"MU +2.0% on 2.0x volume, in base",
+"RIOT +6.2% on 1.9x volume, big move on the day"
+],
+"extra": "16 qualifiers",
+"live": true,
+"day": 42,
+"pass": 4,
+"no": "42.4"
+},
+{
+"kind": "open",
+"date": "2026-12-01",
+"at": "2026-12-01T15:53:57+00:00",
+"href": "2026-12-01.html#pass-open",
+"syms": [
+"SAIL",
+"TSLA",
+"FAST"
+],
+"heads": [
+"SailPoint Climbs To Near Its 52-Week High After 1Kosmos Identity Tie-Up",
+"Tesla Rises As Cybercab Test Ride Draws Attention",
+"Fastenal Holds Steady As Barron's Calls Time To Sell Industrials"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 42,
+"pass": 5,
+"no": "42.5"
 }
 ]
