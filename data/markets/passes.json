@@ -7345,5 +7345,69 @@
 "day": 42,
 "pass": 5,
 "no": "42.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-01",
+"at": "2026-12-01T23:27:27+00:00",
+"href": "movers/2026-12-01-1627.html",
+"syms": [
+"XYZ",
+"BE",
+"GTLB",
+"SNOW",
+"CHYM",
+"MRVL",
+"DDOG",
+"TRGP",
+"DIS",
+"LYV",
+"NTAP",
+"VRSN",
+"EL",
+"JCI",
+"TEM",
+"MTZ",
+"NSC",
+"IREN"
+],
+"heads": [
+"XYZ +3.2% on 3.0x volume, slips back below buy point",
+"BE +18.1% on 2.5x volume, big move on the day",
+"GTLB +2.9% on 2.3x volume, in base",
+"SNOW +2.9% on 2.2x volume, in base",
+"CHYM +2.0% on 2.0x volume, nearing buy point",
+"MRVL +6.0% on 1.9x volume, big move on the day",
+"DDOG +8.2% on 1.9x volume, big move on the day",
+"TRGP +3.7% on 1.8x volume, in base",
+"DIS +1.9% on 1.7x volume, new 52-week high",
+"LYV +2.9% on 1.6x volume, nearing buy point"
+],
+"extra": "13 qualifiers",
+"live": false,
+"day": 42,
+"pass": 6,
+"no": "42.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-01",
+"at": "2026-12-01T23:30:44+00:00",
+"href": "2026-12-01.html#pass-midday",
+"syms": [
+"FAST",
+"ZETA",
+"TSLA"
+],
+"heads": [
+"Fastenal Gains 1.2% As Dividend Aristocrat Holds Near Its High",
+"Zeta Global Jumps 6.7% As CEO Talks AI And Growth Beyond Marketing",
+"Tesla Climbs 2.6% To Five-Month High On SpaceX Merger Talk"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 42,
+"pass": 7,
+"no": "42.7"
 }
 ]
