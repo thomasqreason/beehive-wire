@@ -1736,5 +1736,16 @@
   "iso": "2026-12-01T16:26:03-07:00",
   "top": "SIR MICHAEL CAINE DEAD AT 93...",
   "count": 100
+ },
+ {
+  "no": 159,
+  "file": "2026-12-02-morning.html",
+  "date": "2026-12-02",
+  "slot": "morning",
+  "edition": "Morning Edition",
+  "time": "5:05 a.m.",
+  "iso": "2026-12-02T05:05:54-07:00",
+  "top": "WARREN BUFFETT DEAD AT 96...",
+  "count": 100
  }
 ]
