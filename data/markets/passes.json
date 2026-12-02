@@ -7476,5 +7476,70 @@
 "day": 42,
 "pass": 9,
 "no": "42.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-02",
+"at": "2026-12-02T13:52:04+00:00",
+"href": "2026-12-02.html#premarket",
+"syms": [
+"GTLB",
+"AEM",
+"TEAM",
+"SLV",
+"NEM",
+"TTWO",
+"AMGN",
+"MDB",
+"CRDO",
+"ALAB",
+"NTAP",
+"MRVL",
+"SNDK",
+"LITE",
+"GDDY",
+"OKTA",
+"BE"
+],
+"heads": [
+"GTLB +25.8% premarket, in buy range",
+"AEM +3.2% premarket, in base",
+"TEAM +3.0% premarket, in base",
+"SLV +2.9% premarket, in base",
+"NEM +2.8% premarket, in base",
+"TTWO +2.2% premarket, in base",
+"AMGN +2.0% premarket, extended",
+"MDB -9.7% premarket, in base",
+"CRDO -9.4% premarket, in base",
+"ALAB -9.0% premarket, in base",
+"NTAP -7.4% premarket, in base",
+"MRVL -6.0% premarket, in base"
+],
+"extra": "17 movers",
+"live": false,
+"day": 43,
+"pass": 1,
+"no": "43.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-02",
+"at": "2026-12-02T13:54:43+00:00",
+"href": "2026-12-02.html#pass-premarket",
+"syms": [
+"GTLB",
+"MDB",
+"MRVL"
+],
+"heads": [
+"GitLab Jumps 25.7% Premarket As Third-Quarter Results Beat, Guidance Rises",
+"MongoDB Falls 9.7% Premarket As Atlas Customer Additions Hit Two-Year Low",
+"Marvell Drops 6.1% Premarket After Results As Lumentum Deal Draws Concern"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 43,
+"pass": 2,
+"no": "43.2"
 }
 ]
