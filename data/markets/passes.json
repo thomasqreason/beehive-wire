@@ -7580,5 +7580,65 @@
 "day": 43,
 "pass": 3,
 "no": "43.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-02",
+"at": "2026-12-02T15:51:13+00:00",
+"href": "movers/2026-12-02-0851.html",
+"syms": [
+"GTLB",
+"REGN",
+"CVNA",
+"CHYM",
+"NCLH",
+"MSCI",
+"LLY",
+"PWR",
+"PCG",
+"SLV",
+"FCX",
+"MTZ",
+"KLAR",
+"STRL",
+"GDDY",
+"CSGP"
+],
+"heads": [
+"GTLB +10.4% on 13.6x volume, new 52-week high",
+"REGN +2.7% on 2.5x volume, new 52-week high",
+"CVNA +1.6% on 1.9x volume, in base",
+"CHYM +2.0% on 1.8x volume, nearing buy point",
+"NCLH +2.0% on 1.7x volume, in base",
+"MSCI +2.5% on 1.6x volume, still in buy range after breakout",
+"LLY +3.1% on 1.5x volume, extended",
+"PWR +4.2% on 1.5x volume, big move on the day"
+],
+"extra": "8 qualifiers",
+"live": true,
+"day": 43,
+"pass": 4,
+"no": "43.4"
+},
+{
+"kind": "open",
+"date": "2026-12-02",
+"at": "2026-12-02T15:54:39+00:00",
+"href": "2026-12-02.html#pass-open",
+"syms": [
+"SBUX",
+"HWM",
+"TMDX"
+],
+"heads": [
+"Starbucks Climbs 2% To Trade Within Cents Of Its One-Year High",
+"Howmet Aerospace Climbs 1.4% With Sales Up 29.4% Last Quarter",
+"TransMedics Gives Back 1.4% After 43% Run In One Month"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 43,
+"pass": 5,
+"no": "43.5"
 }
 ]
