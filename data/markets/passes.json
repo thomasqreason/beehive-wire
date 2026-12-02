@@ -7541,5 +7541,44 @@
 "day": 43,
 "pass": 2,
 "no": "43.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-02",
+"at": "2026-12-02T14:51:13+00:00",
+"href": "movers/2026-12-02-0751.html",
+"syms": [
+"GTLB",
+"REGN",
+"CVNA",
+"MSCI",
+"LLY",
+"MU",
+"EL",
+"PCG",
+"FCX",
+"UBER",
+"SLV",
+"IREN",
+"LITE",
+"COR",
+"GLD",
+"CRCL",
+"MTZ"
+],
+"heads": [
+"GTLB +14.6% on 14.2x volume, new 52-week high",
+"REGN +3.3% on 4.1x volume, new 52-week high",
+"CVNA +1.8% on 4.1x volume, in base",
+"MSCI +1.6% on 2.7x volume, still in buy range after breakout",
+"LLY +2.6% on 2.6x volume, extended",
+"MU +1.9% on 2.5x volume, in base",
+"EL +1.1% on 1.5x volume, nearing buy point"
+],
+"extra": "7 qualifiers",
+"live": true,
+"day": 43,
+"pass": 3,
+"no": "43.3"
 }
 ]
