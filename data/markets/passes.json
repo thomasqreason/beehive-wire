@@ -7757,5 +7757,77 @@
 "day": 43,
 "pass": 9,
 "no": "43.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-03",
+"at": "2026-12-03T13:52:06+00:00",
+"href": "2026-12-03.html#premarket",
+"syms": [
+"PANW",
+"NET",
+"FFIV",
+"ZS",
+"CRWD",
+"OKTA",
+"BIIB",
+"FTNT",
+"RBRK",
+"IBM",
+"SAIL",
+"CSCO",
+"SNOW",
+"NEM",
+"AEM",
+"SLV",
+"AKAM",
+"GLD",
+"WMB",
+"NVO",
+"MSTR",
+"DXCM",
+"COIN",
+"CRCL"
+],
+"heads": [
+"PANW +8.5% premarket, in buy range",
+"NET +8.2% premarket, setting up",
+"FFIV +7.1% premarket, in base",
+"ZS +6.8% premarket, extended",
+"CRWD +6.6% premarket, in base",
+"OKTA +6.4% premarket, setting up",
+"BIIB +6.2% premarket, no base",
+"FTNT +6.0% premarket, in base",
+"RBRK +5.3% premarket, in base",
+"IBM +5.2% premarket, in buy range",
+"SAIL +5.0% premarket, in buy range",
+"CSCO +4.8% premarket, in base"
+],
+"extra": "30 movers",
+"live": false,
+"day": 44,
+"pass": 1,
+"no": "44.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-03",
+"at": "2026-12-03T13:54:29+00:00",
+"href": "2026-12-03.html#pass-premarket",
+"syms": [
+"CRM",
+"SNOW",
+"MSTR"
+],
+"heads": [
+"Salesforce Falls 9% Premarket After Guidance Misses Estimates",
+"Snowflake Rises 4% Premarket On Revenue Beat, Expanded Microsoft Deal",
+"Strategy Sinks 15% Premarket As Bitcoin Slumps 13%"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 44,
+"pass": 2,
+"no": "44.2"
 }
 ]
