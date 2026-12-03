@@ -8000,5 +8000,74 @@
 "day": 44,
 "pass": 7,
 "no": "44.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-03",
+"at": "2026-12-03T23:03:15+00:00",
+"href": "movers/2026-12-03-1603.html",
+"syms": [
+"BIIB",
+"FFIV",
+"PANW",
+"NET",
+"IOT",
+"CRWD",
+"ZS",
+"SAIL",
+"FTNT",
+"RBRK",
+"DDOG",
+"SNDK",
+"CHYM",
+"CSCO",
+"NTAP",
+"IBM",
+"BF-B",
+"ALNY",
+"KR",
+"WMB"
+],
+"heads": [
+"BIIB +18.7% on 4.8x volume, new 52-week high",
+"FFIV +18.1% on 3.4x volume, big move on the day",
+"PANW +14.2% on 3.0x volume, breakout past buy point, already extended",
+"NET +13.2% on 2.8x volume, breakout past buy point",
+"IOT +1.4% on 2.5x volume, in base",
+"CRWD +13.5% on 2.3x volume, big move on the day",
+"ZS +14.3% on 2.2x volume, breakout past buy point, already extended",
+"SAIL +17.7% on 2.2x volume, breakout past buy point, already extended",
+"FTNT +11.3% on 2.1x volume, big move on the day",
+"RBRK +16.4% on 2.1x volume, big move on the day"
+],
+"extra": "15 qualifiers",
+"live": false,
+"day": 44,
+"pass": 8,
+"no": "44.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-03",
+"at": "2026-12-03T23:08:18+00:00",
+"href": "2026-12-03.html",
+"syms": [
+"NET",
+"PANW",
+"ZS",
+"SAIL"
+],
+"heads": [
+"Cloudflare Jumps 13% As NSA Security Warning Lifts Cybersecurity Stocks",
+"Palo Alto Networks Soars 14% As Encryption Warnings Lift Cyber Stocks",
+"Zscaler Surges 14% On Post-Quantum Encryption Urgency After NSA Warning",
+"SailPoint Rallies 18% With Cyber Stocks Ahead Of Next Week's Earnings",
+"Company of the Day: TransMedics Grows Sales 41% As Its Organ Transport Business Expands"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 44,
+"pass": 9,
+"no": "44.9"
 }
 ]
