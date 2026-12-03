@@ -7874,5 +7874,71 @@
 "day": 44,
 "pass": 3,
 "no": "44.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-03",
+"at": "2026-12-03T15:12:09+00:00",
+"href": "movers/2026-12-03-0812.html",
+"syms": [
+"BIIB",
+"FFIV",
+"PANW",
+"CRWD",
+"ZS",
+"NET",
+"SNDK",
+"RBRK",
+"CSCO",
+"DDOG",
+"FTNT",
+"OKTA",
+"SAIL",
+"MRVL",
+"MU",
+"AKAM",
+"DELL",
+"BE",
+"ZETA",
+"AMD"
+],
+"heads": [
+"BIIB +14.2% on 11.3x volume, new 52-week high",
+"FFIV +12.6% on 8.3x volume, big move on the day",
+"PANW +15.3% on 8.1x volume, breakout past buy point, already extended",
+"CRWD +11.3% on 7.0x volume, big move on the day",
+"ZS +11.8% on 6.8x volume, breakout past buy point, already extended",
+"NET +11.4% on 6.8x volume, nearing buy point",
+"SNDK +4.0% on 4.9x volume, big move on the day",
+"RBRK +10.9% on 4.6x volume, breaks 50-day line",
+"CSCO +6.3% on 4.1x volume, big move on the day",
+"DDOG +1.5% on 4.0x volume, in base"
+],
+"extra": "20 qualifiers",
+"live": true,
+"day": 44,
+"pass": 4,
+"no": "44.4"
+},
+{
+"kind": "open",
+"date": "2026-12-03",
+"at": "2026-12-03T15:15:13+00:00",
+"href": "2026-12-03.html#pass-open",
+"syms": [
+"PANW",
+"ZS",
+"SAIL"
+],
+"heads": [
+"Palo Alto Networks Jumps 15% As NSA Warning Lifts Cybersecurity Stocks",
+"Zscaler Jumps 11.7% As Big Tech Encryption Alarm Lifts Security Stocks",
+"SailPoint Jumps 10.5% Ahead Of Earnings As Security Stocks Rally"
+],
+"extra": "Market in correction",
+"live": false,
+"day": 44,
+"pass": 5,
+"no": "44.5"
 }
 ]
