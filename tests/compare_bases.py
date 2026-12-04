@@ -85,6 +85,20 @@ def main():
         if r["old"][1] != r["new"][1] and n < 80:
             n += 1
             print(f"  {r['sym']:6} old {r['old'][0]} {r['old'][1]} {r['old'][2]}  ->  new {r['new'][0]} {r['new'][1]} {r['new'][2]} {r['new'][3]}")
+    import os
+    from patterns import candidates
+    for sym in (os.environ.get("DEBUG_SYMS") or "").split():
+        df = prices.get(sym)
+        if df is None:
+            continue
+        H, L, C = (df[k].to_numpy(dtype=float) for k in ("High", "Low", "Close"))
+        t = len(C) - 1
+        d = [x.date().isoformat() for x in df.index]
+        print(f"\nCANDIDATES {sym} close {C[t]:.2f}")
+        for x in sorted(candidates(H, L, C, t), key=lambda x: -x["quality"]):
+            print(f"   {x['kind']:16} q{x['quality']:3} rim {d[x['rim']]} {H[x['rim']]:.2f} pivot {d[x['pivot_i']]} {x['pivot']:.2f} "
+                  f"low {d[x['low_i']]} {x['low']:.2f} bo {d[x['breakout']] if x['breakout'] is not None else '-'} depth {x['depth']} len {x['length']}")
+        print("   last 60 sessions (date H L C):", [(d[i][5:], round(H[i], 2), round(L[i], 2), round(C[i], 2)) for i in range(t - 59, t + 1)])
     Path("compare.json").write_text(json.dumps(rows))
     return 0
 
