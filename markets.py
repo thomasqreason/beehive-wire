@@ -42,15 +42,79 @@ def load_cfg() -> dict:
         return yaml.safe_load(f) or {}
 
 
+IPO_FILE = DATA / "ipos.json"
+
+
+def recent_ipos_auto(days: int = 180, min_deal: float = 250e6) -> list[str]:
+    """Big new issues from Nasdaq's IPO calendar (priced on Nasdaq/NYSE in the last `days`, deal >= min_deal),
+    so a listing like ANT (Nov 19, 2026) reaches the desk and the IPO watch without anyone editing markets.yaml.
+    Cached a day in data/markets/ipos.json; on any failure the cache (or nothing) is used."""
+    from datetime import date, timedelta
+    cached = None
+    if IPO_FILE.is_file():
+        try:
+            cached = json.loads(IPO_FILE.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            cached = None
+    today = date.today()
+    if cached and cached.get("fetched", "")[:10] == today.isoformat():
+        rows = cached.get("ipos", [])
+    else:
+        rows = list((cached or {}).get("ipos", []))
+        try:
+            import requests
+            got, ok = {}, False
+            months = {(today - timedelta(days=d)).strftime("%Y-%m") for d in range(0, days + 31, 28)}
+            for m in sorted(months):
+                r = requests.get(f"https://api.nasdaq.com/api/ipo/calendar?date={m}", timeout=20,
+                                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36",
+                                          "Accept": "application/json"})
+                if not r.ok:
+                    continue
+                ok = True
+                for x in (((r.json() or {}).get("data") or {}).get("priced") or {}).get("rows") or []:
+                    sym = str(x.get("proposedTickerSymbol") or "").strip().upper().replace(".", "-")
+                    exch = str(x.get("proposedExchange") or "").upper()
+                    deal = float(re.sub(r"[^0-9.]", "", str(x.get("dollarValueOfSharesOffered") or "")) or 0)
+                    try:
+                        priced = datetime.strptime(str(x.get("pricedDate")), "%m/%d/%Y").date().isoformat()
+                    except ValueError:
+                        continue
+                    if sym and re.fullmatch(r"[A-Z\-]{1,6}", sym) and ("NASDAQ" in exch or "NYSE" in exch) and deal >= min_deal:
+                        got[sym] = {"sym": sym, "name": x.get("companyName"), "priced": priced, "deal": deal}
+            if ok:
+                rows = sorted(got.values(), key=lambda r: r["priced"], reverse=True)
+                IPO_FILE.parent.mkdir(parents=True, exist_ok=True)
+                IPO_FILE.write_text(json.dumps({"fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                                "ipos": rows}, indent=1), encoding="utf-8")
+                log(f"IPO calendar: {len(rows)} new issues of ${min_deal / 1e6:.0f}M+")
+        except Exception as e:  # noqa: BLE001
+            log(f"IPO calendar fetch failed ({e}); using {'cache' if rows else 'the hand list only'}")
+    cut = (today - timedelta(days=days)).isoformat()
+    return [r["sym"] for r in rows if r.get("priced", "") >= cut]
+
+
+_UNIVERSE = None
+
+
 def universe(cfg: dict) -> list[str]:
+    global _UNIVERSE
+    if _UNIVERSE is not None:
+        return list(_UNIVERSE)
     seen, out = set(), []
-    for group in cfg.get("universe", {}).values():
+    auto = []
+    try:
+        auto = recent_ipos_auto()
+    except Exception as e:  # noqa: BLE001
+        log(f"auto IPO list skipped ({e})")
+    for group in list(cfg.get("universe", {}).values()) + [auto]:
         for t in group or []:
             t = str(t).strip().upper()
             if t and t not in seen:
                 seen.add(t)
                 out.append(t)
-    return out
+    _UNIVERSE = out
+    return list(out)
 
 
 # ────────────────────────────────────────────────────────────────────────── prices
@@ -84,7 +148,7 @@ def download(tickers: list[str], period: str) -> dict:
                 continue
             d = d[["Open", "High", "Low", "Close", "Volume"]].dropna()
             d = d[d["Volume"] > 0]
-            if len(d) >= 15:                 # young IPOs (SpaceX) ride along with a few weeks of history
+            if len(d) >= 8:                  # young IPOs ride along from their second week (ANT, Dec 2026: was 15, which hid it)
                 out[sym] = d
         time.sleep(1.5)
     log(f"prices: {len(out)}/{len(tickers)} symbols")
@@ -178,7 +242,7 @@ def analyze(sym: str, df, bench, cfg: dict) -> dict | None:
     O, H, L, C, V = (df[k].to_numpy(dtype=float) for k in ("Open", "High", "Low", "Close", "Volume"))
     dates = [d.date().isoformat() for d in df.index]
     t = len(C) - 1
-    if t < 15:
+    if t < 7:                       # eight sessions: an IPO base can form in its second week
         return None
     ipo_sessions = len(C) if len(C) < 130 else None   # a new issue: fewer than ~6 months of trading
     s21, s50, s200 = ema(C, 21), sma(C, 50), sma(C, 200)
@@ -581,7 +645,7 @@ def scan(cfg: dict, pass_name: str = "close") -> dict:
         f["score"] = round(story_score(f, cfg), 1)
         f["angle"] = angle(f)
 
-    from desk_extras import distribution_days, distribution_summary
+    from desk_extras import distribution_days, distribution_summary, follow_through
     pulse = {}
     for key, bsym in cfg.get("benchmarks", {}).items():
         d = prices.get(bsym)
@@ -594,6 +658,10 @@ def scan(cfg: dict, pass_name: str = "close") -> dict:
                       "vs_sma200": None if math.isnan(s200v) else pct(c[-1], s200v),
                       "from_hi52": pct(c[-1], float(d["High"].tail(252).max())),
                       "date": d.index[-1].date().isoformat()} | distribution_summary(distribution_days(d, cfg))
+        try:
+            pulse[key]["ftd"] = follow_through(d, float((cfg.get("distribution") or {}).get("ftd_min_gain_pct", 1.2)))
+        except Exception as e:  # noqa: BLE001
+            log(f"{bsym}: follow-through check failed ({e})")
     big = big_picture(pulse)
 
     # ── standing lists: breakouts this week, near a buy point, IPO watch, sell signals, groups
@@ -805,9 +873,36 @@ def big_picture(pulse: dict) -> dict:
         state = "Uptrend under pressure"
     else:
         state = "Market in correction"
-    return {"state": state, "dist_days": dd, "dist_weighted": dw,
-            "note": f"S&P 500 {spx.get('dist_days', 0)} distribution days (weighted {wtd(spx):.1f}), "
-                    f"Nasdaq {ndx.get('dist_days', 0)} ({wtd(ndx):.1f}), over the last 25 sessions."}
+    note = (f"S&P 500 {spx.get('dist_days', 0)} distribution days (weighted {wtd(spx):.1f}), "
+            f"Nasdaq {ndx.get('dist_days', 0)} ({wtd(ndx):.1f}), over the last 25 sessions.")
+    # Follow-through day (Dec 3, 2026). As IBD does it: an FTD on either index turns a correction into a confirmed
+    # uptrend and the distribution count starts over from the FTD; four distribution days since then put it under
+    # pressure. A rally attempt without one is named, day count included, so the FTD can't slip by unnoticed.
+    ftds = [(name, x["ftd"]) for name, x in (("Nasdaq", ndx), ("S&P 500", spx)) if (x.get("ftd") or {}).get("state") == "ftd"]
+    rally = [(name, x["ftd"]) for name, x in (("Nasdaq", ndx), ("S&P 500", spx)) if (x.get("ftd") or {}).get("state") == "rally"]
+    ftd = None
+    if ftds and state != "Confirmed uptrend":
+        name, ftd = min(ftds, key=lambda t: t[1]["ftd_date"])
+        since = max(sum(1 for r in (x.get("dist_detail") or []) if r["kind"] == "distribution" and r["date"] > ftd["ftd_date"])
+                    for x in (spx, ndx) if x)
+        state = "Confirmed uptrend" if since < 4 else "Uptrend under pressure"
+        note = (f"Follow-through day {ftd['ftd_date']}: the {name} rose {ftd['ftd_chg']:.1f}% on {ftd['ftd_vol_ratio']:.2f}x the prior "
+                f"session's volume, rally day {_rally_day_of(ftd)} off the {ftd['day0']} low of {ftd['day0_low']:,.2f}. "
+                f"{since} distribution day{'' if since == 1 else 's'} since. A close under {ftd['day0_low']:,.2f} undoes it. ") + note
+    elif ftds:
+        name, ftd = min(ftds, key=lambda t: t[1]["ftd_date"])
+        note = f"Last follow-through day {ftd['ftd_date']} ({name} {ftd['ftd_chg']:+.1f}%). " + note
+    elif rally and state == "Market in correction":
+        name, r = max(rally, key=lambda t: t[1]["rally_day"] or 0)
+        state = "Market in correction: rally attempt"
+        note = (f"Rally attempt day {r['rally_day']} off the {name}'s {r['day0']} low of {r['day0_low']:,.2f}. A follow-through day "
+                f"is day 4 or later, up 1.2%+ on higher volume than the session before. ") + note
+    return {"state": state, "dist_days": dd, "dist_weighted": dw, "ftd": ftd, "note": note}
+
+
+def _rally_day_of(ftd: dict) -> str:
+    """The FTD's rally-day number isn't stored; rally_day counts to today. Shown only when it can be worked out."""
+    return str(ftd.get("ftd_rally_day") or "4+")
 
 
 # ────────────────────────────────────────────────────────────────────────── prose fallback (no Claude)

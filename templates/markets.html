@@ -314,7 +314,7 @@
     {{ mini("In the buy range", ed.lists.in_buy_range, "Between the buy point and 5% above it.", "in_buy_range") }}
     {{ mini("Near a buy point", ed.lists.near_buy_point, "Within 5% below a buy point, base complete.", "near_buy_point") }}
     {{ mini("RS line new highs", ed.lists.blue_dots, "The RS line (stock vs the S&P 500) closed at a new 52-week high today. Names still under their buy point are listed first: relative strength leading price is the setup worth the most.") }}
-    {{ mini("Aggressive entries", ed.lists.aggressive, "Early entries before the standard buy point: a handle high, a downtrend-line break, a 50-day or 21-day bounce inside the base, or a tight shelf in the right side. Higher failure rate than the real buy point; the stop is tighter.") }}
+    {{ mini("Early entries", ed.lists.aggressive, "Entries before the standard buy point clears: a reclaim of the 21-day or 10-day line, an undercut & rally of a prior low, a downtrend-line break, a handle high, a 50-day or 21-day bounce, or a tight shelf in the right side. Higher failure rate than the real buy point; the stop is tighter.") }}
     {{ mini("IPO watch", ed.lists.ipo_watch, "New issues with under six months of trading.") }}
     {{ mini("Sell signals", ed.lists.sell_signals, "Leaders breaking the 50-day line, or 7%+ under a buy point after a breakout.") }}
   </div>
@@ -346,13 +346,15 @@
   {% for x in webster.sectors %}{% if x.passing %}
   <details class="wbsec" id="wb-{{ loop.index }}"><summary>{{ x.sector }} &middot; {{ x.passing }} passing &middot; week {% if x.wk is not none %}{{ '%+.1f'|format(x.wk) }}%{% endif %}</summary>
   <div class="tblwrap"><table class="board">
-    <tr><th>Sym</th><th>Company</th><th>Last</th><th>RS</th><th>Week</th><th>Month</th><th>vs 50-day</th><th>vs 200-day</th><th>$ vol/day</th></tr>
+    <tr><th>Sym</th><th>Company</th><th>Last</th><th>RS</th><th>Week</th><th>Month</th><th>Buy point</th><th>vs buy pt</th><th>vs 50-day</th><th>vs 200-day</th><th>$ vol/day</th></tr>
     {% for r in webster.rows if r.sector == x.sector %}<tr class="{{ 'dv75' if r.dv75 else 'dv25' }}">
       <td class="sym"><a class="tk" href="#chart={{ r.sym }}" data-sym="{{ r.sym }}">{{ r.sym }}</a></td>
       <td class="st" style="white-space:normal;text-align:left">{{ r.name or '' }}{% if r.industry %} &middot; {{ r.industry }}{% endif %}</td>
       <td>{{ '%.2f'|format(r.close) }}</td><td>{{ r.rs if r.rs is not none else '–' }}</td>
       <td class="{{ 'pos' if (r.wk or 0) >= 0 else 'neg' }}">{% if r.wk is not none %}{{ '%+.1f'|format(r.wk) }}%{% else %}–{% endif %}</td>
       <td class="{{ 'pos' if (r.mo or 0) >= 0 else 'neg' }}">{% if r.mo is not none %}{{ '%+.1f'|format(r.mo) }}%{% else %}–{% endif %}</td>
+      <td>{% if r.bp %}{{ '%.2f'|format(r.bp) }}{% else %}–{% endif %}</td>
+      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is defined and r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
       <td class="pos">{{ '%+.1f'|format(r.vs50) }}%</td><td class="pos">{{ '%+.1f'|format(r.vs200) }}%</td>
       <td>{{ r.dv|money }}</td>
     </tr>{% endfor %}

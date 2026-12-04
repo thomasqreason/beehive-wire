@@ -46,17 +46,42 @@ def aggressive_entries(H, L, C, V, t: int, base: dict | None, s21, s50, status: 
     Only computed while the stock is still under its buy point (no breakout yet)."""
     import numpy as np
     out = []
-    if not base or base.get("breakout") is not None or status in ("extended", "no_base"):
+    if (base and base.get("breakout") is not None) or status == "extended" or t < 9:
         return out
-    pivot = float(base["pivot"])
-    rim, low_i = int(base["rim"]), int(base["low_i"])
     close = float(C[t])
 
-    def add(kind, price, note, where=None):
+    def add(kind, price, note, where=None, today=False):
         price = round(float(price), 2)
         rel = (close / price - 1) * 100
         out.append({"kind": kind, "price": price, "note": note, "from_price": round(rel, 1), "live": -6 <= rel <= 3,
-                    "date": dates[where] if where is not None else None})
+                    "date": dates[where] if where is not None else None, "today": bool(today)})
+
+    # 0. Moving-average reclaims and the undercut-and-rally (Dec 3, 2026: Todd wants the early signals IBD uses now,
+    #    not only the late breakout). These need no finished base, so a young IPO gets them too.
+    s10 = np.full(len(C), np.nan)
+    if len(C) >= 10:
+        cs = np.cumsum(np.insert(np.asarray(C, dtype=float), 0, 0.0))
+        s10[9:] = (cs[10:] - cs[:-10]) / 10
+    for name, line in (("21-day line reclaim", s21), ("10-day line reclaim", s10)):
+        if np.isnan(line[t]) or np.isnan(line[t - 1]):
+            continue
+        below = [k for k in range(max(1, t - 5), t) if not np.isnan(line[k]) and C[k] < line[k]]
+        if close > line[t] and C[t - 1] <= line[t - 1] and below and (np.isnan(s50[t]) or close > s50[t] * 0.97):
+            add(name, close, f"closed back above the {name.split(' line')[0]} line after {len(below)} session"
+                             f"{'' if len(below) == 1 else 's'} under it — an early entry; a close back under the line is the stop", t, True)
+            break   # one MA signal a day: the 21-day outranks the 10-day
+    lo_from = max(1, t - 25)
+    if t - lo_from >= 8:
+        k = int(lo_from + np.argmin(L[lo_from:t - 2]))      # the prior low, at least 3 sessions back
+        prior_low = float(L[k])
+        if L[t] < prior_low and close > prior_low and close > C[t - 1] and close >= (H[t] + L[t]) / 2:
+            add("undercut & rally", H[t] + 0.10, f"undercut the {dates[k]} low of {prior_low:.2f} and closed back above it "
+                                                 "near the day's high; the entry is over today's high, today's low is the stop", t, True)
+
+    if not base or status == "no_base":
+        return out[:3]
+    pivot = float(base["pivot"])
+    rim, low_i = int(base["rim"]), int(base["low_i"])
 
     # 1. Handle high: a swing high in the last ~25 sessions, 3-15% under the pivot, with a shallow dip after it.
     lo_w = max(rim + 3, t - 25)
@@ -88,7 +113,7 @@ def aggressive_entries(H, L, C, V, t: int, base: dict | None, s21, s50, status: 
                     recent = any(C[k] > H[rim] + slope * (k - rim) >= C[k - 1] for k in range(max(rim + 2, t - 3), t + 1))
                     if close > line_t and (crossed or recent) and close < pivot:
                         add("downtrend line break", line_t, f"closed above the line drawn from the {dates[rim]} high through the "
-                                                             f"{dates[j]} high; an early entry while the base finishes")
+                                                             f"{dates[j]} high; an early entry while the base finishes", today=crossed)
 
     # 3. Bounce off the 21-day or 50-day line inside the base (uptrend intact: price above the 50-day).
     if not (np.isnan(s50[t]) or np.isnan(s21[t])) and close > s50[t] and C[t] > C[t - 1]:
@@ -355,6 +380,40 @@ def distribution_summary(rows: list[dict]) -> dict:
             "dist_detail": rows}
 
 
+def follow_through(df, min_gain_pct: float = 1.2, lookback: int = 40, min_drop_pct: float = 7.0) -> dict | None:
+    """IBD's rally attempt and follow-through day (Dec 3, 2026: the desk never called the Nov 30 FTD).
+    Day 0 is the lowest low of the last `lookback` sessions, if it sat `min_drop_pct`+ under the prior 52-week high.
+    Rally day 1 is the first up close from Day 0 on (Day 0 itself counts if it closed up). A follow-through is rally
+    day 4 or later, up `min_gain_pct`+ on volume above the prior session. A low under Day 0's low ends the attempt
+    (the next lower low becomes Day 0, which taking the window's lowest low already does).
+    Returns {day0, day0_low, rally_day, ftd_date, ftd_chg, ftd_vol_ratio, state} with state 'ftd' or 'rally' or None."""
+    import numpy as np
+    C, H, L, V = (df[c].to_numpy(dtype=float) for c in ("Close", "High", "Low", "Volume"))
+    n = len(C)
+    if n < 30:
+        return None
+    lo = max(1, n - lookback)
+    d0 = int(lo + np.argmin(L[lo:]))
+    hi_before = float(np.max(H[max(0, d0 - 252):d0 + 1]))
+    if (1 - L[d0] / hi_before) * 100 < min_drop_pct:
+        return None
+    dates = [x.date().isoformat() for x in df.index]
+    day1 = next((i for i in range(d0, n) if C[i] > C[i - 1]), None)
+    out = {"day0": dates[d0], "day0_low": round(float(L[d0]), 2), "rally_day": None, "ftd_date": None,
+           "ftd_chg": None, "ftd_vol_ratio": None, "state": None}
+    if day1 is None:
+        return out
+    out["rally_day"] = n - day1       # today's rally-day number
+    out["state"] = "rally"
+    for i in range(day1 + 3, n):            # rally day 4 onward
+        chg = (C[i] / C[i - 1] - 1) * 100
+        if chg >= min_gain_pct and V[i - 1] > 0 and V[i] > V[i - 1]:
+            out.update(ftd_date=dates[i], ftd_chg=round(float(chg), 2), ftd_vol_ratio=round(float(V[i] / V[i - 1]), 2), state="ftd",
+                       ftd_rally_day=i - day1 + 1)
+            break
+    return out
+
+
 # ────────────────────────────────────────────────────────────────────────── alerts (ntfy)
 
 SENT_FILE = DATA / "alerts_sent.json"
@@ -410,6 +469,17 @@ def breakout_alerts(facts: list[dict], site_url: str, live_note: str = "") -> li
                         "body": f"{f['sym']} {f['close']:.2f} ({f.get('from_pivot', 0):+.1f}% past the buy point), volume {(f.get('vol_ratio') or 0):.1f}x average"
                                 f"{', ' + live_note if live_note else ''}. Buy range to {b.get('buy_max', 0):.2f}.",
                         "url": f"{site_url}markets/#chart={f['sym']}"})
+        # Early entries that triggered today (Dec 3, 2026): a reclaim of the 21- or 10-day line, an undercut & rally,
+        # a downtrend-line break — the signal before the buy point clears.
+        for a in f.get("aggressive") or []:
+            if a.get("today"):
+                bp = b.get("buy_point")
+                out.append({"key": f"ee:{f['sym']}:{f['date']}:{a['kind']}", "title": f"{f['sym']} early entry: {a['kind']}",
+                            "body": f"{f['sym']} {f['close']:.2f}. {a['note'][0].upper() + a['note'][1:]}."
+                                    + (f" Standard buy point {bp:.2f} ({f.get('from_pivot') or 0:+.1f}% away)." if bp else "")
+                                    + (f" {live_note}." if live_note else ""),
+                            "url": f"{site_url}markets/#chart={f['sym']}"})
+                break
     return out
 
 
@@ -451,6 +521,13 @@ def webster_screen(prices: dict, rs_rank_of, idents: dict, cfg: dict, now, live:
     fewest passing). Runs on every Stocks-on-the-Move pass over the same ~600-name universe."""
     import numpy as np
     rows, members = [], {}
+    bps = {}   # buy points from the desk's latest screen (Dec 3, 2026: every list shows the distance from the buy point)
+    try:
+        sc = json.loads((DATA / "screen.json").read_text(encoding="utf-8"))
+        ci, bi = sc["cols"].index("sym"), sc["cols"].index("bp")
+        bps = {r[ci]: r[bi] for r in sc["rows"] if r[bi]}
+    except Exception:  # noqa: BLE001
+        pass
     for sym, d in prices.items():
         if sym.startswith("^") or len(d) < 205:
             continue
@@ -471,7 +548,8 @@ def webster_screen(prices: dict, rs_rank_of, idents: dict, cfg: dict, now, live:
         rows.append({"sym": sym, "name": (idents.get(sym) or {}).get("name"), "industry": (idents.get(sym) or {}).get("industry"),
                      "sector": sector, "close": round(close, 2), "dv": int(dv), "dv75": dv >= 75e6, "rs": rs_rank_of(sym),
                      "wk": round(wk, 1) if wk is not None else None, "mo": round(mo, 1) if mo is not None else None,
-                     "vs50": round((close / s50 - 1) * 100, 1), "vs200": round((close / s200 - 1) * 100, 1)})
+                     "vs50": round((close / s50 - 1) * 100, 1), "vs200": round((close / s200 - 1) * 100, 1),
+                     "bp": bps.get(sym), "from_pivot": round((close / bps[sym] - 1) * 100, 1) if bps.get(sym) else None})
     sectors = []
     for sec, mem in members.items():
         passing = [r for r in rows if r["sector"] == sec]

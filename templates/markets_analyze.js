@@ -58,7 +58,7 @@
   function analyze(sym, bars, opt) {
     opt = opt || {};
     var O = bars.o, H = bars.h, L = bars.l, C = bars.c, V = bars.v, dates = bars.d;
-    var t = C.length - 1; if (t < 15) return null;
+    var t = C.length - 1; if (t < 7) return null;   // eight sessions: a new issue (ANT, Dec 2026)
     var ipo = C.length < 130 ? C.length : null;
     var s21 = ema(C, 21), s50 = sma(C, 50), s200 = sma(C, 200);
     var avgv50 = t >= 10 ? mean(V, Math.max(0, t - 50), t) : V[t];

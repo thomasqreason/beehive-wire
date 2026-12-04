@@ -166,7 +166,7 @@ async function dailyBars(sym) {
     }
     cols.d.push(d); cols.o.push(o); cols.h.push(h); cols.l.push(l); cols.c.push(c); cols.v.push(v);
   });
-  if (cols.d.length < 15) return null;
+  if (cols.d.length < 8) return null;               // a new issue charts from its second week (ANT, Dec 2026)
   // Today's bar (Dec 3, 2026): Yahoo's range=2y daily series often leaves out the current session (or sends it
   // with no volume, which the filter above drops) until late at night, so a typed ticker's chart ran a day
   // behind. When the quote's own session date is newer than the last bar, build that bar from the day's

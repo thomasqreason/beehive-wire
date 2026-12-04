@@ -243,7 +243,7 @@ def index_bars(d: str) -> dict:
 def follow_through(bars: dict, prev_state: str | None) -> bool:
     """O'Neil's follow-through day, only when the desk's prior read was a correction: on day four or later of a
     rally off the low of the last 25 sessions, a gain of 1.25% or more on volume above the prior session."""
-    if not bars or prev_state != "Market in correction":
+    if not bars or not (prev_state or "").startswith("Market in correction"):
         return False
     c, v = bars["c"], bars["v"]
     if len(c) < 30:

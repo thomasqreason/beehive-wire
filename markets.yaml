@@ -57,7 +57,10 @@ universe:
   healthcare:   [NVO, ABBV, ISRG, VRTX, REGN, AMGN, TMO, BSX, SYK, ALNY, NTRA, INSM, EXEL, TMDX, GILD, MRK, PFE]
   consumer:     [CMG, SBUX, MCD, NKE, LULU, DECK, ONON, TJX, ROST, ULTA, CAVA, SFM, DASH, UBER, ABNB, BKNG, RCL, MELI, SE, CVNA, TKO, DIS]
   crypto_metals: [MSTR, MARA, RIOT, CLSK, GLD, SLV, NEM, AEM, FCX, AA, CLF, NUE, STLD]
-  recent_ipos:  [CRWV, CRCL, CHYM, KLAR, FIG, SPCX, BLSH, GEMI, NMAX, VENU, ETOR, TTAN, SAIL, RBRK, NBIS, CORZ, TEM, ASTS]
+  # Hand list. New issues of $250M+ priced on Nasdaq/NYSE in the last 180 days are also added on their own from
+  # Nasdaq's IPO calendar (markets.py recent_ipos_auto, cached a day in data/markets/ipos.json) — ANT was missed
+  # for two weeks in Nov 2026 because this list was the only way in.
+  recent_ipos:  [ANT, CRWV,CRCL, CHYM, KLAR, FIG, SPCX, BLSH, GEMI, NMAX, VENU, ETOR, TTAN, SAIL, RBRK, NBIS, CORZ, TEM, ASTS]
 
 benchmarks:
   spx: "^GSPC"
