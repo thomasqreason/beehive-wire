@@ -8235,5 +8235,47 @@
 "day": 45,
 "pass": 5,
 "no": "45.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-04",
+"at": "2026-12-04T19:51:06+00:00",
+"href": "movers/2026-12-04-1251.html",
+"syms": [
+"ULTA",
+"SNDK",
+"IOT",
+"BLSH"
+],
+"heads": [
+"ULTA +5.8% on 1.9x volume, nearing buy point",
+"SNDK +3.6% on 1.7x volume, no base"
+],
+"extra": "2 qualifiers",
+"live": true,
+"day": 45,
+"pass": 6,
+"no": "45.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-04",
+"at": "2026-12-04T19:54:35+00:00",
+"href": "2026-12-04.html#pass-midday",
+"syms": [
+"ANT",
+"TMO",
+"AMGN"
+],
+"heads": [
+"Anthropic Holds Near High As Stock Set To Join Nasdaq-100",
+"Thermo Fisher Gains 1.5% As It Wins Wider FDA Clearance",
+"Amgen Rises 1.5% As Nasdaq Slides, Sjögren's Drug In Focus"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 45,
+"pass": 7,
+"no": "45.7"
 }
 ]
