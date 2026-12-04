@@ -23,7 +23,7 @@
   {% if ed.pulse %}
   <div class="pulse">
     {% for key, p in ed.pulse.items() %}
-    <div><b>{{ {'spx':'S&P 500','nasdaq':'Nasdaq','dow':'Dow'}.get(key, key) }}</b> {{ '%.2f'|format(p.close) }}
+    <div><b>{{ {'spx':'S&P 500','nasdaq':'Nasdaq','dow':'Dow','nyse':'NYSE'}.get(key, key) }}</b> {{ '%.2f'|format(p.close) }}
       <span class="{{ 'pos' if (p.chg_pct or 0) >= 0 else 'neg' }}">{{ '%+.1f'|format(p.chg_pct or 0) }}%</span>
       {% if p.vs_sma50 is not none %}<span style="color:var(--mut)">&middot; {{ '%+.1f'|format(p.vs_sma50) }}% vs 50-day</span>{% endif %}
       {% if p.dist_days is not none %}<span style="color:var(--mut)">&middot; {{ p.dist_days }} dist. day{{ '' if p.dist_days == 1 else 's' }}{% if p.dist_weighted is defined and p.dist_weighted is not none %} ({{ '%.1f'|format(p.dist_weighted) }} wtd){% endif %}</span>{% endif %}

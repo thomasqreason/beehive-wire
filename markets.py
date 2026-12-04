@@ -885,7 +885,9 @@ def big_picture(pulse: dict) -> dict:
             return datetime.fromisoformat(ds).strftime("%a %b %-d")
         except Exception:  # noqa: BLE001
             return ds
-    pairs = [(name, x.get("ftd")) for name, x in (("Nasdaq", ndx), ("S&P 500", spx)) if x and x.get("ftd")]
+    # Any of the four major indexes can follow through (Todd, Dec 3, 2026): Nasdaq, S&P 500, Dow, NYSE Composite.
+    pairs = [(name, x.get("ftd")) for name, x in (("Nasdaq", ndx), ("S&P 500", spx), ("Dow", pulse.get("dow") or {}),
+                                                  ("NYSE Composite", pulse.get("nyse") or {})) if x and x.get("ftd")]
     ftds = [(nm, f) for nm, f in pairs if f.get("state") == "ftd"]
     border = [(nm, f) for nm, f in pairs if f.get("state") == "borderline"]
     rally = [(nm, f) for nm, f in pairs if f.get("state") == "rally"]

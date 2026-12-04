@@ -66,6 +66,7 @@ benchmarks:
   spx: "^GSPC"
   nasdaq: "^IXIC"
   dow: "^DJI"
+  nyse: "^NYA"      # NYSE Composite (Dec 3, 2026: a follow-through on any of the four counts)
 
 # The Lesson topics, in rotation (one each Friday, or any run with MARKETS_CORNER=1).
 # Each is written against a real chart from that day's edition.
