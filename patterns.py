@@ -97,6 +97,9 @@ def _cup_family(H, L, C, t, r):
         out.append(_cand("flat base", r, r, rim_hi, b0, low, low_i, end, depth, 70 - weak - (5 if end - r < 25 else 0)))
         return out
     if end - r < 30:
+        # 4-5 weeks and deeper than a flat base: too short for a cup, still a consolidation with a pivot
+        if depth <= 0.35:
+            out.append(_cand("consolidation", r, r, rim_hi, b0, low, low_i, end, depth, 55 - weak))
         return out
     deep = max(0.0, depth - 0.33) * 100 + weak
     out.append(_cand("cup", r, r, rim_hi, b0, low, low_i, end, depth, 62 - deep))

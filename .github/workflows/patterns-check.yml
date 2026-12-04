@@ -16,6 +16,6 @@ jobs:
       - run: |
           git fetch -q origin main --depth=1
           mkdir -p /tmp/old && git show FETCH_HEAD:markets.py > /tmp/old/markets.py && git show FETCH_HEAD:desk_extras.py > /tmp/old/desk_extras.py
-          DEBUG_SYMS='ZS PANW LYCA' python tests/compare_bases.py /tmp/old
+          DEBUG_SYMS='HWM ZS' python tests/compare_bases.py /tmp/old
       - uses: actions/upload-artifact@v4
         with: { name: prices, path: prices.pkl, retention-days: 3 }

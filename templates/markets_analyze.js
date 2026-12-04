@@ -90,7 +90,10 @@
       if (depth < 0.03 || depth > MAX_DEPTH) return out;
       var up = priorUp(H, L, r), weak = (up != null && up < MIN_UP) ? 20 : 0;
       if (depth <= 0.15) { out.push(cand("flat base", r, r, rimHi, b0, low, lowI, end, depth, 70 - weak - (end - r < 25 ? 5 : 0))); return out; }
-      if (end - r < 30) return out;
+      if (end - r < 30) {
+        if (depth <= 0.35) out.push(cand("consolidation", r, r, rimHi, b0, low, lowI, end, depth, 55 - weak));
+        return out;
+      }
       var deep = Math.max(0, depth - 0.33) * 100 + weak;
       out.push(cand("cup", r, r, rimHi, b0, low, lowI, end, depth, 62 - deep));
       var lim = end - 5;
