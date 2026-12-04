@@ -1,0 +1,293 @@
+{
+ "fetched": "2026-12-04T13:51:38+00:00",
+ "ipos": [
+  {
+   "sym": "ANT",
+   "name": "Anthropic, PBC",
+   "priced": "2026-11-19",
+   "deal": 81340000000.0
+  },
+  {
+   "sym": "LYCA",
+   "name": "Lycia Therapeutics, Inc.",
+   "priced": "2026-10-23",
+   "deal": 317520000.0
+  },
+  {
+   "sym": "ACCV",
+   "name": "Accelevation Holdings Corp.",
+   "priced": "2026-09-30",
+   "deal": 540000000.0
+  },
+  {
+   "sym": "ADRX",
+   "name": "ADARx Pharmaceuticals, Inc.",
+   "priced": "2026-09-25",
+   "deal": 446250000.0
+  },
+  {
+   "sym": "ETRA",
+   "name": "Electra Therapeutics, Inc.",
+   "priced": "2026-09-18",
+   "deal": 350000010.0
+  },
+  {
+   "sym": "HYACU",
+   "name": "Haymaker Acquisition Corp V",
+   "priced": "2026-09-17",
+   "deal": 250000000.0
+  },
+  {
+   "sym": "IPHXU",
+   "name": "Inflection Point Acquisition Corp. VIII",
+   "priced": "2026-08-28",
+   "deal": 250000000.0
+  },
+  {
+   "sym": "LYNX",
+   "name": "Lyntris Inc.",
+   "priced": "2026-08-19",
+   "deal": 297500000.0
+  },
+  {
+   "sym": "TBCVU",
+   "name": "Thunder Bridge Capital Partners V, Ltd.",
+   "priced": "2026-08-13",
+   "deal": 261000000.0
+  },
+  {
+   "sym": "LTGO",
+   "name": "Latigo Biotherapeutics, Inc.",
+   "priced": "2026-08-07",
+   "deal": 345600000.0
+  },
+  {
+   "sym": "BRVE",
+   "name": "Braveheart Bio, Inc.",
+   "priced": "2026-08-06",
+   "deal": 382500000.0
+  },
+  {
+   "sym": "ATTO",
+   "name": "Attovia Therapeutics, Inc.",
+   "priced": "2026-08-05",
+   "deal": 289000000.0
+  },
+  {
+   "sym": "XIIIU",
+   "name": "Churchill Capital Corp XIII",
+   "priced": "2026-07-31",
+   "deal": 360000000.0
+  },
+  {
+   "sym": "JMKE",
+   "name": "Jersey Mike's Subs Inc.",
+   "priced": "2026-07-30",
+   "deal": 1000000003.0
+  },
+  {
+   "sym": "BRTMU",
+   "name": "B&R Technology Merger Corp.",
+   "priced": "2026-07-21",
+   "deal": 325000000.0
+  },
+  {
+   "sym": "AMACU",
+   "name": "AMR Resources Acquisition Corp.",
+   "priced": "2026-07-17",
+   "deal": 250000000.0
+  },
+  {
+   "sym": "CSQR",
+   "name": "Csquare, Inc.",
+   "priced": "2026-07-16",
+   "deal": 1050000000.0
+  },
+  {
+   "sym": "SKHY",
+   "name": "SK hynix Inc.",
+   "priced": "2026-07-10",
+   "deal": 26507100000.0
+  },
+  {
+   "sym": "FDMMU",
+   "name": "Freedom Metals Acquisition Corp.",
+   "priced": "2026-07-08",
+   "deal": 275000000.0
+  },
+  {
+   "sym": "BCCQU",
+   "name": "Bleichroeder Acquisition Corp. III",
+   "priced": "2026-07-07",
+   "deal": 300000000.0
+  },
+  {
+   "sym": "ITG",
+   "name": "ITG, Inc./DE/",
+   "priced": "2026-07-01",
+   "deal": 312195136.0
+  },
+  {
+   "sym": "BSP",
+   "name": "Bending Spoons S.p.A.",
+   "priced": "2026-07-01",
+   "deal": 1681159435.0
+  },
+  {
+   "sym": "OSPRU",
+   "name": "Osprey Acquisition Corp. III",
+   "priced": "2026-07-01",
+   "deal": 261000000.0
+  },
+  {
+   "sym": "CGCFU",
+   "name": "Cartesian Growth Corp IV",
+   "priced": "2026-06-25",
+   "deal": 250000000.0
+  },
+  {
+   "sym": "DPC",
+   "name": "DPC Holdings PLC",
+   "priced": "2026-06-25",
+   "deal": 919333305.0
+  },
+  {
+   "sym": "GHXIU",
+   "name": "Gores Holdings XI, Inc.",
+   "priced": "2026-06-23",
+   "deal": 312000000.0
+  },
+  {
+   "sym": "KARD",
+   "name": "Kardigan, Inc.",
+   "priced": "2026-06-18",
+   "deal": 400000000.0
+  },
+  {
+   "sym": "CAES",
+   "name": "Cantor Equity Partners VII, Inc.",
+   "priced": "2026-06-17",
+   "deal": 250000000.0
+  },
+  {
+   "sym": "SPCX",
+   "name": "SPACE EXPLORATION TECHNOLOGIES CORP",
+   "priced": "2026-06-12",
+   "deal": 74999999925.0
+  },
+  {
+   "sym": "EROC",
+   "name": "ERock, Inc.",
+   "priced": "2026-06-10",
+   "deal": 600000006.0
+  },
+  {
+   "sym": "PBLS",
+   "name": "Parabilis Medicines, Inc.",
+   "priced": "2026-06-10",
+   "deal": 670000000.0
+  },
+  {
+   "sym": "LFTO",
+   "name": "Liftoff Mobile, Inc.",
+   "priced": "2026-06-04",
+   "deal": 437000000.0
+  },
+  {
+   "sym": "SSMR",
+   "name": "Sunshine Silver Mining & Refining Co",
+   "priced": "2026-06-04",
+   "deal": 270000000.0
+  },
+  {
+   "sym": "QNT",
+   "name": "Quantinuum Inc.",
+   "priced": "2026-06-04",
+   "deal": 1680000000.0
+  },
+  {
+   "sym": "INIO",
+   "name": "INNIO N.V.",
+   "priced": "2026-06-04",
+   "deal": 2430000000.0
+  },
+  {
+   "sym": "AADX",
+   "name": "Applied Aerospace & Defense, Inc.",
+   "priced": "2026-06-03",
+   "deal": 650000000.0
+  },
+  {
+   "sym": "KEYYU",
+   "name": "Keystone Acquisition Corp.",
+   "priced": "2026-06-03",
+   "deal": 250000000.0
+  },
+  {
+   "sym": "LCLN",
+   "name": "Lincoln International, Inc.",
+   "priced": "2026-05-20",
+   "deal": 420999760.0
+  },
+  {
+   "sym": "GUACU",
+   "name": "Berto Acquisition Corp. II",
+   "priced": "2026-05-15",
+   "deal": 274000000.0
+  },
+  {
+   "sym": "CBRS",
+   "name": "Cerebras Systems Inc.",
+   "priced": "2026-05-14",
+   "deal": 5550000000.0
+  },
+  {
+   "sym": "EROK",
+   "name": "EagleRock Land, LLC",
+   "priced": "2026-05-14",
+   "deal": 320050000.0
+  },
+  {
+   "sym": "BXDC",
+   "name": "Blackstone Digital Infrastructure Trust Inc.",
+   "priced": "2026-05-14",
+   "deal": 1750000000.0
+  },
+  {
+   "sym": "GMRS",
+   "name": "GMR Solutions Inc.",
+   "priced": "2026-05-13",
+   "deal": 478723395.0
+  },
+  {
+   "sym": "FRVO",
+   "name": "Fervo Energy Co",
+   "priced": "2026-05-13",
+   "deal": 1890000000.0
+  },
+  {
+   "sym": "ODTX",
+   "name": "Odyssey Therapeutics, Inc.",
+   "priced": "2026-05-08",
+   "deal": 279000000.0
+  },
+  {
+   "sym": "HAWK",
+   "name": "HawkEye 360, Inc.",
+   "priced": "2026-05-07",
+   "deal": 416000000.0
+  },
+  {
+   "sym": "SPTX",
+   "name": "Seaport Therapeutics, Inc.",
+   "priced": "2026-05-01",
+   "deal": 254880000.0
+  },
+  {
+   "sym": "COAG",
+   "name": "Hemab Therapeutics Holdings, Inc.",
+   "priced": "2026-05-01",
+   "deal": 301500000.0
+  }
+ ]
+}

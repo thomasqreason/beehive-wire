@@ -9,5 +9,16 @@
 "bo:ZS:2026-12-03": "2026-12-03",
 "bo:SAIL:2026-12-03": "2026-12-03",
 "bo:NET:2026-12-03": "2026-12-03",
-"bo:NOC:2026-12-03": "2026-12-03"
+"bo:NOC:2026-12-03": "2026-12-03",
+"ee:TXN:2026-12-03:21-day line reclaim": "2026-12-04",
+"ee:DUOL:2026-12-03:21-day line reclaim": "2026-12-04",
+"ee:RBRK:2026-12-03:21-day line reclaim": "2026-12-04",
+"ee:FTNT:2026-12-03:downtrend line break": "2026-12-04",
+"ee:TOST:2026-12-03:downtrend line break": "2026-12-04",
+"ee:DE:2026-12-03:21-day line reclaim": "2026-12-04",
+"ee:CHYM:2026-12-03:downtrend line break": "2026-12-04",
+"ee:ADRX:2026-12-03:downtrend line break": "2026-12-04",
+"ee:LTGO:2026-12-03:21-day line reclaim": "2026-12-04",
+"ee:JMKE:2026-12-03:downtrend line break": "2026-12-04",
+"bp:2026-12-04:Confirmed uptrend": "2026-12-04"
 }

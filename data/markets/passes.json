@@ -8069,5 +8069,66 @@
 "day": 44,
 "pass": 9,
 "no": "44.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-04",
+"at": "2026-12-04T13:52:24+00:00",
+"href": "2026-12-04.html#premarket",
+"syms": [
+"CPRT",
+"LEN",
+"LLY",
+"VEEV",
+"ARM",
+"CRWV",
+"COHR",
+"ALAB",
+"CRDO",
+"NBIS",
+"ORCL",
+"TER",
+"LITE"
+],
+"heads": [
+"CPRT +2.9% premarket, in base",
+"LEN +2.3% premarket, in base",
+"LLY +2.1% premarket, extended",
+"VEEV -8.1% premarket, in base",
+"ARM -7.7% premarket, in base",
+"CRWV -6.2% premarket, in base",
+"COHR -6.0% premarket, in base",
+"ALAB -5.7% premarket, in base",
+"CRDO -5.7% premarket, in base",
+"NBIS -5.5% premarket, in base",
+"ORCL -5.5% premarket, in base",
+"TER -5.3% premarket, in base"
+],
+"extra": "13 movers",
+"live": false,
+"day": 45,
+"pass": 1,
+"no": "45.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-04",
+"at": "2026-12-04T13:55:13+00:00",
+"href": "2026-12-04.html#pass-premarket",
+"syms": [
+"ARM",
+"CRWV",
+"ALAB"
+],
+"heads": [
+"Arm Sinks 7.7% Premarket, Erasing Thursday's Chip-Stock Rebound",
+"CoreWeave Drops 6.3% Premarket, Erasing Rally Tied To Cheaper Debt",
+"Astera Labs Drops 5.7% Premarket; Marvell CEO Sees No Dedicated Switch Market"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 45,
+"pass": 2,
+"no": "45.2"
 }
 ]
