@@ -75,7 +75,7 @@
       <td>{{ r.rs_rank if r.rs_rank is not none else '–' }}</td>
       <td class="st">{{ r.angle or (status_label[r.status] if r.status else '–') }}{% if r.base_kind %} &middot; {{ r.base_weeks }}w {{ r.base_kind }}{% endif %}</td>
       <td>{% if r.buy_point %}{{ '%.2f'|format(r.buy_point) }}&ndash;{{ '%.2f'|format(r.buy_max) }}{% else %}–{% endif %}</td>
-      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
+      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% else %}–{% endif %}</td>
       {{ earncell(r) }}
     </tr>{% endfor %}
     {% else %}
@@ -89,7 +89,7 @@
       <td>{{ r.rs_rank if r.rs_rank is not none else '–' }}</td>
       <td class="st">{{ r.angle or (status_label[r.status] if r.status else '–') }}{% if r.base_kind %} &middot; {{ r.base_weeks }}w {{ r.base_kind }}{% endif %}</td>
       <td>{% if r.buy_point %}{{ '%.2f'|format(r.buy_point) }}&ndash;{{ '%.2f'|format(r.buy_max) }}{% else %}–{% endif %}</td>
-      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
+      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% else %}–{% endif %}</td>
       {{ earncell(r) }}
     </tr>{% endfor %}
     {% endif %}
@@ -147,7 +147,7 @@
       <td>{{ '%.2f'|format(r.close) }}</td>
       <td>{{ r.rs_rank }}</td>
       <td class="st">{{ status_label[r.status] }}</td>
-      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
+      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% else %}–{% endif %}</td>
       <td>{% if r.vs_sma50 is not none %}{{ '%+.1f'|format(r.vs_sma50) }}%{% else %}–{% endif %}</td>
     </tr>{% endfor %}
   </table></div>
@@ -194,7 +194,10 @@
       <div><b>From buy point</b><span class="{{ 'pos' if (s.from_pivot or 0) >= 0 else 'neg' }}">{{ '%+.1f'|format(s.from_pivot or 0) }}%</span></div>
       <div><b>Base</b>{{ b.weeks }}-week {{ b.kind }}, {{ '%.0f'|format(b.depth) }}% deep</div>
       {% if b.inside %}<div><b>Inside a larger correction</b>{{ '%.2f'|format(b.inside.high) }} high on {{ b.inside.high_date }}, {{ '%.2f'|format(b.inside.low) }} low on {{ b.inside.low_date }}</div>{% endif %}
+      {% if b.handle %}<div><b>Handle</b>{{ '%.2f'|format(b.handle.high) }} high on {{ b.handle.high_date }}, {{ '%.2f'|format(b.handle.low) }} low on {{ b.handle.low_date }} ({{ '%.0f'|format(b.handle.depth) }}% deep)</div>{% endif %}
       {% if b.breakout_date %}<div><b>Breakout</b>{{ b.breakout_date }} on {{ '%.1f'|format(s.breakout_vol_ratio or 0) }}x volume</div>{% endif %}
+      {% elif s.from_hi52 is not none %}
+      <div><b>Base</b>None with a buy point yet &mdash; {{ '%.0f'|format(-s.from_hi52) }}% off the 52-week high</div>
       {% endif %}
       {% if s.ipo_sessions %}<div><b>New issue</b>{{ s.ipo_sessions }} sessions of trading</div>{% endif %}
       {% for a in (s.aggressive or []) %}<div><b>Early entry: {{ a.kind }}{% if a.today %} <span class="eetd">TODAY</span>{% endif %}</b>{{ '%.2f'|format(a.price) }} <span class="st">({{ '%+.1f'|format(a.from_price) }}% from here)</span></div>{% endfor %}
@@ -279,7 +282,7 @@
       <td><b>{{ r.composite }}</b></td>
       <td class="st">{{ status_label[r.status] }}{% if r.base_kind %} &middot; {{ r.base_kind }}{% endif %}</td>
       <td>{% if r.buy_point %}{{ '%.2f'|format(r.buy_point) }}&ndash;{{ '%.2f'|format(r.buy_max) }}{% else %}–{% endif %}</td>
-      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
+      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% else %}–{% endif %}</td>
       <td>{% if r.from_hi52 is not none %}{{ '%+.1f'|format(r.from_hi52) }}%{% else %}–{% endif %}</td>
       <td class="{{ 'pos' if (r.vs_sma50 or 0) >= 0 else 'neg' }}">{% if r.vs_sma50 is not none %}{{ '%+.1f'|format(r.vs_sma50) }}%{% else %}–{% endif %}</td>
     </tr>{% endfor %}
@@ -302,7 +305,7 @@
         <td class="sym">{% if r.sym in story_syms %}<a href="#{{ r.sym }}">{{ r.sym }}</a>{% else %}<a class="tk" href="#chart={{ r.sym }}" data-sym="{{ r.sym }}">{{ r.sym }}</a>{% endif %}</td>
         <td>{{ '%.2f'|format(r.close) }}</td>
         <td>{% if r.buy_point %}buy {{ '%.2f'|format(r.buy_point) }}{% endif %}</td>
-        <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% endif %}</td>
+        <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% endif %}</td>
         <td class="st">RS {{ r.rs_rank }}{% if r.base_weeks %} &middot; {{ r.base_weeks }}w {{ r.base_kind }}{% endif %}{% if r.ipo_sessions %} &middot; {{ r.ipo_sessions }} sessions{% endif %}{% if r.aggressive %} &middot; <span class="agg">{{ r.aggressive[0].kind }} {{ '%.2f'|format(r.aggressive[0].price) }}</span>{% endif %}</td>
       </tr>{% endfor %}
     </table>{% else %}<div class="none">None today.</div>{% endif %}
@@ -354,7 +357,7 @@
       <td class="{{ 'pos' if (r.wk or 0) >= 0 else 'neg' }}">{% if r.wk is not none %}{{ '%+.1f'|format(r.wk) }}%{% else %}–{% endif %}</td>
       <td class="{{ 'pos' if (r.mo or 0) >= 0 else 'neg' }}">{% if r.mo is not none %}{{ '%+.1f'|format(r.mo) }}%{% else %}–{% endif %}</td>
       <td>{% if r.bp %}{{ '%.2f'|format(r.bp) }}{% else %}–{% endif %}</td>
-      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is defined and r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
+      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is defined and r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% else %}–{% endif %}</td>
       <td class="pos">{{ '%+.1f'|format(r.vs50) }}%</td><td class="pos">{{ '%+.1f'|format(r.vs200) }}%</td>
       <td>{{ r.dv|money }}</td>
     </tr>{% endfor %}
@@ -427,7 +430,7 @@
       <td>{{ '%.2f'|format(r.close) }}</td>
       <td class="{{ 'pos' if (r.chg_pct or 0) >= 0 else 'neg' }}">{{ '%+.1f'|format(r.chg_pct or 0) }}%</td>
       <td>{{ r.rs_rank }}</td>
-      <td>{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
+      <td>{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% else %}–{% endif %}</td>
       <td>{{ '%.1f'|format(r.vol_ratio or 0) }}x</td>
       <td>{{ '%+.1f'|format(r.from_hi52 or 0) }}%</td>
       <td>{% if r.vs_sma50 is not none %}{{ '%+.1f'|format(r.vs_sma50) }}%{% else %}–{% endif %}</td>

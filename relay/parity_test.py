@@ -30,7 +30,7 @@ def synth(seed: int, n: int):
 
 FIELDS = ["date", "close", "chg", "chg_pct", "vol_ratio", "hi52", "from_hi52", "vs_sma50", "vs_sma200", "status", "from_pivot",
           "days_since_breakout", "new_high", "bounce50", "breakdown50", "ipo_sessions", "angle"]
-BASE = ["buy_point", "buy_max", "kind", "weeks", "depth", "rim_date", "low_date", "breakout_date"]
+BASE = ["buy_point", "buy_max", "kind", "weeks", "depth", "rim_date", "low_date", "breakout_date", "pivot_date", "handle", "quality"]
 
 def main() -> int:
     cfg = markets.load_cfg()

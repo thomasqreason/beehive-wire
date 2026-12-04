@@ -40,11 +40,13 @@
     f.bounce50 = !!(s50 && q.lo != null && q.lo <= s50 * 1.02 && price > s50 && price > prev && above50 >= 0.7);
     f.breakdown50 = !!(s50 && price < s50 * 0.98 && r.bdp && above50 >= 0.6);
     f.new_high = q.hi != null && q.hi >= r.hip;
+    f.from_hi52 = r.hip ? pct(price, Math.max(r.hip, q.hi || 0)) : null;
     f.ipo_sessions = r.ipo ? r.ipo + 1 : null;
     f.status = 'no_base'; f.from_pivot = null; f.days_since_breakout = null;
     var b = { bp: r.bp, bm: r.bm, kind: r.kind, wk: r.wk, pv: r.pv, dsb: r.dsb };
     // analyze() measures from the inner base only while price is 10%+ under the old high; above that, the old base
     if (r.opv && price >= r.opv * 0.90) b = { bp: r.obp, bm: r.obm, kind: r.okind, wk: r.owk, pv: r.opv, dsb: null };
+    if (b.bp && b.pv && price < b.pv * 0.85) b = {};   // no buy point until price is back within 15% of the pivot (patterns.py)
     if (b.bp) {
       var ds = b.dsb != null ? b.dsb : (price > b.pv ? 0 : null);   // dsb already counts today
       var fp = pct(price, b.bp);
@@ -77,7 +79,7 @@
         + '<td><b>+' + r.vol_pct + '%</b> <span class="st">(' + r.vol_ratio.toFixed(1) + 'x)</span></td><td>' + (r.rs_rank != null ? r.rs_rank : '–') + '</td>'
         + '<td class="st">' + esc(r.angle || LABEL[r.status] || '–') + (r.base_kind ? ' &middot; ' + r.base_weeks + 'w ' + esc(r.base_kind) : '') + '</td>'
         + '<td>' + (r.buy_point ? f2(r.buy_point) + '&ndash;' + f2(r.buy_max) : '–') + '</td>'
-        + '<td class="' + ((r.from_pivot || 0) >= 0 ? 'pos' : 'neg') + '">' + (r.from_pivot != null ? sg(r.from_pivot) : '–') + '</td>'
+        + '<td class="' + ((r.from_pivot || 0) >= 0 ? 'pos' : 'neg') + '">' + (r.from_pivot != null ? sg(r.from_pivot) : (r.from_hi52 != null ? '<span class="st">' + Math.round(-r.from_hi52) + '% off high</span>' : '–')) + '</td>'
         + earnCell(r.next_earnings) + '</tr>';
     });
     return h + '</table></div></div>';
@@ -87,7 +89,7 @@
     var h = '<table class="mini">';
     rows.forEach(function (r) {
       h += '<tr>' + symCell(r.sym).replace('class="sym story"', 'class="sym"') + '<td>' + f2(r.close) + '</td><td>' + (r.buy_point ? 'buy ' + f2(r.buy_point) : '') + '</td>'
-        + '<td class="' + ((r.from_pivot || 0) >= 0 ? 'pos' : 'neg') + '">' + (r.from_pivot != null ? sg(r.from_pivot) : '') + '</td>'
+        + '<td class="' + ((r.from_pivot || 0) >= 0 ? 'pos' : 'neg') + '">' + (r.from_pivot != null ? sg(r.from_pivot) : (r.from_hi52 != null ? '<span class="st">' + Math.round(-r.from_hi52) + '% off high</span>' : '')) + '</td>'
         + '<td class="st">RS ' + (r.rsd != null ? r.rsd : '–') + (r.base_weeks ? ' &middot; ' + r.base_weeks + 'w ' + esc(r.base_kind) : '') + (r.ipo_sessions ? ' &middot; ' + r.ipo_sessions + ' sessions' : '') + '</td></tr>';
     });
     return h + '</table>';

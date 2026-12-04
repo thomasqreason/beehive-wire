@@ -285,16 +285,28 @@ def analyze(sym: str, df, bench, cfg: dict) -> dict | None:
                             low=float(np.min(L[r:end + 1])), low_i=int(r + np.argmin(L[r:end + 1])))
         return None
 
-    # Regular names: a base is 20+ sessions. New issues: an IPO base can be as short as two weeks.
-    base = find_base(0, 8 if ipo_sessions else 20, (15, 25, 40, 60) if not ipo_sessions else (5, 10, 15, 25, 40))
-    # If the stock sits far under that high with no breakout, the actionable base is the one that formed
-    # AFTER the correction low (an IPO base under the first-day spike, or a base in the right side of a cup).
-    if base and base["breakout"] is None and C[t] < base["pivot"] * 0.90:
-        inner = find_base(base["low_i"] + 1, 8 if ipo_sessions else 20, (5, 10, 15, 25, 40))
-        if inner and inner["rim"] > base["low_i"]:
-            inner["inside"] = {"high": round(base["pivot"], 2), "high_date": dates[base["rim"]],
-                               "low": round(base["low"], 2), "low_date": dates[base["low_i"]]}
-            base = inner
+    # Regular names: the pattern engine (patterns.py, Dec 4, 2026) — cup with handle, cup, double bottom, flat base,
+    # ascending base, high tight flag — picks the base and its true pivot (a handle's high, a W's middle peak).
+    # New issues keep the IPO-base finder: an IPO base can be as short as two weeks.
+    if ipo_sessions:
+        base = find_base(0, 8, (5, 10, 15, 25, 40))
+        # If the stock sits far under that high with no breakout, the actionable base is the one that formed
+        # AFTER the correction low (an IPO base under the first-day spike).
+        if base and base["breakout"] is None and C[t] < base["pivot"] * 0.90:
+            inner = find_base(base["low_i"] + 1, 8, (5, 10, 15, 25, 40))
+            if inner and inner["rim"] > base["low_i"]:
+                inner["inside"] = {"high": round(base["pivot"], 2), "high_date": dates[base["rim"]],
+                                   "low": round(base["low"], 2), "low_date": dates[base["low_i"]]}
+                base = inner
+        if base:
+            base["kind"] = "IPO base"
+    else:
+        from patterns import best_base
+        base = best_base(H, L, C, t)
+    # No buy point is established until price is back within 15% of the pivot (or has cleared it and held
+    # within 15%): a stock deep in a base, or in a failed one, shows only its distance from the high (Dec 4, 2026).
+    if base and C[t] < base["pivot"] * 0.85:
+        base = None
     buy_zone = cfg["desk"].get("buy_zone_pct", 5)
     status, from_pivot, days_since, bo_vol = "no_base", None, None, None
     if base:
@@ -307,9 +319,6 @@ def analyze(sym: str, df, bench, cfg: dict) -> dict | None:
         status, from_pivot = status_at(C[t], buy_point, buy_zone, days_since)
         base["buy_point"] = buy_point
         base["buy_max"] = round(buy_point * (1 + buy_zone / 100), 2)
-        base["kind"] = "flat base" if base["depth"] <= 15 else ("cup" if base["depth"] <= 35 else "deep cup")
-        if ipo_sessions:
-            base["kind"] = "IPO base"
         base["weeks"] = max(1, round(base["length"] / 5))
 
     # ── flags
@@ -343,6 +352,7 @@ def analyze(sym: str, df, bench, cfg: dict) -> dict | None:
     if base:
         series["rim_i"] = base["rim"] - s0
         series["low_i"] = base["low_i"] - s0
+        series["piv_i"] = base.get("pivot_i", base["rim"]) - s0
         series["bo_i"] = (base["breakout"] - s0) if base["breakout"] is not None else None
     try:
         from desk_extras import frames, aggressive_entries
@@ -383,9 +393,14 @@ def analyze(sym: str, df, bench, cfg: dict) -> dict | None:
         ytd = pct(C[t], C[y0[0] - 1])
     base_out = None
     if base:
-        base_out = {k: v for k, v in base.items() if k not in ("rim", "low_i")}
+        base_out = {k: v for k, v in base.items() if k not in ("rim", "low_i", "pivot_i", "handle", "lows")}
         base_out.update(rim_date=dates[base["rim"]], low_date=dates[base["low_i"]],
-                        breakout_date=dates[base["breakout"]] if base["breakout"] is not None else None)
+                        breakout_date=dates[base["breakout"]] if base["breakout"] is not None else None,
+                        pivot_date=dates[base.get("pivot_i", base["rim"])])
+        if base.get("handle"):
+            hd = base["handle"]
+            base_out["handle"] = {"high": round(float(H[hd["high_i"]]), 2), "high_date": dates[hd["high_i"]],
+                                  "low": round(hd["low"], 2), "low_date": dates[hd["low_i"]], "depth": hd["depth"]}
     return {
         "sym": sym, "date": dates[t], "close": round(C[t], 2), "chg": chg, "chg_pct": chg_pct,
         "volume": int(V[t]), "avg_vol50": round(avgv50), "vol_ratio": vol_ratio,
@@ -958,8 +973,11 @@ def template_article(f: dict) -> dict:
     move += f", trading {f['vol_ratio']:.1f}x its 50-day average volume." if f.get("vol_ratio") else "."
     paras.append(move)
     if b:
+        piv_what = {"cup with handle": f"the handle's {b.get('pivot_date')} high", "double bottom": f"the middle peak of the W on {b.get('pivot_date')}",
+                    "ascending base": f"the third peak, on {b.get('pivot_date')}", "high tight flag": f"the flag's {b.get('pivot_date')} high"
+                    }.get(b["kind"], "that high")
         base_line = (f"The chart shows a {b['weeks']}-week {b['kind']} with a {b['depth']:.0f}% correction from the {b['rim_date']} high. "
-                     f"The buy point is {b['buy_point']:.2f}, ten cents above that high, and the buy range runs to {b['buy_max']:.2f}.")
+                     f"The buy point is {b['buy_point']:.2f}, ten cents above {piv_what}, and the buy range runs to {b['buy_max']:.2f}.")
         if b.get("breakout_date"):
             base_line += (f" Shares cleared the buy point on {b['breakout_date']}, with {f['breakout_vol_ratio']:.1f}x average"
                           f" volume that session, and now sit {f['from_pivot']:+.1f}% from it.")

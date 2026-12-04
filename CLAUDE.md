@@ -35,6 +35,17 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
   companies over the floor sit among the strongest names, search further down the universe for more until
   there are 40 (Oct 29, 2026). Both sizes live in markets.yaml (leaders.list_size, leaders.big_cap_size).
 
+## Bases and buy points (Dec 4, 2026)
+
+- `patterns.py` finds every base (cup with handle, cup, double bottom, flat base, ascending base, high tight flag,
+  consolidation; new issues keep the IPO-base finder in markets.py). The pivot is the handle's high or the W's middle
+  peak, not the old left-side high. `templates/markets_analyze.js` is its line-for-line port: change both, then run
+  `python tests/test_patterns.py` and `python relay/parity_test.py`. Every misread Todd reports becomes a case in
+  tests/test_patterns.py (ULTA Dec 4, 2026 is the first).
+- No buy point unless price is within 15% under the pivot. A stock with no base shows "% off high", never
+  "% below buy point" (Todd, Dec 4, 2026).
+- `tests/compare_bases.py OLD_DIR` compares the old and new reads on real prices (needs Yahoo, so run it in Actions).
+
 ## The Market Desk gate (Oct 30, 2026)
 
 - `/markets/` is for readers with a code. `desk_gate.py` seals every desk page at render time. Codes are
