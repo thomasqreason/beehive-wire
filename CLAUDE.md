@@ -63,6 +63,5 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
 - Watchlists and alerts in the chart pop-up (docs/HANDOFF-market-desk-watchlist-alerts.md): sync and push need the
   same worker paste plus, in Cloudflare, the `ALERT_SALT` secret and a `*/5 * * * 1-5` Cron Trigger (relay/README.md
   "Watchlists and alerts"). Until then lists and alerts stay in each browser and alerts fire only on an open page.
-- Dec 3, 2026: relay/quote-worker.js changed (typed tickers' charts were a day behind: Yahoo's 2y daily series
-  leaves out today, so dailyBars now builds today's bar; new issues chart from 8 sessions). Pushed, NOT yet pasted
-  into the Cloudflare Worker — Todd has to sign in to Cloudflare first. Until then TQQQ etc. stay a day behind.
+- Dec 3, 2026: relay/quote-worker.js (today's-bar fix, 8-session new issues) is deployed to Cloudflare (version c7a00b04),
+  pasted by Claude through Todd's Chrome (ERDNA browser, signed in to Cloudflare). Verified: TQQQ history ends 2026-12-03.
