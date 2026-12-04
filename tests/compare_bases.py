@@ -75,6 +75,10 @@ def main():
     for r in rows:
         if r["new"][2] == "retest":
             print(f"  {r['sym']:6} {r['new'][0]:16} bp {r['new'][1]} {r['new'][3]:+.1f}% pivot {r['new'][4]} breakout {r['bo']} ({r['dsb']} sessions) q{r['q']}  old {r['old'][:3]}")
+    print("\nNO BASE but within 10% of the 52-week high:")
+    for r in rows:
+        if r["new"][0] is None and (r["from_hi52"] or -99) >= -10:
+            print(f"  {r['sym']:6} {r['from_hi52']:+.1f}% off high  old {r['old'][:4]}")
     print("\nBUY POINT CHANGED (first 80):")
     n = 0
     for r in rows:

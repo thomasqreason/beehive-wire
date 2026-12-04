@@ -71,6 +71,10 @@ def _rims(H, t):
                 continue
             if r not in out:
                 out.append(r)
+    # and every swing high: the highest high of the ten sessions either side of it
+    for i in range(max(10, t - 320), t - 4):
+        if H[i] >= np.max(H[i - 10:i]) and H[i] >= np.max(H[i + 1:min(t + 1, i + 11)]) and i not in out:
+            out.append(i)
     return out
 
 
@@ -146,7 +150,8 @@ def _double_bottom(H, L, C, t, r):
     for i1, i2, q in pairs:
         m = _argmax(H, i1 + 1, i2)
         hm = float(H[m])
-        if hm / float(L[i1]) - 1 < 0.08 or hm >= rim_hi * 0.97 or m - i1 < 3 or i2 - m < 3:
+        # the middle peak rallies 8%+ and tops out in the upper half of the base, below the left-side high
+        if hm / float(L[i1]) - 1 < 0.08 or hm >= rim_hi * 0.97 or hm < (rim_hi + low) / 2 or m - i1 < 3 or i2 - m < 3:
             continue
         bo = _first_close_above(C, hm, i2 + 1, t)
         stop = bo if bo is not None else t
@@ -274,11 +279,15 @@ def candidates(H, L, C, t):
     out += _high_tight_flag(H, L, C, t)
     # a pivot far under the stock's earlier highs is a base inside a bigger one (the cheat area), not the main base
     # (until it breaks out: a breakout from it is an actionable early entry in the bigger base's right side)
+    keep = []
     for c in out:
         prior = float(np.max(H[max(0, c["pivot_i"] - 252):c["pivot_i"] + 1]))
+        if c["pivot"] < prior * 0.75:      # a bounce in a collapsed chart, not a base
+            continue
         if c["pivot"] < prior * 0.85 and c["breakout"] is None:
             c["quality"] -= 25
-    return out
+        keep.append(c)
+    return keep
 
 
 def best_base(H, L, C, t):

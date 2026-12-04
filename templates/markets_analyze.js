@@ -79,6 +79,8 @@
           if (out.indexOf(r) < 0) out.push(r);
         }
       }
+      for (var i = Math.max(10, t - 320); i < t - 4; i++)
+        if (H[i] >= maxOf(H, i - 10, i) && H[i] >= maxOf(H, i + 1, Math.min(t + 1, i + 11)) && out.indexOf(i) < 0) out.push(i);
       return out;
     }
     function cupFamily(H, L, C, t, r) {
@@ -117,7 +119,7 @@
       if (end - 2 > iMin + 10) { var i2 = argmin(L, iMin + 10, end - 1); if (L[i2] <= L[iMin] * 1.03) pairs.push([iMin, i2, 60]); }
       for (var q = 0; q < pairs.length; q++) {
         var a = pairs[q][0], b = pairs[q][1], m = argmax(H, a + 1, b), hm = H[m];
-        if (hm / L[a] - 1 < 0.08 || hm >= rimHi * 0.97 || m - a < 3 || b - m < 3) continue;
+        if (hm / L[a] - 1 < 0.08 || hm >= rimHi * 0.97 || hm < (rimHi + low) / 2 || m - a < 3 || b - m < 3) continue;
         var bo = firstAbove(C, hm, b + 1, t);
         out.push(cand("double bottom", r, m, hm, bo, low, iMin, bo != null ? bo : t, depth, pairs[q][2] - deep, { lows: [a, b] }));
       }
@@ -181,7 +183,12 @@
       var cs = [], rs = rims(H, t);
       for (var i = 0; i < rs.length; i++) { cs = cs.concat(cupFamily(H, L, C, t, rs[i])); cs = cs.concat(doubleBottom(H, L, C, t, rs[i])); }
       cs = cs.concat(ascending(H, L, C, t)).concat(htf(H, L, C, t));
-      cs.forEach(function (c) { var prior = maxOf(H, Math.max(0, c.pivot_i - 252), c.pivot_i + 1); if (c.pivot < prior * 0.85 && c.breakout == null) c.quality -= 25; });
+      cs = cs.filter(function (c) {
+        var prior = maxOf(H, Math.max(0, c.pivot_i - 252), c.pivot_i + 1);
+        if (c.pivot < prior * 0.75) return false;
+        if (c.pivot < prior * 0.85 && c.breakout == null) c.quality -= 25;
+        return true;
+      });
       if (!cs.length) return null;
       var live = cs.filter(function (c) { return !cs.some(function (d) { return c.breakout != null && c.breakout <= d.rim; }); });
       if (!live.length) live = cs;
