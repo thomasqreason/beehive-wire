@@ -54,7 +54,8 @@ def main():
         st_new[b["status"]] += 1
         rows.append({"sym": sym, "close": b["close"], "old": [ba.get("kind"), ba.get("buy_point"), a["status"], a["from_pivot"]],
                      "new": [bb.get("kind"), bb.get("buy_point"), b["status"], b["from_pivot"], bb.get("pivot_date"), bb.get("alts")],
-                     "from_hi52": b["from_hi52"]})
+                     "from_hi52": b["from_hi52"], "dsb": b["days_since_breakout"], "q": bb.get("quality"),
+                     "bo": bb.get("breakout_date")})
     print(f"\n{len(rows)} names, data through {max(r for r in [df.index[-1].date().isoformat() for df in prices.values()])}")
     print("\nPATTERNS  old:", dict(kinds_old.most_common()), "\n          new:", dict(kinds_new.most_common()))
     print("\nSTATUS    old:", dict(st_old.most_common()), "\n          new:", dict(st_new.most_common()))
@@ -70,6 +71,10 @@ def main():
     for r in sorted(rows, key=lambda r: -(r["new"][3] or -99)):
         if r["new"][2] == "setting_up":
             print(f"  {r['sym']:6} {r['new'][0]:16} bp {r['new'][1]}  {r['new'][3]:+.1f}%  pivot {r['new'][4]}")
+    print("\nRETEST (new):")
+    for r in rows:
+        if r["new"][2] == "retest":
+            print(f"  {r['sym']:6} {r['new'][0]:16} bp {r['new'][1]} {r['new'][3]:+.1f}% pivot {r['new'][4]} breakout {r['bo']} ({r['dsb']} sessions) q{r['q']}  old {r['old'][:3]}")
     print("\nBUY POINT CHANGED (first 80):")
     n = 0
     for r in rows:

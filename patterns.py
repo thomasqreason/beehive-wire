@@ -80,22 +80,21 @@ def _cup_family(H, L, C, t, r):
     rim_hi = float(H[r])
     b0 = _first_close_above(C, rim_hi, r + 1, t)
     end = b0 if b0 is not None else t
-    if end - r < 25:
+    if end - r < 20:
         return out
     low_i = _argmin(L, r, end + 1)
     low = float(L[low_i])
     depth = (rim_hi - low) / rim_hi
     if depth < 0.03 or depth > MAX_DEPTH:
         return out
-    up = _prior_uptrend(H, L, r)
-    if up is not None and up < MIN_PRIOR_UPTREND:
-        return out
+    # no prior advance into the left side: still a base (bottoming charts break out too), but a weaker one
+    weak = 20 if (_prior_uptrend(H, L, r) is not None and _prior_uptrend(H, L, r) < MIN_PRIOR_UPTREND) else 0
     if depth <= 0.15:
-        out.append(_cand("flat base", r, r, rim_hi, b0, low, low_i, end, depth, 70))
+        out.append(_cand("flat base", r, r, rim_hi, b0, low, low_i, end, depth, 70 - weak - (5 if end - r < 25 else 0)))
         return out
     if end - r < 30:
         return out
-    deep = max(0.0, depth - 0.33) * 100
+    deep = max(0.0, depth - 0.33) * 100 + weak
     out.append(_cand("cup", r, r, rim_hi, b0, low, low_i, end, depth, 62 - deep))
     # the handle: the right side's high (at least 5 sessions before the rim breakout, or before today), within 15% of
     # the rim, then a 3-15% drift down for 5+ sessions in the upper half of the base. Its high is the buy point.
@@ -132,9 +131,7 @@ def _double_bottom(H, L, C, t, r):
     if depth < 0.12 or depth > MAX_DEPTH:
         return out
     up = _prior_uptrend(H, L, r)
-    if up is not None and up < MIN_PRIOR_UPTREND:
-        return out
-    deep = max(0.0, depth - 0.33) * 100
+    deep = max(0.0, depth - 0.33) * 100 + (20 if up is not None and up < MIN_PRIOR_UPTREND else 0)
     pairs = []
     # the classic W: the second low undercuts the first
     if i_min - 10 > r + 3:
@@ -219,10 +216,9 @@ def _ascending_base(H, L, C, t):
         if not (40 <= stop - p1 <= 85):
             continue
         up = _prior_uptrend(H, L, p1)
-        if up is not None and up < MIN_PRIOR_UPTREND:
-            continue
         depth = max(dips)
-        out.append(_cand("ascending base", p1, p3, float(H[p3]), l3_end_bo, float(L[l1]), l1, stop, depth, 72,
+        q = 72 - (20 if up is not None and up < MIN_PRIOR_UPTREND else 0)
+        out.append(_cand("ascending base", p1, p3, float(H[p3]), l3_end_bo, float(L[l1]), l1, stop, depth, q,
                          {"lows": [l1, l2, l3]}))
         break
     return out
