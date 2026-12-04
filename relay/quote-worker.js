@@ -167,6 +167,37 @@ async function dailyBars(sym) {
     cols.d.push(d); cols.o.push(o); cols.h.push(h); cols.l.push(l); cols.c.push(c); cols.v.push(v);
   });
   if (cols.d.length < 15) return null;
+  // Today's bar (Dec 3, 2026): Yahoo's range=2y daily series often leaves out the current session (or sends it
+  // with no volume, which the filter above drops) until late at night, so a typed ticker's chart ran a day
+  // behind. When the quote's own session date is newer than the last bar, build that bar from the day's
+  // 5-minute bars (open, high, low, close, volume), falling back to the chart meta's day figures.
+  try {
+    const rt = num(m.regularMarketTime), px = num(m.regularMarketPrice);
+    if (rt != null && px != null) {
+      const today = new Date((rt + off) * 1000).toISOString().slice(0, 10);
+      const lastD = cols.d[cols.d.length - 1];
+      if (today > lastD) {
+        const ib = await intradayBars(sym).catch(() => null);
+        let o = null, h = null, l = null, v = 0;
+        if (ib) ib.d.forEach((ds, i) => {
+          if (ds.slice(0, 10) !== today) return;
+          if (o == null) o = ib.o[i];
+          h = h == null ? ib.h[i] : Math.max(h, ib.h[i]);
+          l = l == null ? ib.l[i] : Math.min(l, ib.l[i]);
+          v += ib.v[i] || 0;
+        });
+        h = Math.max(num(m.regularMarketDayHigh) ?? h ?? px, px);
+        l = Math.min(num(m.regularMarketDayLow) ?? l ?? px, px);
+        v = num(m.regularMarketVolume) || v;
+        if (o == null) o = cols.c[cols.c.length - 1];
+        if (v > 0) { cols.d.push(today); cols.o.push(o); cols.h.push(h); cols.l.push(l); cols.c.push(px); cols.v.push(v); }
+      } else if (today === lastD) {
+        // the bar is there but may be stale intraday: bring its close, high and low up to the live price
+        const k = cols.c.length - 1;
+        cols.c[k] = px; cols.h[k] = Math.max(cols.h[k], px); cols.l[k] = Math.min(cols.l[k], px);
+      }
+    }
+  } catch (e) { /* the chart still draws through yesterday */ }
   return { cols, name: m.longName || m.shortName, exchange: m.fullExchangeName };
 }
 
