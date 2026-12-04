@@ -273,9 +273,10 @@ def candidates(H, L, C, t):
     out += _ascending_base(H, L, C, t)
     out += _high_tight_flag(H, L, C, t)
     # a pivot far under the stock's earlier highs is a base inside a bigger one (the cheat area), not the main base
+    # (until it breaks out: a breakout from it is an actionable early entry in the bigger base's right side)
     for c in out:
         prior = float(np.max(H[max(0, c["pivot_i"] - 252):c["pivot_i"] + 1]))
-        if c["pivot"] < prior * 0.85:
+        if c["pivot"] < prior * 0.85 and c["breakout"] is None:
             c["quality"] -= 25
     return out
 
@@ -289,6 +290,12 @@ def best_base(H, L, C, t):
     live = [c for c in cs if not any(c["breakout"] is not None and c["breakout"] <= d["rim"] for d in cs)]
     if not live:
         live = cs
+    # only a base with a usable buy point: price within 15% under the pivot, and not a breakout that failed more
+    # than five weeks ago (the stock is back under the pivot; the next base hasn't formed yet)
+    live = [c for c in live if C[t] >= c["pivot"] * 0.85
+            and not (c["breakout"] is not None and t - c["breakout"] > 25 and C[t] < c["pivot"])]
+    if not live:
+        return None
     live.sort(key=lambda c: (-c["quality"], -c["pivot_i"], c["pivot"]))
     best = dict(live[0])
     alts, seen = [], {(best["kind"], round(best["pivot"], 2))}

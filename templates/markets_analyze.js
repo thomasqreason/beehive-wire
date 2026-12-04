@@ -181,10 +181,12 @@
       var cs = [], rs = rims(H, t);
       for (var i = 0; i < rs.length; i++) { cs = cs.concat(cupFamily(H, L, C, t, rs[i])); cs = cs.concat(doubleBottom(H, L, C, t, rs[i])); }
       cs = cs.concat(ascending(H, L, C, t)).concat(htf(H, L, C, t));
-      cs.forEach(function (c) { var prior = maxOf(H, Math.max(0, c.pivot_i - 252), c.pivot_i + 1); if (c.pivot < prior * 0.85) c.quality -= 25; });
+      cs.forEach(function (c) { var prior = maxOf(H, Math.max(0, c.pivot_i - 252), c.pivot_i + 1); if (c.pivot < prior * 0.85 && c.breakout == null) c.quality -= 25; });
       if (!cs.length) return null;
       var live = cs.filter(function (c) { return !cs.some(function (d) { return c.breakout != null && c.breakout <= d.rim; }); });
       if (!live.length) live = cs;
+      live = live.filter(function (c) { return C[t] >= c.pivot * 0.85 && !(c.breakout != null && t - c.breakout > 25 && C[t] < c.pivot); });
+      if (!live.length) return null;
       live = live.map(function (c, i) { return [c, i]; });
       live.sort(function (x, y) { var a = x[0], b = y[0]; return (b.quality - a.quality) || (b.pivot_i - a.pivot_i) || (a.pivot - b.pivot) || (x[1] - y[1]); });
       live = live.map(function (x) { return x[0]; });
