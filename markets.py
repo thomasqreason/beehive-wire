@@ -659,7 +659,8 @@ def scan(cfg: dict, pass_name: str = "close") -> dict:
                       "from_hi52": pct(c[-1], float(d["High"].tail(252).max())),
                       "date": d.index[-1].date().isoformat()} | distribution_summary(distribution_days(d, cfg))
         try:
-            pulse[key]["ftd"] = follow_through(d, float((cfg.get("distribution") or {}).get("ftd_min_gain_pct", 1.2)))
+            pulse[key]["ftd"] = follow_through(d, float((cfg.get("distribution") or {}).get("ftd_min_gain_pct", 1.2)),
+                                               early_close=lambda ds: nyse_early_close(datetime.fromisoformat(ds).date()))
         except Exception as e:  # noqa: BLE001
             log(f"{bsym}: follow-through check failed ({e})")
     big = big_picture(pulse)
@@ -875,28 +876,47 @@ def big_picture(pulse: dict) -> dict:
         state = "Market in correction"
     note = (f"S&P 500 {spx.get('dist_days', 0)} distribution days (weighted {wtd(spx):.1f}), "
             f"Nasdaq {ndx.get('dist_days', 0)} ({wtd(ndx):.1f}), over the last 25 sessions.")
-    # Follow-through day (Dec 3, 2026). As IBD does it: an FTD on either index turns a correction into a confirmed
-    # uptrend and the distribution count starts over from the FTD; four distribution days since then put it under
-    # pressure. A rally attempt without one is named, day count included, so the FTD can't slip by unnoticed.
-    ftds = [(name, x["ftd"]) for name, x in (("Nasdaq", ndx), ("S&P 500", spx)) if (x.get("ftd") or {}).get("state") == "ftd"]
-    rally = [(name, x["ftd"]) for name, x in (("Nasdaq", ndx), ("S&P 500", spx)) if (x.get("ftd") or {}).get("state") == "rally"]
+    # Follow-through day (Dec 3, 2026), graded. As IBD does it: an FTD on either index turns a correction into a
+    # confirmed uptrend and the distribution count starts over from the FTD; four distribution days since then put it
+    # under pressure. The grade and its caveats lead the note, so a weak one reads as weak. A borderline day (missed
+    # by a hair) is named as a borderline follow-through, and a plain rally attempt shows its day count and near misses.
+    def fmt(ds):
+        try:
+            return datetime.fromisoformat(ds).strftime("%a %b %-d")
+        except Exception:  # noqa: BLE001
+            return ds
+    pairs = [(name, x.get("ftd")) for name, x in (("Nasdaq", ndx), ("S&P 500", spx)) if x and x.get("ftd")]
+    ftds = [(nm, f) for nm, f in pairs if f.get("state") == "ftd"]
+    border = [(nm, f) for nm, f in pairs if f.get("state") == "borderline"]
+    rally = [(nm, f) for nm, f in pairs if f.get("state") == "rally"]
     ftd = None
-    if ftds and state != "Confirmed uptrend":
+    if ftds:
         name, ftd = min(ftds, key=lambda t: t[1]["ftd_date"])
         since = max(sum(1 for r in (x.get("dist_detail") or []) if r["kind"] == "distribution" and r["date"] > ftd["ftd_date"])
                     for x in (spx, ndx) if x)
-        state = "Confirmed uptrend" if since < 4 else "Uptrend under pressure"
-        note = (f"Follow-through day {ftd['ftd_date']}: the {name} rose {ftd['ftd_chg']:.1f}% on {ftd['ftd_vol_ratio']:.2f}x the prior "
-                f"session's volume, rally day {_rally_day_of(ftd)} off the {ftd['day0']} low of {ftd['day0_low']:,.2f}. "
-                f"{since} distribution day{'' if since == 1 else 's'} since. A close under {ftd['day0_low']:,.2f} undoes it. ") + note
-    elif ftds:
-        name, ftd = min(ftds, key=lambda t: t[1]["ftd_date"])
-        note = f"Last follow-through day {ftd['ftd_date']} ({name} {ftd['ftd_chg']:+.1f}%). " + note
+        grade = ftd.get("ftd_grade") or "qualified"
+        cav = ftd.get("ftd_caveats") or []
+        head = (f"{grade.capitalize()} follow-through day {fmt(ftd['ftd_date'])}: the {name} rose {ftd['ftd_chg']:.1f}% on "
+                f"{ftd['ftd_vol_ratio']:.2f}x the prior session's volume, rally day {ftd.get('ftd_rally_day') or '4+'} off the "
+                f"{fmt(ftd['day0'])} low of {ftd['day0_low']:,.2f}"
+                + (f" ({'; '.join(cav)})" if cav else "") + f". {since} distribution day{'' if since == 1 else 's'} since. "
+                f"A close under {ftd['day0_low']:,.2f} undoes it. ")
+        if state != "Confirmed uptrend":
+            state = "Confirmed uptrend" if since < 4 else "Uptrend under pressure"
+        note = head + note
+    elif border:
+        name, f = max(border, key=lambda t: t[1]["rally_day"] or 0)
+        x = next(z for z in f["near"] if z["borderline"])
+        state = "Rally attempt: borderline follow-through"
+        note = (f"Borderline follow-through {fmt(x['date'])}, rally day {x['rally_day']} off the {name}'s {fmt(f['day0'])} low of "
+                f"{f['day0_low']:,.2f}: {x['why']}. Close enough to act on with smaller size; a clean one (day 4+, up 1.2%+ on higher "
+                f"volume) confirms it. ") + note
     elif rally and state == "Market in correction":
-        name, r = max(rally, key=lambda t: t[1]["rally_day"] or 0)
+        name, f = max(rally, key=lambda t: t[1]["rally_day"] or 0)
         state = "Market in correction: rally attempt"
-        note = (f"Rally attempt day {r['rally_day']} off the {name}'s {r['day0']} low of {r['day0_low']:,.2f}. A follow-through day "
-                f"is day 4 or later, up 1.2%+ on higher volume than the session before. ") + note
+        nm = "; ".join(f"{fmt(z['date'])} {z['why']}" for z in f.get("near") or [])
+        note = (f"Rally attempt day {f['rally_day']} off the {name}'s {fmt(f['day0'])} low of {f['day0_low']:,.2f}. A follow-through day "
+                f"is day 4 or later, up 1.2%+ on higher volume than the session before." + (f" Near misses: {nm}." if nm else "") + " ") + note
     return {"state": state, "dist_days": dd, "dist_weighted": dw, "ftd": ftd, "note": note}
 
 

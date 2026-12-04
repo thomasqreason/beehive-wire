@@ -388,13 +388,16 @@ def distribution_summary(rows: list[dict]) -> dict:
             "dist_detail": rows}
 
 
-def follow_through(df, min_gain_pct: float = 1.2, lookback: int = 40, min_drop_pct: float = 7.0) -> dict | None:
-    """IBD's rally attempt and follow-through day (Dec 3, 2026: the desk never called the Nov 30 FTD).
+def follow_through(df, min_gain_pct: float = 1.2, lookback: int = 40, min_drop_pct: float = 7.0, early_close=None) -> dict | None:
+    """IBD's rally attempt and follow-through day, graded rather than pass/fail (Dec 3, 2026: the desk never called
+    the Nov 30 FTD, and Todd wants a borderline one called as borderline, not missed).
     Day 0 is the lowest low of the last `lookback` sessions, if it sat `min_drop_pct`+ under the prior 52-week high.
-    Rally day 1 is the first up close from Day 0 on (Day 0 itself counts if it closed up). A follow-through is rally
-    day 4 or later, up `min_gain_pct`+ on volume above the prior session. A low under Day 0's low ends the attempt
-    (the next lower low becomes Day 0, which taking the window's lowest low already does).
-    Returns {day0, day0_low, rally_day, ftd_date, ftd_chg, ftd_vol_ratio, state} with state 'ftd' or 'rally' or None."""
+    Rally day 1 is the first up close from Day 0 on. A follow-through is rally day 4 or later, up `min_gain_pct`+ on
+    volume above the prior session; it is graded 'strong' with no caveats, 'qualified' with one, 'weak' with more
+    (volume beat a half-day or unusually light session, gain under 1.5%, volume barely above the prior day, volume under
+    its 50-day average). A day 4+ that misses on one count by a little (volume within 5% of the prior day, or a gain
+    of 1.0% up to the bar) is a 'borderline' follow-through; one that misses by more is listed as a near miss.
+    `early_close(date_iso) -> bool` marks half-day sessions."""
     import numpy as np
     C, H, L, V = (df[c].to_numpy(dtype=float) for c in ("Close", "High", "Low", "Volume"))
     n = len(C)
@@ -407,18 +410,42 @@ def follow_through(df, min_gain_pct: float = 1.2, lookback: int = 40, min_drop_p
         return None
     dates = [x.date().isoformat() for x in df.index]
     day1 = next((i for i in range(d0, n) if C[i] > C[i - 1]), None)
-    out = {"day0": dates[d0], "day0_low": round(float(L[d0]), 2), "rally_day": None, "ftd_date": None,
-           "ftd_chg": None, "ftd_vol_ratio": None, "state": None}
+    out = {"day0": dates[d0], "day0_low": round(float(L[d0]), 2), "rally_day": None, "ftd_date": None, "ftd_chg": None,
+           "ftd_vol_ratio": None, "ftd_rally_day": None, "ftd_grade": None, "ftd_caveats": [], "near": [], "state": None}
     if day1 is None:
         return out
     out["rally_day"] = n - day1       # today's rally-day number
     out["state"] = "rally"
     for i in range(day1 + 3, n):            # rally day 4 onward
-        chg = (C[i] / C[i - 1] - 1) * 100
-        if chg >= min_gain_pct and V[i - 1] > 0 and V[i] > V[i - 1]:
-            out.update(ftd_date=dates[i], ftd_chg=round(float(chg), 2), ftd_vol_ratio=round(float(V[i] / V[i - 1]), 2), state="ftd",
-                       ftd_rally_day=i - day1 + 1)
+        if V[i - 1] <= 0:
+            continue
+        chg, vr = (C[i] / C[i - 1] - 1) * 100, V[i] / V[i - 1]
+        rday = i - day1 + 1
+        avg50 = float(np.mean(V[max(0, i - 50):i]))
+        if chg >= min_gain_pct and vr > 1:
+            cav = []
+            if (early_close and early_close(dates[i - 1])) or V[i - 1] < 0.6 * avg50:
+                cav.append("its volume beat a half-day or unusually light session")
+            if chg < 1.5:
+                cav.append(f"the gain was only {chg:.1f}%")
+            if vr < 1.05:
+                cav.append("volume was barely above the day before")
+            if V[i] < avg50:
+                cav.append("volume was under its 50-day average")
+            out.update(ftd_date=dates[i], ftd_chg=round(float(chg), 2), ftd_vol_ratio=round(float(vr), 2), ftd_rally_day=rday,
+                       ftd_grade="strong" if not cav else ("qualified" if len(cav) == 1 else "weak"), ftd_caveats=cav, state="ftd")
             break
+        miss = None
+        if chg >= min_gain_pct and vr <= 1:
+            miss = (vr >= 0.95, f"up {chg:.1f}% but volume came in {(1 - vr) * 100:.0f}% under the day before")
+        elif vr > 1 and min_gain_pct * 0.6 <= chg < min_gain_pct:
+            miss = (chg >= 1.0, f"volume rose but the gain was {chg:.1f}%, short of {min_gain_pct:.1f}%")
+        if miss:
+            out["near"].append({"date": dates[i], "rally_day": rday, "chg": round(float(chg), 2), "vol_ratio": round(float(vr), 2),
+                                "borderline": bool(miss[0]), "why": miss[1]})
+    if out["state"] == "rally" and any(x["borderline"] for x in out["near"]):
+        out["state"] = "borderline"
+    out["near"] = out["near"][-3:]
     return out
 
 
