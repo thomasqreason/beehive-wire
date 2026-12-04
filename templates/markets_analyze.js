@@ -103,8 +103,9 @@
           var hb = firstAbove(C, hp, p + 1, t), he = hb != null ? hb - 1 : t, hlen = (hb != null ? hb : t) - p;
           if (hlen >= 5 && hlen <= 35 && he > p) {
             var hlI = argmin(L, p + 1, he + 1), hl = L[hlI], hd = (hp - hl) / hp;
-            if (hd >= 0.03 && hd <= 0.15 && hl > (rimHi + low) / 2)
-              out.push(cand("cup with handle", r, p, hp, hb, low, lowI, hb != null ? hb : t, depth, 80 - deep - (hd > 0.12 ? 5 : 0),
+            var upper = hl > (rimHi + low) / 2;
+            if (hd >= 0.03 && hd <= 0.15 && (upper || (hd <= 0.12 && hl > low + 0.35 * (rimHi - low))))
+              out.push(cand("cup with handle", r, p, hp, hb, low, lowI, hb != null ? hb : t, depth, 80 - deep - (hd > 0.12 ? 5 : 0) - (upper ? 0 : 5),
                             { handle: { high_i: p, low_i: hlI, low: hl, depth: rnd(hd * 100, 1) } }));
           }
         }

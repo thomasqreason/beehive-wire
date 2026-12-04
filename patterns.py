@@ -117,9 +117,11 @@ def _cup_family(H, L, C, t, r):
                 hl_i = _argmin(L, p + 1, he + 1)
                 hl = float(L[hl_i])
                 hdepth = (hp - hl) / hp
-                if 0.03 <= hdepth <= 0.15 and hl > (rim_hi + low) / 2:
+                # in the upper half of the base; a handle of 12% or less may dip a little lower (to 35% up the base)
+                upper = hl > (rim_hi + low) / 2
+                if 0.03 <= hdepth <= 0.15 and (upper or (hdepth <= 0.12 and hl > low + 0.35 * (rim_hi - low))):
                     hend = hb if hb is not None else t
-                    q = 80 - deep - (5 if hdepth > 0.12 else 0)
+                    q = 80 - deep - (5 if hdepth > 0.12 else 0) - (0 if upper else 5)
                     out.append(_cand("cup with handle", r, p, hp, hb, low, low_i, hend, depth, q,
                                      {"handle": {"high_i": p, "low_i": hl_i, "low": hl, "depth": round(hdepth * 100, 1)}}))
     return out
