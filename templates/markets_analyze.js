@@ -83,13 +83,13 @@
     }
     function cupFamily(H, L, C, t, r) {
       var out = [], rimHi = H[r], b0 = firstAbove(C, rimHi, r + 1, t), end = b0 != null ? b0 : t;
-      if (end - r < 25) return out;
+      if (end - r < 20) return out;
       var lowI = argmin(L, r, end + 1), low = L[lowI], depth = (rimHi - low) / rimHi;
       if (depth < 0.03 || depth > MAX_DEPTH) return out;
-      var up = priorUp(H, L, r); if (up != null && up < MIN_UP) return out;
-      if (depth <= 0.15) { out.push(cand("flat base", r, r, rimHi, b0, low, lowI, end, depth, 70)); return out; }
+      var up = priorUp(H, L, r), weak = (up != null && up < MIN_UP) ? 20 : 0;
+      if (depth <= 0.15) { out.push(cand("flat base", r, r, rimHi, b0, low, lowI, end, depth, 70 - weak - (end - r < 25 ? 5 : 0))); return out; }
       if (end - r < 30) return out;
-      var deep = Math.max(0, depth - 0.33) * 100;
+      var deep = Math.max(0, depth - 0.33) * 100 + weak;
       out.push(cand("cup", r, r, rimHi, b0, low, lowI, end, depth, 62 - deep));
       var lim = end - 5;
       if (lim > lowI + 5) {
@@ -111,8 +111,8 @@
       if (end - r < 35) return out;
       var iMin = argmin(L, r, end + 1), low = L[iMin], depth = (rimHi - low) / rimHi;
       if (depth < 0.12 || depth > MAX_DEPTH) return out;
-      var up = priorUp(H, L, r); if (up != null && up < MIN_UP) return out;
-      var deep = Math.max(0, depth - 0.33) * 100, pairs = [];
+      var up = priorUp(H, L, r);
+      var deep = Math.max(0, depth - 0.33) * 100 + ((up != null && up < MIN_UP) ? 20 : 0), pairs = [];
       if (iMin - 10 > r + 3) { var i1 = argmin(L, r + 3, iMin - 9); if (L[i1] <= L[iMin] * 1.10) pairs.push([i1, iMin, 75]); }
       if (end - 2 > iMin + 10) { var i2 = argmin(L, iMin + 10, end - 1); if (L[i2] <= L[iMin] * 1.03) pairs.push([iMin, i2, 60]); }
       for (var q = 0; q < pairs.length; q++) {
@@ -159,8 +159,8 @@
         var dips = [(H[p1] - L[l1]) / H[p1], (H[p2] - L[l2]) / H[p2], (H[p3] - L[l3]) / H[p3]];
         if (!dips.every(function (d) { return d >= 0.08 && d <= 0.25; })) continue;
         if (!(stop - p1 >= 40 && stop - p1 <= 85)) continue;
-        var up = priorUp(H, L, p1); if (up != null && up < MIN_UP) continue;
-        out.push(cand("ascending base", p1, p3, H[p3], bo, L[l1], l1, stop, Math.max(dips[0], dips[1], dips[2]), 72, { lows: [l1, l2, l3] }));
+        var up = priorUp(H, L, p1);
+        out.push(cand("ascending base", p1, p3, H[p3], bo, L[l1], l1, stop, Math.max(dips[0], dips[1], dips[2]), 72 - ((up != null && up < MIN_UP) ? 20 : 0), { lows: [l1, l2, l3] }));
         break;
       }
       return out;
