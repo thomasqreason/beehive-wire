@@ -8170,5 +8170,70 @@
 "day": 45,
 "pass": 3,
 "no": "45.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-04",
+"at": "2026-12-04T15:11:11+00:00",
+"href": "movers/2026-12-04-0811.html",
+"syms": [
+"ULTA",
+"RBRK",
+"FTNT",
+"AKAM",
+"DUOL",
+"KR",
+"ACN",
+"MO",
+"PG",
+"BLSH",
+"SNOW",
+"VEEV",
+"CRM",
+"COO",
+"HRL",
+"ZTS",
+"TTAN",
+"INTU",
+"F",
+"ADBE"
+],
+"heads": [
+"ULTA +6.7% on 6.1x volume, big move on the day",
+"RBRK +1.0% on 3.3x volume, in base",
+"FTNT +3.6% on 2.8x volume, in base",
+"AKAM +4.1% on 2.2x volume, big move on the day",
+"DUOL +4.7% on 2.0x volume, big move on the day",
+"KR +5.9% on 1.7x volume, big move on the day",
+"ACN +3.8% on 1.6x volume, nearing buy point",
+"MO +2.6% on 1.6x volume, nearing buy point",
+"PG +1.6% on 1.6x volume, new 52-week high"
+],
+"extra": "9 qualifiers",
+"live": true,
+"day": 45,
+"pass": 4,
+"no": "45.4"
+},
+{
+"kind": "open",
+"date": "2026-12-04",
+"at": "2026-12-04T15:14:15+00:00",
+"href": "2026-12-04.html#pass-open",
+"syms": [
+"ITG",
+"ATTO",
+"AAPL"
+],
+"heads": [
+"ITG Falls 6% Early After Record Quarter Of 49% Sales Growth",
+"Attovia Rises 5% Early; Itch-Drug Maker Plans Phase 2 Trials",
+"Apple Edges Higher While Nasdaq Slides 2.4% In Early Trade"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 45,
+"pass": 5,
+"no": "45.5"
 }
 ]
