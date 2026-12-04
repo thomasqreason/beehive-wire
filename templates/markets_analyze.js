@@ -55,6 +55,151 @@
   var STATUS_LABEL = { breakout: "Breakout", buy_zone: "In buy range", extended: "Extended", retest: "Back below buy point",
                        setting_up: "Setting up", in_base: "In base", no_base: "No base" };
 
+  // ── Base patterns (Dec 4, 2026): a line-for-line port of patterns.py — cup with handle, cup, double bottom, flat
+  //    base, ascending base, high tight flag; the pivot is the handle's high or the W's middle peak, not the old high.
+  var PAT = (function () {
+    var MIN_UP = 0.20, MAX_DEPTH = 0.50;
+    function firstAbove(C, level, start, t) { for (var j = start; j <= t; j++) if (C[j] > level) return j; return null; }
+    function priorUp(H, L, r) { var lo = Math.max(0, r - 130); if (r - lo < 30) return null; return H[r] / minOf(L, lo, r) - 1; }
+    function pyRound(x) { var f = Math.floor(x), d = x - f; if (d > 0.5) return f + 1; if (d < 0.5) return f; return (f % 2 === 0) ? f : f + 1; }
+    function cand(kind, rim, pivI, pivot, bo, low, lowI, end, depth, q, extra) {
+      var c = { kind: kind, rim: rim, pivot_i: pivI, pivot: pivot, breakout: bo, low: low, low_i: lowI, length: end - rim,
+                depth: rnd(depth * 100, 1), quality: pyRound(q) };
+      if (extra) for (var k in extra) c[k] = extra[k];
+      return c;
+    }
+    function rims(H, t) {
+      var out = [], ws = [320, 200, 120, 65], ks = [5, 10, 15, 25, 40, 60];
+      for (var a = 0; a < ws.length; a++) {
+        var lo = Math.max(0, t - ws[a]);
+        for (var b = 0; b < ks.length; b++) {
+          var hi = t - ks[b]; if (hi <= lo + 3) continue;
+          var r = argmax(H, lo, hi + 1);
+          if (r > 0 && H[r] < maxOf(H, Math.max(0, r - 10), r)) continue;
+          if (out.indexOf(r) < 0) out.push(r);
+        }
+      }
+      return out;
+    }
+    function cupFamily(H, L, C, t, r) {
+      var out = [], rimHi = H[r], b0 = firstAbove(C, rimHi, r + 1, t), end = b0 != null ? b0 : t;
+      if (end - r < 25) return out;
+      var lowI = argmin(L, r, end + 1), low = L[lowI], depth = (rimHi - low) / rimHi;
+      if (depth < 0.03 || depth > MAX_DEPTH) return out;
+      var up = priorUp(H, L, r); if (up != null && up < MIN_UP) return out;
+      if (depth <= 0.15) { out.push(cand("flat base", r, r, rimHi, b0, low, lowI, end, depth, 70)); return out; }
+      if (end - r < 30) return out;
+      var deep = Math.max(0, depth - 0.33) * 100;
+      out.push(cand("cup", r, r, rimHi, b0, low, lowI, end, depth, 62 - deep));
+      var lim = end - 5;
+      if (lim > lowI + 5) {
+        var p = argmax(H, lowI + 3, lim + 1), hp = H[p];
+        if (hp >= rimHi * 0.85 && hp < rimHi && p > lowI + 5) {
+          var hb = firstAbove(C, hp, p + 1, t), he = hb != null ? hb - 1 : t, hlen = (hb != null ? hb : t) - p;
+          if (hlen >= 5 && hlen <= 35 && he > p) {
+            var hlI = argmin(L, p + 1, he + 1), hl = L[hlI], hd = (hp - hl) / hp;
+            if (hd >= 0.03 && hd <= 0.15 && hl > (rimHi + low) / 2)
+              out.push(cand("cup with handle", r, p, hp, hb, low, lowI, hb != null ? hb : t, depth, 80 - deep - (hd > 0.12 ? 5 : 0),
+                            { handle: { high_i: p, low_i: hlI, low: hl, depth: rnd(hd * 100, 1) } }));
+          }
+        }
+      }
+      return out;
+    }
+    function doubleBottom(H, L, C, t, r) {
+      var out = [], rimHi = H[r], b0 = firstAbove(C, rimHi, r + 1, t), end = b0 != null ? b0 : t;
+      if (end - r < 35) return out;
+      var iMin = argmin(L, r, end + 1), low = L[iMin], depth = (rimHi - low) / rimHi;
+      if (depth < 0.12 || depth > MAX_DEPTH) return out;
+      var up = priorUp(H, L, r); if (up != null && up < MIN_UP) return out;
+      var deep = Math.max(0, depth - 0.33) * 100, pairs = [];
+      if (iMin - 10 > r + 3) { var i1 = argmin(L, r + 3, iMin - 9); if (L[i1] <= L[iMin] * 1.10) pairs.push([i1, iMin, 75]); }
+      if (end - 2 > iMin + 10) { var i2 = argmin(L, iMin + 10, end - 1); if (L[i2] <= L[iMin] * 1.03) pairs.push([iMin, i2, 60]); }
+      for (var q = 0; q < pairs.length; q++) {
+        var a = pairs[q][0], b = pairs[q][1], m = argmax(H, a + 1, b), hm = H[m];
+        if (hm / L[a] - 1 < 0.08 || hm >= rimHi * 0.97 || m - a < 3 || b - m < 3) continue;
+        var bo = firstAbove(C, hm, b + 1, t);
+        out.push(cand("double bottom", r, m, hm, bo, low, iMin, bo != null ? bo : t, depth, pairs[q][2] - deep, { lows: [a, b] }));
+      }
+      return out;
+    }
+    function zigzag(H, L, s, e, th) {
+      var pts = [], trend = 0, hiI = s, loI = s, ext = s;
+      for (var i = s + 1; i <= e; i++) {
+        if (trend === 0) {
+          if (H[i] > H[hiI]) hiI = i;
+          if (L[i] < L[loI]) loI = i;
+          if (hiI > loI && H[hiI] >= L[loI] * (1 + th)) { pts.push([loI, -1]); trend = 1; ext = hiI; }
+          else if (loI > hiI && L[loI] <= H[hiI] * (1 - th)) { pts.push([hiI, 1]); trend = -1; ext = loI; }
+        } else if (trend === 1) {
+          if (H[i] >= H[ext]) ext = i;
+          else if (L[i] <= H[ext] * (1 - th)) { pts.push([ext, 1]); trend = -1; ext = i; }
+        } else {
+          if (L[i] <= L[ext]) ext = i;
+          else if (H[i] >= L[ext] * (1 + th)) { pts.push([ext, -1]); trend = 1; ext = i; }
+        }
+      }
+      if (trend !== 0) pts.push([ext, trend]);
+      return pts;
+    }
+    function ascending(H, L, C, t) {
+      var out = [], s = Math.max(0, t - 100);
+      if (t - s < 45) return out;
+      var pts = zigzag(H, L, s, t, 0.07), highs = [];
+      for (var k = 0; k < pts.length; k++) if (pts[k][1] === 1) highs.push(k);
+      for (var a = highs.length - 1; a >= 0; a--) {
+        var k3 = highs[a];
+        if (k3 - 4 < 0 || k3 + 1 >= pts.length) continue;
+        var p1 = pts[k3 - 4][0], l1 = pts[k3 - 3][0], p2 = pts[k3 - 2][0], l2 = pts[k3 - 1][0], p3 = pts[k3][0];
+        if (pts[k3 - 4][1] !== 1) continue;
+        var bo = firstAbove(C, H[p3], p3 + 1, t), stop = bo != null ? bo : t;
+        if (stop - p3 < 3) continue;
+        var l3 = argmin(L, p3 + 1, stop + 1);
+        if (!(H[p1] < H[p2] && H[p2] < H[p3] && L[l1] < L[l2] && L[l2] < L[l3])) continue;
+        var dips = [(H[p1] - L[l1]) / H[p1], (H[p2] - L[l2]) / H[p2], (H[p3] - L[l3]) / H[p3]];
+        if (!dips.every(function (d) { return d >= 0.08 && d <= 0.25; })) continue;
+        if (!(stop - p1 >= 40 && stop - p1 <= 85)) continue;
+        var up = priorUp(H, L, p1); if (up != null && up < MIN_UP) continue;
+        out.push(cand("ascending base", p1, p3, H[p3], bo, L[l1], l1, stop, Math.max(dips[0], dips[1], dips[2]), 72, { lows: [l1, l2, l3] }));
+        break;
+      }
+      return out;
+    }
+    function htf(H, L, C, t) {
+      var out = []; if (t < 30) return out;
+      var p = argmax(H, Math.max(0, t - 30), t - 4), lo0 = Math.max(0, p - 45);
+      if (p - lo0 < 10) return out;
+      if (H[p] / minOf(L, lo0, p) - 1 < 0.90) return out;
+      var bo = firstAbove(C, H[p], p + 1, t), end = bo != null ? bo : t;
+      if (!(end - p >= 10 && end - p <= 30)) return out;
+      var flI = argmin(L, p, end + 1), depth = (H[p] - L[flI]) / H[p];
+      if (!(depth >= 0.05 && depth <= 0.25)) return out;
+      out.push(cand("high tight flag", p, p, H[p], bo, L[flI], flI, end, depth, 78));
+      return out;
+    }
+    function best(H, L, C, t) {
+      var cs = [], rs = rims(H, t);
+      for (var i = 0; i < rs.length; i++) { cs = cs.concat(cupFamily(H, L, C, t, rs[i])); cs = cs.concat(doubleBottom(H, L, C, t, rs[i])); }
+      cs = cs.concat(ascending(H, L, C, t)).concat(htf(H, L, C, t));
+      cs.forEach(function (c) { var prior = maxOf(H, Math.max(0, c.pivot_i - 252), c.pivot_i + 1); if (c.pivot < prior * 0.85) c.quality -= 25; });
+      if (!cs.length) return null;
+      var live = cs.filter(function (c) { return !cs.some(function (d) { return c.breakout != null && c.breakout <= d.rim; }); });
+      if (!live.length) live = cs;
+      live = live.map(function (c, i) { return [c, i]; });
+      live.sort(function (x, y) { var a = x[0], b = y[0]; return (b.quality - a.quality) || (b.pivot_i - a.pivot_i) || (a.pivot - b.pivot) || (x[1] - y[1]); });
+      live = live.map(function (x) { return x[0]; });
+      var top = {}; for (var k in live[0]) top[k] = live[0][k];
+      var alts = [], seen = [top.kind + "|" + rnd(top.pivot, 2)];
+      for (var j = 1; j < live.length; j++) {
+        var key = live[j].kind + "|" + rnd(live[j].pivot, 2);
+        if (seen.indexOf(key) < 0) { seen.push(key); alts.push({ kind: live[j].kind, pivot: rnd(live[j].pivot, 2), quality: live[j].quality }); }
+      }
+      top.alts = alts.slice(0, 3);
+      return top;
+    }
+    return { best: best };
+  })();
+
   function analyze(sym, bars, opt) {
     opt = opt || {};
     var O = bars.o, H = bars.h, L = bars.l, C = bars.c, V = bars.v, dates = bars.d;
@@ -78,14 +223,21 @@
       }
       return null;
     }
-    var base = findBase(0, ipo ? 8 : 20, ipo ? [5, 10, 15, 25, 40] : [15, 25, 40, 60]);
-    if (base && base.breakout == null && C[t] < base.pivot * 0.90) {
-      var inner = findBase(base.low_i + 1, ipo ? 8 : 20, [5, 10, 15, 25, 40]);
-      if (inner && inner.rim > base.low_i) {
-        inner.inside = { high: rnd(base.pivot, 2), high_date: dates[base.rim], low: rnd(base.low, 2), low_date: dates[base.low_i] };
-        base = inner;
+    var base;
+    if (ipo) {
+      base = findBase(0, 8, [5, 10, 15, 25, 40]);
+      if (base && base.breakout == null && C[t] < base.pivot * 0.90) {
+        var inner = findBase(base.low_i + 1, 8, [5, 10, 15, 25, 40]);
+        if (inner && inner.rim > base.low_i) {
+          inner.inside = { high: rnd(base.pivot, 2), high_date: dates[base.rim], low: rnd(base.low, 2), low_date: dates[base.low_i] };
+          base = inner;
+        }
       }
+      if (base) base.kind = "IPO base";
+    } else {
+      base = PAT.best(H, L, C, t);
     }
+    if (base && C[t] < base.pivot * 0.85) base = null;   // no buy point until price is back within 15% of the pivot
     var zone = opt.buyZonePct != null ? opt.buyZonePct : 5;
     var status = "no_base", fromPivot = null, daysSince = null, boVol = null;
     if (base) {
@@ -99,7 +251,6 @@
       } else status = fromPivot >= -5 ? "setting_up" : "in_base";
       base.buy_point = buyPoint;
       base.buy_max = rnd(buyPoint * (1 + zone / 100), 2);
-      base.kind = ipo ? "IPO base" : base.depth <= 15 ? "flat base" : base.depth <= 35 ? "cup" : "deep cup";
       base.weeks = Math.max(1, Math.round(base.length / 5));
     }
     var chg = rnd(C[t] - C[t - 1], 2), chgPct = pct(C[t], C[t - 1]);
@@ -130,10 +281,14 @@
                    s200: sl(s200, function (x) { return isnan(x) ? null : rnd(x, 2); }), avgv50: Math.round(avgv50) };
     var baseOut = null;
     if (base) {
-      series.rim_i = base.rim - s0; series.low_i = base.low_i - s0; series.bo_i = base.breakout != null ? base.breakout - s0 : null;
+      var pivI = base.pivot_i != null ? base.pivot_i : base.rim;
+      series.rim_i = base.rim - s0; series.low_i = base.low_i - s0; series.piv_i = pivI - s0; series.bo_i = base.breakout != null ? base.breakout - s0 : null;
       baseOut = { pivot: base.pivot, breakout: base.breakout, length: base.length, depth: base.depth, low: base.low, buy_point: base.buy_point,
                   buy_max: base.buy_max, kind: base.kind, weeks: base.weeks, rim_date: dates[base.rim], low_date: dates[base.low_i],
-                  breakout_date: base.breakout != null ? dates[base.breakout] : null };
+                  breakout_date: base.breakout != null ? dates[base.breakout] : null, pivot_date: dates[pivI] };
+      if (base.quality != null) { baseOut.quality = base.quality; baseOut.alts = base.alts; }
+      if (base.handle) baseOut.handle = { high: rnd(H[base.handle.high_i], 2), high_date: dates[base.handle.high_i], low: rnd(base.handle.low, 2),
+                                          low_date: dates[base.handle.low_i], depth: base.handle.depth };
       if (base.inside) baseOut.inside = base.inside;
     }
     var f = { sym: sym, date: dates[t], close: rnd(C[t], 2), chg: chg, chg_pct: chgPct, volume: Math.trunc(V[t]), avg_vol50: Math.round(avgv50),

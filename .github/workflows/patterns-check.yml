@@ -1,0 +1,19 @@
+name: patterns-check
+# Temporary (Dec 4, 2026): runs the pattern-engine tests and a before/after base comparison on real prices.
+on:
+  push:
+    branches: [patterns-check]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q yfinance pandas numpy pyyaml jinja2 requests feedparser
+      - run: python tests/test_patterns.py
+      - run: python relay/parity_test.py
+      - run: |
+          git fetch -q origin main --depth=1
+          mkdir -p /tmp/old && git show FETCH_HEAD:markets.py > /tmp/old/markets.py && git show FETCH_HEAD:desk_extras.py > /tmp/old/desk_extras.py
+          python tests/compare_bases.py /tmp/old

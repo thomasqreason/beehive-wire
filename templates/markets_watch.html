@@ -201,7 +201,7 @@
             +(l.syms.length?' <a href="#" class="wlbrowse" data-i="'+li+'">Browse</a>':'')+' <a href="#" class="wldel" data-i="'+li+'">Delete list</a></div>';
             if(l.syms.length){h+='<div class="tblwrap"><table class="board"><tr><th>Sym</th><th>Last</th><th>Chg</th><th>Chart</th><th>Buy point</th><th>vs buy pt</th><th>Earnings</th><th></th></tr>';
               l.syms.forEach(function(s,si){var d=DOCS[s],b=(d&&d.base)||{};
-                h+='<tr><td class="sym"><a href="#" class="wlk tk2" data-i="'+li+'" data-j="'+si+'">'+esc(s)+'</a></td>'+(d?'<td>'+f2(d.close)+'</td><td class="'+cls(d.chg_pct)+'">'+pc(d.chg_pct)+'</td><td class="st">'+esc(d.angle||d.status||'')+'</td><td>'+(b.buy_point?f2(b.buy_point)+'&ndash;'+f2(b.buy_max):'–')+'</td><td class="'+cls(d.from_pivot)+'">'+(d.from_pivot!=null?pc(d.from_pivot):'–')+'</td><td class="st">'+esc(d.next_earnings||'–')+'</td>'
+                h+='<tr><td class="sym"><a href="#" class="wlk tk2" data-i="'+li+'" data-j="'+si+'">'+esc(s)+'</a></td>'+(d?'<td>'+f2(d.close)+'</td><td class="'+cls(d.chg_pct)+'">'+pc(d.chg_pct)+'</td><td class="st">'+esc(d.angle||d.status||'')+'</td><td>'+(b.buy_point?f2(b.buy_point)+'&ndash;'+f2(b.buy_max):'–')+'</td><td class="'+cls(d.from_pivot)+'">'+(d.from_pivot!=null?pc(d.from_pivot):(d.from_hi52!=null?'<span class="st">'+Math.round(-d.from_hi52)+'% off high</span>':'–'))+'</td><td class="st">'+esc(d.next_earnings||'–')+'</td>'
                   :'<td colspan="6" class="st">typed ticker: chart from the relay</td>')+'<td><button type="button" class="wlrm" data-i="'+li+'" data-j="'+si+'" aria-label="Remove">&times;</button></td></tr>';});
               h+='</table></div>';}
             h+='</div>';});

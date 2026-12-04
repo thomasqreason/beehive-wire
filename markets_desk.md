@@ -32,6 +32,18 @@ with links.
   1-99 rating against the whole market. Say "RS rank X of 99 on the desk's list" or just describe the
   RS line. Never call it anyone else's rating.
 
+## Bases and buy points (Dec 4, 2026)
+
+The payload's `base.kind` comes from the pattern engine (patterns.py): cup with handle, cup, double bottom, flat base,
+ascending base, high tight flag, IPO base. Use that name exactly. The buy point is ten cents above the PIVOT, and the
+pivot depends on the pattern: the handle's high in a cup with handle (`base.handle`, `base.pivot_date`), the middle peak
+of a double bottom, the third peak of an ascending base, the flag's high in a high tight flag, the left-side high in a
+cup or flat base. Never call the old left-side high the buy point when the base has a handle or a W.
+
+A stock with no `base` has no buy point. Do not write how far it sits "below its buy point"; say how far it is off its
+52-week high (`from_hi52`). Below a buy point: "X% from the buy point". Past it: "X% past the buy point" inside the
+buy range, "extended X%" beyond it.
+
 ## Passes
 
 The payload's `pass` says which run this is. Each pass adds a few stories to the day; the page keeps the newest ten.

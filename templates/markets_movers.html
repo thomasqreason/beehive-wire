@@ -38,7 +38,7 @@
       <td>{{ r.rs_rank if r.rs_rank is not none else '–' }}</td>
       <td class="st">{{ r.angle or (status_label[r.status] if r.status else '–') }}{% if r.base_kind %} &middot; {{ r.base_weeks }}w {{ r.base_kind }}{% endif %}</td>
       <td>{% if r.buy_point %}{{ '%.2f'|format(r.buy_point) }}&ndash;{{ '%.2f'|format(r.buy_max) }}{% else %}–{% endif %}</td>
-      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% else %}–{% endif %}</td>
+      <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% else %}–{% endif %}</td>
       <td class="{{ 'earn soon' if earn_soon(r.next_earnings) else 'st' }}">{{ r.next_earnings|md if r.next_earnings else '–' }}</td>
     </tr>{% endfor %}
   </table></div></div>
