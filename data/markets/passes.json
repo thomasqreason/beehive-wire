@@ -8130,5 +8130,45 @@
 "day": 45,
 "pass": 2,
 "no": "45.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-04",
+"at": "2026-12-04T14:51:19+00:00",
+"href": "movers/2026-12-04-0751.html",
+"syms": [
+"ULTA",
+"FTNT",
+"DUOL",
+"AKAM",
+"PG",
+"SNOW",
+"VEEV",
+"BLSH",
+"MDB",
+"CRM",
+"F",
+"JMKE",
+"COO",
+"ZTS",
+"ADBE",
+"HRL",
+"TTAN",
+"CTSH",
+"INTU",
+"GIS"
+],
+"heads": [
+"ULTA +6.2% on 6.3x volume, big move on the day",
+"FTNT +5.3% on 2.7x volume, big move on the day",
+"DUOL +3.8% on 1.9x volume, in base",
+"AKAM +5.1% on 1.9x volume, big move on the day",
+"PG +1.2% on 1.5x volume, new 52-week high"
+],
+"extra": "5 qualifiers",
+"live": true,
+"day": 45,
+"pass": 3,
+"no": "45.3"
 }
 ]
