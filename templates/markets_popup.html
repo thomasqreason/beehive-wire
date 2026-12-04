@@ -61,6 +61,22 @@
       if(s.rim_i!=null&&s.rim_i>=0&&s.rim_i<n)o.push('<circle cx="'+xs(s.rim_i).toFixed(1)+'" cy="'+ys(s.h[s.rim_i]).toFixed(1)+'" r="4" fill="none" stroke="var(--pivot)" stroke-width="1.5"/>');
       if(s.low_i!=null&&s.low_i>=0&&s.low_i<n)o.push('<circle cx="'+xs(s.low_i).toFixed(1)+'" cy="'+ys(s.l[s.low_i]).toFixed(1)+'" r="4" fill="none" stroke="var(--pivot)" stroke-width="1.5"/>');
       if(s.bo_i!=null&&s.bo_i>=0&&s.bo_i<n)o.push('<text x="'+xs(s.bo_i).toFixed(1)+'" y="'+(ys(s.h[s.bo_i])-8).toFixed(1)+'" class="lbl bo" text-anchor="middle">breakout</text>');}
+    // Early entries on the Daily chart (Dec 3, 2026): the downtrend line itself, a tick at each live trigger price,
+    // and a marker under the bar that fired today's signal. Desk names carry them from the pass; typed tickers and
+    // ETFs from BWA.analyze() in the browser.
+    if(s.mode==='d'&&d.aggressive&&d.aggressive.length&&d.series&&d.series.d){
+      var full=d.series.d,off=full.length-n,idx=function(ds){var k=full.indexOf(ds);return k<0?null:k-off;};
+      d.aggressive.forEach(function(a){
+        if(a.line){var i1=idx(a.line.d1),i0=idx(a.line.d0);if(i0==null&&i1!=null&&a.line.n)i0=i1-a.line.n;
+          if(i1!=null&&i0!=null&&i1>i0){var sl=(a.line.p1-a.line.p0)/(i1-i0),a0=Math.max(i0,0),a1=Math.min(n-1,i1+3),pa=a.line.p0+sl*(a0-i0),pb=a.line.p0+sl*(a1-i0);
+            o.push('<line x1="'+xs(a0).toFixed(1)+'" x2="'+xs(a1).toFixed(1)+'" y1="'+ys(pa).toFixed(1)+'" y2="'+ys(pb).toFixed(1)+'" stroke="var(--early)" stroke-width="1.6"/>');
+            o.push('<text x="'+(xs(a1)-4).toFixed(1)+'" y="'+(ys(pb)-6).toFixed(1)+'" class="lbl early" text-anchor="end">'+(a.kind==='downtrend line'?'trend line '+f2(a.price):'trend line broken')+'</text>');}}
+        else if(a.live&&a.kind.indexOf('reclaim')<0&&a.price>lo&&a.price<hi){var yy=ys(a.price),xa=xs(Math.max(0,n-14));
+          o.push('<line x1="'+xa.toFixed(1)+'" x2="'+(W-PR).toFixed(1)+'" y1="'+yy.toFixed(1)+'" y2="'+yy.toFixed(1)+'" stroke="var(--early)" stroke-dasharray="3 3" stroke-width="1.3"/>');
+          o.push('<text x="'+(xa-3).toFixed(1)+'" y="'+(yy+4).toFixed(1)+'" class="lbl early" text-anchor="end">early '+f2(a.price)+'</text>');}
+        if(a.today&&a.date){var it=idx(a.date);if(it!=null&&it>=0&&it<n){var xt=xs(it),yb=ys(s.l[it])+14;
+          o.push('<path d="M'+xt.toFixed(1)+' '+(yb-7).toFixed(1)+' l5 8 h-10 z" fill="var(--early)"/>');}}
+      });}
     var step=niceStep((hi-lo)/5),g=Math.ceil(lo/step)*step;
     while(g<hi){var y=ys(g);o.push('<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--grid)" stroke-width="0.6"/><text x="'+(W-PR+4)+'" y="'+(y+4).toFixed(1)+'" class="lbl">'+(+g.toPrecision(6))+'</text>');g+=step;}
     var last=null,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -213,7 +229,8 @@
       h+='<h2>'+esc(d.sym)+(d.name?' <span class="nm">&middot; '+esc(d.name)+'</span>':'')+' <span class="px">'+f2(d.close)+'</span> <span class="pchg '+cls(d.chg)+'" style="font-size:16px">'+(d.chg>=0?'+':'')+f2(d.chg)+' ('+pc(d.chg_pct)+')</span></h2>';
       h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d');
       h+='<div class="facts">';
-      (d.aggressive||[]).forEach(function(a){if(a&&a.live)h+='<div><b>Aggressive entry: '+esc(a.kind)+'</b>'+f2(a.price)+' <span class="st">('+pc(a.from_price)+' from here)</span></div>';});
+      (d.aggressive||[]).forEach(function(a){if(a)h+='<div class="ee"><b>Early entry: '+esc(a.kind)+(a.today?' <span class="eetd">TODAY</span>':'')+'</b>'+f2(a.price)+' <span class="st">('+pc(a.from_price)+' from here)</span><br><span class="st">'+esc(a.note||'')+'</span></div>';});
+      if(!(d.aggressive||[]).length&&d.status!=='extended'&&d.days_since_breakout==null)h+='<div class="ee"><b>Early entry</b><span class="st">none set up today</span></div>';
       if(d.next_earnings)h+='<div class="ne"><b>Next earnings</b>'+esc(d.next_earnings)+'</div>';
       if(d.blue_dot||(d.series&&d.series.rsdot&&d.series.rsdot.indexOf(d.series.c.length-1)>=0))h+='<div><b>RS line</b><span style="color:var(--rs);font-weight:900">New 52-week high today</span></div>';
       var ds=d.desk_score;if(ds){h+='<div><b>Desk score</b><span style="font-size:16px;font-weight:900">'+ds.score+'</span> <span class="st">of 100</span><br><span class="st">RS '+ds.rs_pts+' + EPS '+ds.eps_pts+(ds.eps_yoy!=null?' ('+(ds.eps_yoy>=0?'+':'')+Math.round(ds.eps_yoy)+'%)':'')+' + Rev '+ds.rev_pts+(ds.rev_yoy!=null?' ('+(ds.rev_yoy>=0?'+':'')+Math.round(ds.rev_yoy)+'%)':'')+' + Chart '+ds.tech_pts+(ds.tech_parts&&ds.tech_parts.length?' ('+esc(ds.tech_parts.join(', '))+')':'')+(ds.note?' · '+esc(ds.note):'')+'</span></div>';}

@@ -1232,7 +1232,7 @@ def render_site(site_cfg: dict | None = None) -> int:
         (SITE / "series").mkdir(exist_ok=True)
         for f in SERIES_DIR.glob("*.json"):
             shutil.copy2(f, SITE / "series" / f.name)
-    for name in ("rs_dist.json", "screen.json"):
+    for name in ("rs_dist.json", "screen.json", "early.json"):
         if (DATA / name).is_file():
             import shutil
             shutil.copy2(DATA / name, SITE / name)
@@ -1906,6 +1906,10 @@ def movers(cfg: dict) -> dict:
     except Exception as e:  # noqa: BLE001
         log(f"alerts skipped ({e})")
     try:
+        save_early(prices, bench, cfg, now)
+    except Exception as e:  # noqa: BLE001
+        log(f"early-entry map failed ({e})")
+    try:
         save_screen(prices, bench, cfg, rs_all, rs_rank_of, today, now, live, m)
     except Exception as e:  # noqa: BLE001
         log(f"live-screen snapshot failed ({e}); the page keeps the pass's tables")
@@ -2255,6 +2259,28 @@ def outer_base(b: dict, dates: list, cfg: dict) -> list:
     kind = "flat base" if depth <= 15 else ("cup" if depth <= 35 else "deep cup")
     length = (len(dates) - 1 - dates.index(ins["high_date"])) if ins.get("high_date") in dates else None   # rim to today
     return [round(pivot, 4), bp, round(bp * (1 + zone / 100), 2), kind, max(1, round(length / 5)) if length else None]
+
+
+def save_early(prices: dict, bench, cfg: dict, now: datetime) -> None:
+    """data/markets/early.json: every name in the pass's universe with an early entry set up on its latest bars
+    (Dec 3, 2026: Todd wants the early signal flagged on every list, not only the Early entries list). The desk
+    page's markets_early.js puts a badge beside each symbol it finds here, in every table on the page."""
+    rows = {}
+    for sym, d in prices.items():
+        if sym.startswith("^"):
+            continue
+        try:
+            f = analyze(sym, d, bench, cfg)
+        except Exception:  # noqa: BLE001
+            f = None
+        ents = [a for a in ((f or {}).get("aggressive") or []) if a.get("live") or a.get("today")]
+        if ents:
+            a = ents[0]
+            rows[sym] = [a["kind"], a["price"], a["from_price"], 1 if a.get("today") else 0]   # no prose: the file is not gated
+    DATA.mkdir(parents=True, exist_ok=True)
+    (DATA / "early.json").write_text(json.dumps({"built": now.isoformat(timespec="seconds"), "cols": ["kind", "price", "from", "today"],
+                                                 "rows": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"early entries: {len(rows)} names")
 
 
 def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today: str, now: datetime, live: bool, m: dict) -> None:

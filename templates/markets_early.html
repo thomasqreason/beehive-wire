@@ -1,0 +1,31 @@
+<script>
+/* Early-entry badges (Dec 3, 2026, Todd: "make that a feature in every one of the lists").
+   early.json (markets.py save_early, every pass) holds each name with an early entry set up on its latest bars:
+   a 21-/10-day line reclaim, an undercut & rally, a downtrend line broken or about to be, a handle, a bounce or a
+   shelf. Every symbol link on the page, in any table, the ones drawn later by script included, gets a badge. */
+function bwEarly(){
+  var BASE={{ ((root or '../') ~ 'markets/')|tojson }};
+  var SHORT={'21-day line reclaim':'21d reclaim','10-day line reclaim':'10d reclaim','undercut & rally':'undercut & rally',
+    'downtrend line break':'trendline break','downtrend line':'trendline','handle high':'handle','50-day bounce':'50d bounce',
+    '21-day bounce':'21d bounce','shelf':'shelf'};
+  var ROWS=null,busy=false;
+  function f2(x){return Number(x).toFixed(2);}
+  function deco(){
+    if(!ROWS)return;busy=true;
+    var links=document.querySelectorAll('a.tk[data-sym]:not([data-ee]), td.sym > a:not([data-ee])');
+    for(var i=0;i<links.length;i++){var a=links[i];a.setAttribute('data-ee','1');
+      if(a.closest&&a.closest('#scrim'))continue;
+      var sym=(a.getAttribute('data-sym')||a.textContent||'').trim().toUpperCase(),r=ROWS[sym];if(!r)continue;
+      var b=document.createElement('span');b.className='eebadge';
+      b.textContent=(r[3]?'▲ ':'')+'early: '+(SHORT[r[0]]||r[0]);
+      b.title=r[0]+' at '+f2(r[1])+' ('+(r[2]>=0?'+':'')+Number(r[2]).toFixed(1)+'% from here)'+(r[3]?', triggered today':'');
+      a.parentNode.insertBefore(b,a.nextSibling);}
+    busy=false;
+  }
+  fetch(BASE+'early.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){
+    if(!j||!j.rows)return;ROWS=j.rows;deco();
+    var t=null;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(deco,150);}).observe(document.body,{childList:true,subtree:true});
+  }).catch(function(){});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bwEarly);else bwEarly();
+</script>

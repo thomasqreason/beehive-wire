@@ -143,8 +143,95 @@
               vs_sma50: isnan(s50[t]) ? null : pct(C[t], s50[t]), vs_sma200: isnan(s200[t]) ? null : pct(C[t], s200[t]),
               rs_score: rs, base: baseOut, status: status, from_pivot: fromPivot, days_since_breakout: daysSince, breakout_vol_ratio: boVol,
               new_high: newHigh, bounce50: bounce50, breakdown50: breakdown50, ipo_sessions: ipo, series: series };
+    try { f.aggressive = earlyEntries(H, L, C, t, base, s21, s50, status, dates); } catch (e) { f.aggressive = []; }
     f.angle = angle(f);
     return f;
+  }
+
+  // Early entries (Dec 3, 2026): a line-for-line port of aggressive_entries() in desk_extras.py, so a typed ticker or
+  // ETF gets the same early signals the desk's names do: 21-/10-day line reclaims, undercut & rally, the downtrend
+  // line (broken or still to break, with the line itself for the chart), handle high, 50/21-day bounces, the shelf.
+  function earlyEntries(H, L, C, t, base, s21, s50, status, dates) {
+    var out = [];
+    if ((base && base.breakout != null) || status === "extended" || t < 9) return out;
+    var close = C[t];
+    function add(kind, price, note, where, today, line) {
+      price = rnd(price, 2);
+      var rel = (close / price - 1) * 100;
+      var e = { kind: kind, price: price, note: note, from_price: rnd(rel, 1), live: rel >= -6 && rel <= 3,
+                date: where != null ? dates[where] : null, today: !!today };
+      if (line) e.line = line;
+      out.push(e);
+    }
+    var s10 = C.map(function () { return NaN_; });
+    if (C.length >= 10) { var acc = 0; for (var i = 0; i < C.length; i++) { acc += C[i]; if (i >= 10) acc -= C[i - 10]; if (i >= 9) s10[i] = acc / 10; } }
+    var mas = [["21-day line reclaim", s21], ["10-day line reclaim", s10]];
+    for (var q = 0; q < mas.length; q++) {
+      var name = mas[q][0], ln = mas[q][1];
+      if (isnan(ln[t]) || isnan(ln[t - 1])) continue;
+      var below = 0; for (var k = Math.max(1, t - 5); k < t; k++) if (!isnan(ln[k]) && C[k] < ln[k]) below++;
+      if (close > ln[t] && C[t - 1] <= ln[t - 1] && below && (isnan(s50[t]) || close > s50[t] * 0.97)) {
+        add(name, close, "closed back above the " + name.split(" line")[0] + " line after " + below + " session" + (below === 1 ? "" : "s") +
+            " under it — an early entry; a close back under the line is the stop", t, true);
+        break;
+      }
+    }
+    var loFrom = Math.max(1, t - 25);
+    if (t - loFrom >= 8) {
+      var kL = argmin(L, loFrom, t - 2), priorLow = L[kL];
+      if (L[t] < priorLow && close > priorLow && close > C[t - 1] && close >= (H[t] + L[t]) / 2)
+        add("undercut & rally", H[t] + 0.10, "undercut the " + dates[kL] + " low of " + priorLow.toFixed(2) +
+            " and closed back above it near the day's high; the entry is over today's high, today's low is the stop", t, true);
+    }
+    if (!base || status === "no_base") return out.slice(0, 3);
+    var pivot = base.pivot, rim = base.rim, lowI = base.low_i;
+    // handle high
+    var loW = Math.max(rim + 3, t - 25), best = null;
+    for (var i3 = t - 3; i3 > loW; i3--) {
+      if (i3 < 3) break;
+      if (H[i3] >= maxOf(H, i3 - 3, i3) && H[i3] >= maxOf(H, i3 + 1, i3 + 4) && H[i3] >= pivot * 0.85 && H[i3] < pivot * 0.97) {
+        if ((H[i3] - minOf(L, i3, t + 1)) / H[i3] <= 0.15) { best = i3; break; }
+      }
+    }
+    if (best != null) add("handle high", H[best] + 0.10, "the handle's high from " + dates[best] + "; clearing it is the early entry, the standard buy point is " + (pivot + 0.10).toFixed(2), best);
+    // downtrend line
+    if (t - rim >= 10) {
+      var jLo = rim + 4, jHi = t - 2;
+      if (jHi > jLo) {
+        var j = argmax(H, jLo, jHi + 1);
+        if (H[j] < pivot && j > rim) {
+          var slope = (H[j] - H[rim]) / (j - rim);
+          if (slope < 0) {
+            var lineT = H[rim] + slope * (t - rim), lineP = H[rim] + slope * (t - 1 - rim);
+            var crossed = close > lineT && C[t - 1] <= lineP, recent = false;
+            for (var k2 = Math.max(rim + 2, t - 3); k2 <= t; k2++) { var lv = H[rim] + slope * (k2 - rim); if (C[k2] > lv && lv >= C[k2 - 1]) recent = true; }
+            var tl = { d0: dates[rim], p0: rnd(H[rim], 2), d1: dates[t], p1: rnd(lineT, 2), n: t - rim };
+            if (close > lineT && (crossed || recent) && close < pivot)
+              add("downtrend line break", lineT, "closed above the line drawn from the " + dates[rim] + " high through the " + dates[j] + " high; an early entry while the base finishes", null, crossed, tl);
+            else if (close <= lineT && close >= lineT * 0.92 && lineT < pivot)
+              add("downtrend line", lineT, "the line from the " + dates[rim] + " high through the " + dates[j] + " high sits at " + lineT.toFixed(2) + " today; a close above it is the early entry", null, false, tl);
+          }
+        }
+      }
+    }
+    // 50-/21-day bounce
+    if (!(isnan(s50[t]) || isnan(s21[t])) && close > s50[t] && C[t] > C[t - 1]) {
+      if (L[t] <= s50[t] * 1.02 && close > s50[t]) add("50-day bounce", H[t] + 0.10, "today's low touched the 50-day line and the stock closed above it; the entry is above today's high, the line is the stop", t);
+      else if (L[t] <= s21[t] * 1.01 && close > s21[t] && close > s50[t] * 1.03) add("21-day bounce", H[t] + 0.10, "pullback to the 21-day line and a close above it; the entry is above today's high", t);
+    }
+    // shelf
+    if (t - lowI >= 8) {
+      var ns = [5, 6, 7, 8, 10];
+      for (var z = 0; z < ns.length; z++) {
+        var nn = ns[z]; if (t - nn + 1 <= lowI) break;
+        var hh = maxOf(H, t - nn + 1, t + 1), ll = minOf(L, t - nn + 1, t + 1);
+        if (hh && (hh - ll) / hh <= 0.06 && hh < pivot * 0.95 && close >= (hh + ll) / 2) {
+          add("shelf", hh + 0.10, "a " + nn + "-session shelf (" + ll.toFixed(2) + "–" + hh.toFixed(2) + ") in the right side of the base, " + Math.round((1 - hh / pivot) * 100) + "% under the buy point; clearing it is the 'cheat' entry");
+          break;
+        }
+      }
+    }
+    return out.slice(0, 3);
   }
 
   function angle(f) {
@@ -162,5 +249,5 @@
     return STATUS_LABEL[f.status].toLowerCase();
   }
 
-  root.BWA = { analyze: analyze, rsScore: rsScore, rsRank: rsRank, angle: angle };
+  root.BWA = { analyze: analyze, earlyEntries: earlyEntries, rsScore: rsScore, rsRank: rsRank, angle: angle };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -50,11 +50,14 @@ def aggressive_entries(H, L, C, V, t: int, base: dict | None, s21, s50, status: 
         return out
     close = float(C[t])
 
-    def add(kind, price, note, where=None, today=False):
+    def add(kind, price, note, where=None, today=False, line=None):
         price = round(float(price), 2)
         rel = (close / price - 1) * 100
-        out.append({"kind": kind, "price": price, "note": note, "from_price": round(rel, 1), "live": -6 <= rel <= 3,
-                    "date": dates[where] if where is not None else None, "today": bool(today)})
+        e = {"kind": kind, "price": price, "note": note, "from_price": round(rel, 1), "live": -6 <= rel <= 3,
+             "date": dates[where] if where is not None else None, "today": bool(today)}
+        if line:   # a trend line for the chart: from (d0, p0) to (d1, p1), both on the daily bars
+            e["line"] = line
+        out.append(e)
 
     # 0. Moving-average reclaims and the undercut-and-rally (Dec 3, 2026: Todd wants the early signals IBD uses now,
     #    not only the late breakout). These need no finished base, so a young IPO gets them too.
@@ -111,9 +114,14 @@ def aggressive_entries(H, L, C, V, t: int, base: dict | None, s21, s50, status: 
                     line_p = H[rim] + slope * (t - 1 - rim)
                     crossed = close > line_t and C[t - 1] <= line_p
                     recent = any(C[k] > H[rim] + slope * (k - rim) >= C[k - 1] for k in range(max(rim + 2, t - 3), t + 1))
+                    tl = {"d0": dates[rim], "p0": round(float(H[rim]), 2), "d1": dates[t], "p1": round(float(line_t), 2), "n": int(t - rim)}
                     if close > line_t and (crossed or recent) and close < pivot:
                         add("downtrend line break", line_t, f"closed above the line drawn from the {dates[rim]} high through the "
-                                                             f"{dates[j]} high; an early entry while the base finishes", today=crossed)
+                                                             f"{dates[j]} high; an early entry while the base finishes", today=crossed, line=tl)
+                    elif close <= line_t and close >= line_t * 0.92 and line_t < pivot:
+                        # not broken yet: the line itself is the trigger to watch (Dec 3, 2026: Todd wants to see it coming)
+                        add("downtrend line", line_t, f"the line from the {dates[rim]} high through the {dates[j]} high sits at "
+                                                      f"{line_t:.2f} today; a close above it is the early entry", line=tl)
 
     # 3. Bounce off the 21-day or 50-day line inside the base (uptrend intact: price above the 50-day).
     if not (np.isnan(s50[t]) or np.isnan(s21[t])) and close > s50[t] and C[t] > C[t - 1]:
