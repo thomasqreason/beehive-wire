@@ -28,7 +28,14 @@ def main():
     old = load_old(sys.argv[1])
     cfg = markets.load_cfg()
     syms = markets.broad_universe(cfg)
-    prices = markets.download(syms, "2y")
+    cache = Path("prices.pkl")
+    if cache.exists():
+        import pickle
+        prices = pickle.loads(cache.read_bytes())
+    else:
+        prices = markets.download(syms, "2y")
+        import pickle
+        cache.write_bytes(pickle.dumps(prices))
     rows, kinds_new, kinds_old, st_new, st_old = [], Counter(), Counter(), Counter(), Counter()
     for sym, df in prices.items():
         if sym.startswith("^") or len(df) < 30:
