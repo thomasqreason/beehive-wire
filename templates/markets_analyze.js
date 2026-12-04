@@ -185,7 +185,7 @@
       cs = cs.concat(ascending(H, L, C, t)).concat(htf(H, L, C, t));
       cs = cs.filter(function (c) {
         var prior = maxOf(H, Math.max(0, c.pivot_i - 252), c.pivot_i + 1);
-        if (c.pivot < prior * 0.75) return false;
+        if (c.pivot < prior * 0.70) return false;
         if (c.pivot < prior * 0.85 && c.breakout == null) c.quality -= 25;
         return true;
       });
@@ -195,7 +195,8 @@
       live = live.filter(function (c) { return C[t] >= c.pivot * 0.85 && !(c.breakout != null && t - c.breakout > 25 && C[t] < c.pivot); });
       if (!live.length) return null;
       live = live.map(function (c, i) { return [c, i]; });
-      live.sort(function (x, y) { var a = x[0], b = y[0]; return (b.quality - a.quality) || (b.pivot_i - a.pivot_i) || (a.pivot - b.pivot) || (x[1] - y[1]); });
+      live.sort(function (x, y) { var a = x[0], b = y[0]; var ba = a.breakout != null ? a.breakout : t + 1, bb = b.breakout != null ? b.breakout : t + 1;
+        return (b.quality - a.quality) || (bb - ba) || (b.pivot_i - a.pivot_i) || (a.pivot - b.pivot) || (x[1] - y[1]); });
       live = live.map(function (x) { return x[0]; });
       var top = {}; for (var k in live[0]) top[k] = live[0][k];
       var alts = [], seen = [top.kind + "|" + rnd(top.pivot, 2)];

@@ -282,7 +282,7 @@ def candidates(H, L, C, t):
     keep = []
     for c in out:
         prior = float(np.max(H[max(0, c["pivot_i"] - 252):c["pivot_i"] + 1]))
-        if c["pivot"] < prior * 0.75:      # a bounce in a collapsed chart, not a base
+        if c["pivot"] < prior * 0.70:      # a bounce in a collapsed chart, not a base
             continue
         if c["pivot"] < prior * 0.85 and c["breakout"] is None:
             c["quality"] -= 25
@@ -305,7 +305,8 @@ def best_base(H, L, C, t):
             and not (c["breakout"] is not None and t - c["breakout"] > 25 and C[t] < c["pivot"])]
     if not live:
         return None
-    live.sort(key=lambda c: (-c["quality"], -c["pivot_i"], c["pivot"]))
+    # ties: the base with the latest breakout (or none yet) is the chart's current story, then the newest pivot
+    live.sort(key=lambda c: (-c["quality"], -(c["breakout"] if c["breakout"] is not None else t + 1), -c["pivot_i"], c["pivot"]))
     best = dict(live[0])
     alts, seen = [], {(best["kind"], round(best["pivot"], 2))}
     for c in live[1:]:
