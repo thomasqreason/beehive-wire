@@ -1835,5 +1835,16 @@
   "iso": "2026-12-06T04:02:06-07:00",
   "top": "FIRING SQUAD KILLS FORT HOOD TERRORIST...",
   "count": 100
+ },
+ {
+  "no": 168,
+  "file": "2026-12-06-evening.html",
+  "date": "2026-12-06",
+  "slot": "evening",
+  "edition": "Evening Edition",
+  "time": "4:15 p.m.",
+  "iso": "2026-12-06T16:15:13-07:00",
+  "top": "NETANYAHU'S RIVAL FORMS NEW GOVERNMENT...",
+  "count": 100
  }
 ]
