@@ -8528,5 +8528,50 @@
 "day": 46,
 "pass": 5,
 "no": "46.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-07",
+"at": "2026-12-07T23:14:30+00:00",
+"href": "movers/2026-12-07-1614.html",
+"syms": [
+"CHYM",
+"BLSH",
+"MSTR",
+"DXCM",
+"SHOP",
+"F",
+"COIN",
+"CMCSA"
+],
+"heads": [
+"CHYM +2.5% on 1.8x volume, breakout past buy point"
+],
+"extra": "1 qualifiers",
+"live": false,
+"day": 46,
+"pass": 6,
+"no": "46.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-07",
+"at": "2026-12-07T23:17:59+00:00",
+"href": "2026-12-07.html#pass-midday",
+"syms": [
+"ITG",
+"TMO",
+"ZS"
+],
+"heads": [
+"ITG Slips 5% As Broadband Builder Holds Gains After Record-Revenue Quarter",
+"Thermo Fisher Edges Higher, Holds Near Its High After Expanded FDA Clearance",
+"Zscaler Sinks 8% As CrowdStrike Slides And Cybersecurity Rally Fades"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 46,
+"pass": 7,
+"no": "46.7"
 }
 ]
