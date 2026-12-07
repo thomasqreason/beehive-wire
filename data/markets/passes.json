@@ -8573,5 +8573,53 @@
 "day": 46,
 "pass": 7,
 "no": "46.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-07",
+"at": "2026-12-07T23:20:34+00:00",
+"href": "movers/2026-12-07-1620.html",
+"syms": [
+"CHYM",
+"BLSH",
+"MSTR",
+"DXCM",
+"SHOP",
+"F",
+"COIN",
+"CMCSA"
+],
+"heads": [
+"CHYM +2.5% on 1.8x volume, breakout past buy point"
+],
+"extra": "1 qualifiers",
+"live": false,
+"day": 46,
+"pass": 8,
+"no": "46.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-07",
+"at": "2026-12-07T23:25:30+00:00",
+"href": "2026-12-07.html",
+"syms": [
+"ANT",
+"SPOT",
+"SAIL",
+"CHYM"
+],
+"heads": [
+"Anthropic Slides 3% After Hours Following 8% Drop On AI Slowdown Warning",
+"Spotify Gains 1.4% On Down Day After Citizens JMP Lifts Target",
+"SailPoint Drops 10% Ahead Of Earnings As Cybersecurity Stocks Sell Off",
+"Chime Rises 2.5% On Down Day, Up 17.7% Since Earnings Report",
+"Company of the Day: Thermo Fisher Holds Near Its High After FDA Clearance Expands"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 46,
+"pass": 9,
+"no": "46.9"
 }
 ]
