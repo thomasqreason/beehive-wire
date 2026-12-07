@@ -1857,5 +1857,16 @@
   "iso": "2026-12-07T04:02:56-07:00",
   "top": "'FRIENDLY FIRE': US JET DOWNED NEAR HORMUZ...",
   "count": 99
+ },
+ {
+  "no": 170,
+  "file": "2026-12-07-evening.html",
+  "date": "2026-12-07",
+  "slot": "evening",
+  "edition": "Evening Edition",
+  "time": "4:13 p.m.",
+  "iso": "2026-12-07T16:13:18-07:00",
+  "top": "US STRIKES TANKER DEFYING IRAN BLOCKADE...",
+  "count": 100
  }
 ]
