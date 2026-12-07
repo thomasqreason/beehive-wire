@@ -8376,5 +8376,68 @@
 "day": 45,
 "pass": 10,
 "no": "45.10"
+},
+{
+"kind": "premarket",
+"date": "2026-12-07",
+"at": "2026-12-07T13:52:33+00:00",
+"href": "2026-12-07.html#premarket",
+"syms": [
+"FFIV",
+"LEU",
+"SHOP",
+"LNG",
+"SAIL",
+"TSLA",
+"SNDK",
+"BE",
+"COHR",
+"GEV",
+"AMD",
+"DELL",
+"MU",
+"NVDA",
+"NBIS"
+],
+"heads": [
+"FFIV +4.2% premarket, no base",
+"LEU +4.0% premarket, no base",
+"SHOP +4.0% premarket, no base",
+"LNG +3.6% premarket, in buy range",
+"SAIL +3.3% premarket, extended",
+"TSLA -9.4% premarket, in base",
+"SNDK -7.9% premarket, no base",
+"BE -6.9% premarket, extended",
+"COHR -6.5% premarket, no base",
+"GEV -6.3% premarket, no base",
+"AMD -5.9% premarket, no base",
+"DELL -5.9% premarket, no base"
+],
+"extra": "15 movers",
+"live": false,
+"day": 46,
+"pass": 1,
+"no": "46.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-07",
+"at": "2026-12-07T13:55:50+00:00",
+"href": "2026-12-07.html#pass-premarket",
+"syms": [
+"TSLA",
+"SNDK",
+"GEV"
+],
+"heads": [
+"Tesla Slides 9.5% Premarket As SpaceX Merger Talks End",
+"Sandisk Drops 8% Premarket As Chip Stocks Fall On Micron Downgrade",
+"GE Vernova Falls 6.3% Premarket As Redburn Cuts Target To $590"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 46,
+"pass": 2,
+"no": "46.2"
 }
 ]
