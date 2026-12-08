@@ -8679,5 +8679,50 @@
 "day": 47,
 "pass": 2,
 "no": "47.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-08",
+"at": "2026-12-08T14:51:08+00:00",
+"href": "movers/2026-12-08-0751.html",
+"syms": [
+"SAIL",
+"CHTR",
+"FFIV",
+"PANW",
+"SNOW",
+"CRWD",
+"NET",
+"OKTA",
+"FTNT",
+"AKAM",
+"GTLB",
+"IBM",
+"CMCSA",
+"META",
+"SKHY",
+"MSFT",
+"VRSK",
+"SPCX",
+"ORCL",
+"CRCL"
+],
+"heads": [
+"SAIL +11.7% on 11.6x volume, big move on the day",
+"CHTR +10.7% on 3.7x volume, big move on the day",
+"FFIV +6.8% on 2.7x volume, big move on the day",
+"PANW +5.0% on 2.3x volume, breakout past buy point, already extended",
+"SNOW +7.9% on 2.2x volume, big move on the day",
+"CRWD +6.8% on 2.1x volume, breakout past buy point",
+"NET +6.1% on 1.8x volume, breakout past buy point",
+"OKTA +10.0% on 1.8x volume, nearing buy point",
+"FTNT +7.2% on 1.6x volume, big move on the day",
+"AKAM +4.5% on 1.6x volume, big move on the day"
+],
+"extra": "12 qualifiers",
+"live": true,
+"day": 47,
+"pass": 3,
+"no": "47.3"
 }
 ]
