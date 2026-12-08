@@ -8621,5 +8621,63 @@
 "day": 46,
 "pass": 9,
 "no": "46.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-08",
+"at": "2026-12-08T13:52:16+00:00",
+"href": "2026-12-08.html#premarket",
+"syms": [
+"SAIL",
+"CMCSA",
+"SKHY",
+"P",
+"META",
+"COHR",
+"KEYS",
+"T",
+"MELI",
+"IP",
+"LEN"
+],
+"heads": [
+"SAIL +6.7% premarket, extended",
+"CMCSA +3.0% premarket, setting up",
+"SKHY +3.0% premarket, no base",
+"P +2.6% premarket, no base",
+"META +2.2% premarket, no base",
+"COHR +2.1% premarket, no base",
+"KEYS +2.0% premarket, no base",
+"T -4.8% premarket, in base",
+"MELI -3.3% premarket, no base",
+"IP -2.4% premarket, in base",
+"LEN -2.0% premarket, no base"
+],
+"extra": "11 movers",
+"live": false,
+"day": 47,
+"pass": 1,
+"no": "47.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-08",
+"at": "2026-12-08T13:54:47+00:00",
+"href": "2026-12-08.html#pass-premarket",
+"syms": [
+"SAIL",
+"ITG",
+"MELI"
+],
+"heads": [
+"SailPoint Jumps 7% Premarket On Key AI Metric After Matching Estimates",
+"ITG Rises 4% Premarket; Fiber Builder Reported 49% Revenue Growth",
+"MercadoLibre Falls 3% Premarket, Adding To A 27% Slide This Year"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 47,
+"pass": 2,
+"no": "47.2"
 }
 ]
