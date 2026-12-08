@@ -8724,5 +8724,64 @@
 "day": 47,
 "pass": 3,
 "no": "47.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-08",
+"at": "2026-12-08T15:51:03+00:00",
+"href": "movers/2026-12-08-0851.html",
+"syms": [
+"SAIL",
+"CHTR",
+"FFIV",
+"DDOG",
+"SNOW",
+"CRWD",
+"OKTA",
+"PANW",
+"FTNT",
+"NET",
+"CMCSA",
+"SCHW",
+"META"
+],
+"heads": [
+"SAIL +13.4% on 9.4x volume, big move on the day",
+"CHTR +10.0% on 3.0x volume, big move on the day",
+"FFIV +5.6% on 2.8x volume, big move on the day",
+"DDOG +8.9% on 2.7x volume, big move on the day",
+"SNOW +5.0% on 2.2x volume, big move on the day",
+"CRWD +6.5% on 2.1x volume, breakout past buy point",
+"OKTA +9.5% on 2.0x volume, nearing buy point",
+"PANW +4.1% on 2.0x volume, breakout past buy point, already extended",
+"FTNT +7.5% on 2.0x volume, big move on the day",
+"NET +4.5% on 1.6x volume, breakout past buy point"
+],
+"extra": "10 qualifiers",
+"live": true,
+"day": 47,
+"pass": 4,
+"no": "47.4"
+},
+{
+"kind": "open",
+"date": "2026-12-08",
+"at": "2026-12-08T15:54:07+00:00",
+"href": "2026-12-08.html#pass-open",
+"syms": [
+"ZETA",
+"AAPL",
+"CRWD"
+],
+"heads": [
+"Zeta Global Jumps 5.1% Days After Its Big-Customer Count Hits 212",
+"Apple Edges Up, Trading 2.7% Below Its 52-Week High",
+"CrowdStrike Jumps 6.6% As SailPoint Earnings Lift Cybersecurity Stocks"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 47,
+"pass": 5,
+"no": "47.5"
 }
 ]
