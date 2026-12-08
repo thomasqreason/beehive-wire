@@ -8847,5 +8847,72 @@
 "day": 47,
 "pass": 7,
 "no": "47.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-08",
+"at": "2026-12-08T23:02:51+00:00",
+"href": "movers/2026-12-08-1602.html",
+"syms": [
+"SAIL",
+"FFIV",
+"APP",
+"NDAQ",
+"CHTR",
+"FTNT",
+"IBM",
+"AKAM",
+"DDOG",
+"CSCO",
+"VRSK",
+"CMCSA",
+"BR",
+"SCHW",
+"SOFI",
+"LDOS",
+"KEY",
+"LEU"
+],
+"heads": [
+"SAIL +11.1% on 5.2x volume, big move on the day",
+"FFIV +4.2% on 2.2x volume, big move on the day",
+"APP +11.4% on 2.1x volume, big move on the day",
+"NDAQ +3.3% on 2.0x volume, new 52-week high",
+"CHTR +11.5% on 1.9x volume, big move on the day",
+"FTNT +9.6% on 1.9x volume, big move on the day",
+"IBM +6.8% on 1.8x volume, breakout past buy point, already extended",
+"AKAM +6.0% on 1.7x volume, big move on the day",
+"DDOG +8.2% on 1.7x volume, big move on the day",
+"CSCO +5.8% on 1.7x volume, nearing buy point"
+],
+"extra": "10 qualifiers",
+"live": false,
+"day": 47,
+"pass": 8,
+"no": "47.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-08",
+"at": "2026-12-08T23:07:23+00:00",
+"href": "2026-12-08.html",
+"syms": [
+"CHYM",
+"ZS",
+"ATTO",
+"ADRX"
+],
+"heads": [
+"Chime Shares Hold Near High, Up 17.7% Since Last Earnings Report",
+"Zscaler Climbs 5% As SailPoint Earnings Lift Cybersecurity Stocks",
+"Attovia Therapeutics Falls 6.7%, Giving Back Its Early-December Gains",
+"ADARx Pharmaceuticals Climbs 1.8% To Top Its Mid-November High",
+"Company of the Day: Apple Holds Near Its High Through The Holiday Shopping Season"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 47,
+"pass": 9,
+"no": "47.9"
 }
 ]
