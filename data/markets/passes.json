@@ -8980,5 +8980,45 @@
 "day": 48,
 "pass": 2,
 "no": "48.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-09",
+"at": "2026-12-09T14:51:09+00:00",
+"href": "movers/2026-12-09-0751.html",
+"syms": [
+"MU",
+"NDAQ",
+"WST",
+"IBM",
+"CMG",
+"AVAV",
+"MSTR",
+"COIN",
+"IVZ",
+"SNPS",
+"CRCL",
+"NVDA",
+"NU",
+"PL",
+"VMC",
+"SKHY",
+"HOOD",
+"ORCL",
+"LEU",
+"GDDY"
+],
+"heads": [
+"MU +6.6% on 3.6x volume, big move on the day",
+"NDAQ +1.5% on 2.3x volume, new 52-week high",
+"WST +2.0% on 2.2x volume, no base",
+"IBM +1.1% on 1.9x volume, extended",
+"CMG +4.4% on 1.6x volume, breakout past buy point"
+],
+"extra": "5 qualifiers",
+"live": true,
+"day": 48,
+"pass": 3,
+"no": "48.3"
 }
 ]
