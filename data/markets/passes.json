@@ -8914,5 +8914,71 @@
 "day": 47,
 "pass": 9,
 "no": "47.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-09",
+"at": "2026-12-09T13:52:23+00:00",
+"href": "2026-12-09.html#premarket",
+"syms": [
+"AVAV",
+"MSTR",
+"COIN",
+"CRCL",
+"NU",
+"SNPS",
+"HOOD",
+"BLSH",
+"KTOS",
+"NVDA",
+"SAIL",
+"LULU",
+"RBRK",
+"NET",
+"MSFT",
+"CRWD",
+"ASML",
+"FTNT"
+],
+"heads": [
+"AVAV +14.7% premarket, no base",
+"MSTR +5.6% premarket, no base",
+"COIN +4.8% premarket, no base",
+"CRCL +4.8% premarket, no base",
+"NU +4.2% premarket, no base",
+"SNPS +3.6% premarket, in base",
+"HOOD +3.0% premarket, no base",
+"BLSH +2.8% premarket, no base",
+"KTOS +2.4% premarket, no base",
+"NVDA +2.3% premarket, no base",
+"SAIL -6.1% premarket, extended",
+"LULU -5.6% premarket, no base"
+],
+"extra": "18 movers",
+"live": false,
+"day": 48,
+"pass": 1,
+"no": "48.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-09",
+"at": "2026-12-09T13:54:48+00:00",
+"href": "2026-12-09.html#pass-premarket",
+"syms": [
+"AVAV",
+"LULU",
+"SAIL"
+],
+"heads": [
+"AeroVironment Jumps 14.7% Premarket As Earnings Lift The Defense Drone Maker",
+"Lululemon Slides 5.8% Premarket On Sales Decline And Gloomy Holiday Forecast",
+"SailPoint Slips 6.1% Premarket After Strong Q3 Drove 11.1% Jump"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 48,
+"pass": 2,
+"no": "48.2"
 }
 ]
