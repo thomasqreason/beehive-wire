@@ -9082,5 +9082,54 @@
 "day": 48,
 "pass": 5,
 "no": "48.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-09",
+"at": "2026-12-09T23:38:11+00:00",
+"href": "movers/2026-12-09-1638.html",
+"syms": [
+"CASY",
+"MU",
+"AVAV",
+"LULU",
+"PL",
+"GPC",
+"SNPS",
+"MSTR",
+"IP",
+"VMC",
+"COIN"
+],
+"heads": [
+"CASY +2.4% on 1.9x volume, breakout past buy point",
+"MU +11.1% on 1.5x volume, big move on the day"
+],
+"extra": "2 qualifiers",
+"live": false,
+"day": 48,
+"pass": 6,
+"no": "48.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-09",
+"at": "2026-12-09T23:42:27+00:00",
+"href": "2026-12-09.html#pass-midday",
+"syms": [
+"CMG",
+"ZS",
+"ABBV"
+],
+"heads": [
+"Chipotle Jumps 6.9% On Bullish Bernstein Note And Sauce Upside",
+"Zscaler Falls 4.3% As Michael Burry Bets Against Two Security Peers",
+"AbbVie Edges Up, Holding 3.8% Below Its 52-Week High"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 48,
+"pass": 7,
+"no": "48.7"
 }
 ]
