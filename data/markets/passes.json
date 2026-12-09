@@ -9020,5 +9020,67 @@
 "day": 48,
 "pass": 3,
 "no": "48.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-09",
+"at": "2026-12-09T15:51:34+00:00",
+"href": "movers/2026-12-09-0851.html",
+"syms": [
+"MU",
+"SNDK",
+"CHTR",
+"WST",
+"CMG",
+"HAS",
+"AVAV",
+"GPC",
+"MSTR",
+"COIN",
+"SNPS",
+"CRCL",
+"PL",
+"SPCX",
+"NU",
+"GDDY",
+"NVDA",
+"HOOD",
+"CPRT",
+"LEU"
+],
+"heads": [
+"MU +10.3% on 2.8x volume, big move on the day",
+"SNDK +4.3% on 2.1x volume, big move on the day",
+"CHTR +2.6% on 1.6x volume, no base",
+"WST +1.1% on 1.6x volume, no base",
+"CMG +5.1% on 1.5x volume, breakout past buy point",
+"HAS +2.4% on 1.5x volume, extended"
+],
+"extra": "6 qualifiers",
+"live": true,
+"day": 48,
+"pass": 4,
+"no": "48.4"
+},
+{
+"kind": "open",
+"date": "2026-12-09",
+"at": "2026-12-09T15:55:19+00:00",
+"href": "2026-12-09.html#pass-open",
+"syms": [
+"FAST",
+"CMG",
+"SPOT"
+],
+"heads": [
+"Fastenal Edges Up 0.9% As Screens Tag It A Low-Volatility Name",
+"Chipotle Jumps 4.9% As Wall Street Eyes Sauces And Chili Crisp",
+"Spotify Edges Up After Cutting 400 Jobs In Leadership Overhaul"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 48,
+"pass": 5,
+"no": "48.5"
 }
 ]
