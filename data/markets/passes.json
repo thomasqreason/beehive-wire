@@ -9329,5 +9329,47 @@
 "day": 49,
 "pass": 5,
 "no": "49.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-10",
+"at": "2026-12-10T23:03:35+00:00",
+"href": "movers/2026-12-10-1603.html",
+"syms": [
+"VRSK",
+"PL",
+"AVGO",
+"KHC",
+"CPRT"
+],
+"heads": [
+"VRSK +1.3% on 2.0x volume, nearing buy point"
+],
+"extra": "1 qualifiers",
+"live": false,
+"day": 49,
+"pass": 6,
+"no": "49.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-10",
+"at": "2026-12-10T23:07:24+00:00",
+"href": "2026-12-10.html#pass-midday",
+"syms": [
+"ABBV",
+"RIOT",
+"SPOT"
+],
+"heads": [
+"AbbVie Gains On Sharp Market Sell-Off, Stays Near 52-Week High",
+"Riot Platforms Falls 5.7% As Bitcoin Slips Below $50,000 After Hawkish Fed",
+"Spotify Cuts 5% Of Staff, Shares Slip 1.9% On Down Day"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 49,
+"pass": 7,
+"no": "49.7"
 }
 ]
