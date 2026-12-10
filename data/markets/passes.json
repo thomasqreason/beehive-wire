@@ -9183,5 +9183,61 @@
 "day": 48,
 "pass": 9,
 "no": "48.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-10",
+"at": "2026-12-10T13:52:44+00:00",
+"href": "2026-12-10.html#premarket",
+"syms": [
+"ADBE",
+"CIEN",
+"MSTR",
+"SLV",
+"FIG",
+"IREN",
+"CRWV",
+"TGT",
+"NBIS",
+"TER"
+],
+"heads": [
+"ADBE -6.2% premarket, no base",
+"CIEN -6.1% premarket, extended",
+"MSTR -4.5% premarket, no base",
+"SLV -3.8% premarket, no base",
+"FIG -3.6% premarket, no base",
+"IREN -3.6% premarket, no base",
+"CRWV -3.4% premarket, no base",
+"TGT -3.4% premarket, back below buy point",
+"NBIS -3.3% premarket, no base",
+"TER -3.3% premarket, no base"
+],
+"extra": "10 movers",
+"live": false,
+"day": 49,
+"pass": 1,
+"no": "49.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-10",
+"at": "2026-12-10T13:55:02+00:00",
+"href": "2026-12-10.html#pass-premarket",
+"syms": [
+"ADBE",
+"MSTR",
+"IREN"
+],
+"heads": [
+"Adobe Slides 6.2% Premarket As 2027 Revenue Forecast Disappoints",
+"Strategy Slips 4.4% Premarket, Giving Back Part Of Wednesday's Bitcoin Jump",
+"IREN Falls 3.9% Premarket As Nscale Delays $45 Billion Anthropic Project"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 49,
+"pass": 2,
+"no": "49.2"
 }
 ]
