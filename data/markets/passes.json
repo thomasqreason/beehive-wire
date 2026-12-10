@@ -9239,5 +9239,43 @@
 "day": 49,
 "pass": 2,
 "no": "49.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-10",
+"at": "2026-12-10T14:51:20+00:00",
+"href": "movers/2026-12-10-0751.html",
+"syms": [
+"MU",
+"SNDK",
+"COHR",
+"NET",
+"SNOW",
+"IBM",
+"AMD",
+"MRVL",
+"AVGO",
+"PL",
+"SPCX",
+"ORCL",
+"TSLA",
+"PFE",
+"META"
+],
+"heads": [
+"MU +4.8% on 3.6x volume, big move on the day",
+"SNDK +1.4% on 2.7x volume, no base",
+"COHR +3.0% on 2.2x volume, no base",
+"NET +1.2% on 2.2x volume, slips back below buy point",
+"SNOW +5.9% on 2.1x volume, big move on the day",
+"IBM +1.7% on 1.9x volume, extended",
+"AMD +1.1% on 1.5x volume, no base",
+"MRVL +1.5% on 1.5x volume, extended"
+],
+"extra": "8 qualifiers",
+"live": true,
+"day": 49,
+"pass": 3,
+"no": "49.3"
 }
 ]
