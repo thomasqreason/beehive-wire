@@ -9131,5 +9131,57 @@
 "day": 48,
 "pass": 7,
 "no": "48.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-09",
+"at": "2026-12-10T00:38:00+00:00",
+"href": "movers/2026-12-09-1738.html",
+"syms": [
+"CASY",
+"MU",
+"AVAV",
+"LULU",
+"PL",
+"GPC",
+"SNPS",
+"MSTR",
+"IP",
+"VMC",
+"COIN"
+],
+"heads": [
+"CASY +2.4% on 1.9x volume, breakout past buy point",
+"MU +11.1% on 1.5x volume, big move on the day"
+],
+"extra": "2 qualifiers",
+"live": false,
+"day": 48,
+"pass": 8,
+"no": "48.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-09",
+"at": "2026-12-10T00:44:20+00:00",
+"href": "2026-12-09.html",
+"syms": [
+"CMG",
+"RTX",
+"NXPI",
+"ADRX"
+],
+"heads": [
+"Chipotle Jumps 6.9% On Bullish Bernstein Note And Sauce Push",
+"RTX Adds 1% And Ends At Top Of Four-Week Range",
+"NXP Semiconductors Rises 2.7% And Adds 1.6% After Hours",
+"ADARx Pharmaceuticals Tumbles 13.1% In Its 53rd Session As A Public Company",
+"Company of the Day: Zscaler Gives Back 4.3% As Cloud Security Leader Cools After Big Run"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 48,
+"pass": 9,
+"no": "48.9"
 }
 ]
