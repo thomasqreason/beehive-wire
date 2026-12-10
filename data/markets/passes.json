@@ -9277,5 +9277,57 @@
 "day": 49,
 "pass": 3,
 "no": "49.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-10",
+"at": "2026-12-10T15:51:34+00:00",
+"href": "movers/2026-12-10-0851.html",
+"syms": [
+"MU",
+"SNOW",
+"HUM",
+"APP",
+"COHR",
+"VRSK",
+"PL",
+"AVGO",
+"SPCX",
+"TSLA"
+],
+"heads": [
+"MU +1.1% on 2.9x volume, no base",
+"SNOW +2.0% on 2.1x volume, no base",
+"HUM +1.9% on 1.7x volume, bounce off 50-day line",
+"APP +1.9% on 1.6x volume, no base",
+"COHR +2.6% on 1.6x volume, no base",
+"VRSK +1.6% on 1.6x volume, nearing buy point"
+],
+"extra": "6 qualifiers",
+"live": true,
+"day": 49,
+"pass": 4,
+"no": "49.4"
+},
+{
+"kind": "open",
+"date": "2026-12-10",
+"at": "2026-12-10T15:54:50+00:00",
+"href": "2026-12-10.html#pass-open",
+"syms": [
+"ITG",
+"PANW",
+"ANT"
+],
+"heads": [
+"ITG Slips 4% In Early Trade After Reporting Record Quarterly Revenue",
+"Palo Alto Networks Eases In Early Trade As Cybersecurity Peers Rally",
+"Anthropic Gains 2% As 303 Million Shares Head Toward Unlock"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 49,
+"pass": 5,
+"no": "49.5"
 }
 ]
