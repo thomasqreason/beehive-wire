@@ -9532,5 +9532,63 @@
 "day": 50,
 "pass": 3,
 "no": "50.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-11",
+"at": "2026-12-11T15:51:05+00:00",
+"href": "movers/2026-12-11-0851.html",
+"syms": [
+"MU",
+"UAL",
+"SAIL",
+"SHOP",
+"DAL",
+"LUV",
+"DUOL",
+"CCL",
+"AVGO",
+"CIEN",
+"META",
+"GDDY",
+"SPCX",
+"AMCR"
+],
+"heads": [
+"MU +5.4% on 2.6x volume, big move on the day",
+"UAL +10.4% on 2.4x volume, big move on the day",
+"SAIL +3.6% on 2.3x volume, extended",
+"SHOP +6.4% on 1.9x volume, big move on the day",
+"DAL +7.2% on 1.8x volume, big move on the day",
+"LUV +9.4% on 1.8x volume, bounce off 50-day line",
+"DUOL +7.3% on 1.7x volume, big move on the day",
+"CCL +3.5% on 1.6x volume, nearing buy point"
+],
+"extra": "8 qualifiers",
+"live": true,
+"day": 50,
+"pass": 4,
+"no": "50.4"
+},
+{
+"kind": "open",
+"date": "2026-12-11",
+"at": "2026-12-11T15:54:13+00:00",
+"href": "2026-12-11.html#pass-open",
+"syms": [
+"DPC",
+"NXPI",
+"PANW"
+],
+"heads": [
+"DPC Holdings Jumps 4.9% As Wall Street Analysts See 39.5% Upside",
+"NXP Semiconductors Steadies After Export Fears Knocked Shares 3.9%",
+"Palo Alto Networks Rises 2.5% As Truist Lifts Target To $500"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 50,
+"pass": 5,
+"no": "50.5"
 }
 ]
