@@ -9416,5 +9416,77 @@
 "day": 49,
 "pass": 9,
 "no": "49.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-11",
+"at": "2026-12-11T13:51:52+00:00",
+"href": "2026-12-11.html#premarket",
+"syms": [
+"UAL",
+"DUOL",
+"NET",
+"APP",
+"DAL",
+"RCL",
+"NCLH",
+"ABNB",
+"LUV",
+"CCL",
+"NRG",
+"CEG",
+"VST",
+"AFRM",
+"EBAY",
+"MU",
+"NEM",
+"AEM",
+"PL",
+"DELL",
+"PFG",
+"APA",
+"DVN",
+"OXY"
+],
+"heads": [
+"UAL +4.9% premarket, no base",
+"DUOL +4.7% premarket, no base",
+"NET +4.4% premarket, back below buy point",
+"APP +4.0% premarket, no base",
+"DAL +3.8% premarket, in base",
+"RCL +3.8% premarket, setting up",
+"NCLH +3.6% premarket, setting up",
+"ABNB +3.5% premarket, setting up",
+"LUV +3.4% premarket, no base",
+"CCL +3.1% premarket, in base",
+"NRG +3.0% premarket, no base",
+"CEG +2.9% premarket, no base"
+],
+"extra": "28 movers",
+"live": false,
+"day": 50,
+"pass": 1,
+"no": "50.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-11",
+"at": "2026-12-11T13:54:09+00:00",
+"href": "2026-12-11.html#pass-premarket",
+"syms": [
+"PL",
+"DELL",
+"DUOL"
+],
+"heads": [
+"Planet Labs Sinks 13.6% Premarket On Revised Fiscal 2027 Revenue Outlook",
+"Dell Falls 6.6% Premarket As Nvidia Changes Its AI Server Sales Model",
+"Duolingo Rises 4.7% Premarket, Recovering Most Of Thursday's 5.9% Drop"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 50,
+"pass": 2,
+"no": "50.2"
 }
 ]
