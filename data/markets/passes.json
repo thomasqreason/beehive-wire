@@ -9831,5 +9831,71 @@
 "day": 51,
 "pass": 3,
 "no": "51.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-14",
+"at": "2026-12-14T15:51:13+00:00",
+"href": "movers/2026-12-14-0851.html",
+"syms": [
+"SHOP",
+"DDOG",
+"MU",
+"NET",
+"SNOW",
+"SNDK",
+"AJG",
+"FFIV",
+"CSCO",
+"INCY",
+"AVGO",
+"COHR",
+"DELL",
+"ADRX",
+"PFG",
+"HBAN",
+"TSLA",
+"CIEN",
+"ORCL",
+"SPCX"
+],
+"heads": [
+"SHOP +2.3% on 2.8x volume, in base",
+"DDOG +11.3% on 2.4x volume, big move on the day",
+"MU +4.1% on 2.3x volume, big move on the day",
+"NET +6.0% on 2.2x volume, slips back below buy point",
+"SNOW +7.3% on 2.1x volume, big move on the day",
+"SNDK +6.6% on 2.1x volume, big move on the day",
+"AJG +1.4% on 2.0x volume, nearing buy point",
+"FFIV +2.5% on 1.9x volume, nearing buy point",
+"CSCO +4.6% on 1.9x volume, nearing buy point",
+"INCY +6.9% on 1.9x volume, breakout past buy point"
+],
+"extra": "14 qualifiers",
+"live": true,
+"day": 51,
+"pass": 4,
+"no": "51.4"
+},
+{
+"kind": "open",
+"date": "2026-12-14",
+"at": "2026-12-14T15:54:34+00:00",
+"href": "2026-12-14.html#pass-open",
+"syms": [
+"DPC",
+"BRVE",
+"ATTO"
+],
+"heads": [
+"Jet Engine Parts Maker DPC Holdings Rises 4% In Early Trade",
+"Braveheart Bio Surges 16% To Within Pennies Of Its Post-IPO High",
+"Attovia Therapeutics Gains 6% As Itch Drug Maker Works To Recover"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 51,
+"pass": 5,
+"no": "51.5"
 }
 ]
