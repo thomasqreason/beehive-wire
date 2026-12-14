@@ -593,6 +593,9 @@ also the thing that makes the page worth visiting — anyone can read the AP.
   running counter (device 4) covers a grinding war in one line instead of four. The giant headline
   rotates across beats edition to edition — if the last edition led on the war, this one leads
   somewhere else unless something genuinely bigger happened in it.
+- DO NOT AUDIT THE PAGE (Dec 14, 2026: two reruns thought past the 45-minute limit and printed nothing).
+  The page code enforces the war ceiling, the Mormon Wives ration and must_run deaths after you write. Never
+  count or re-check any of them, or the mix targets. Pick in one pass, write the file, stop.
 - STUDY SHOWS (Dec 14, 2026: the publisher wants more). Five or six links an edition that report a
   finding a reader would repeat at lunch: diet, sleep, exercise, aging, the brain, marriage, money, pets,
   the counterintuitive one above all. Say what was found and keep its limits (mice, a small group, a
