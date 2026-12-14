@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-11T00:16:04+00:00",
+ "fetched": "2026-12-14T13:51:21+00:00",
  "ipos": [
   {
    "sym": "ANT",
@@ -222,72 +222,6 @@
    "name": "Keystone Acquisition Corp.",
    "priced": "2026-06-03",
    "deal": 250000000.0
-  },
-  {
-   "sym": "LCLN",
-   "name": "Lincoln International, Inc.",
-   "priced": "2026-05-20",
-   "deal": 420999760.0
-  },
-  {
-   "sym": "GUACU",
-   "name": "Berto Acquisition Corp. II",
-   "priced": "2026-05-15",
-   "deal": 274000000.0
-  },
-  {
-   "sym": "CBRS",
-   "name": "Cerebras Systems Inc.",
-   "priced": "2026-05-14",
-   "deal": 5550000000.0
-  },
-  {
-   "sym": "EROK",
-   "name": "EagleRock Land, LLC",
-   "priced": "2026-05-14",
-   "deal": 320050000.0
-  },
-  {
-   "sym": "BXDC",
-   "name": "Blackstone Digital Infrastructure Trust Inc.",
-   "priced": "2026-05-14",
-   "deal": 1750000000.0
-  },
-  {
-   "sym": "GMRS",
-   "name": "GMR Solutions Inc.",
-   "priced": "2026-05-13",
-   "deal": 478723395.0
-  },
-  {
-   "sym": "FRVO",
-   "name": "Fervo Energy Co",
-   "priced": "2026-05-13",
-   "deal": 1890000000.0
-  },
-  {
-   "sym": "ODTX",
-   "name": "Odyssey Therapeutics, Inc.",
-   "priced": "2026-05-08",
-   "deal": 279000000.0
-  },
-  {
-   "sym": "HAWK",
-   "name": "HawkEye 360, Inc.",
-   "priced": "2026-05-07",
-   "deal": 416000000.0
-  },
-  {
-   "sym": "SPTX",
-   "name": "Seaport Therapeutics, Inc.",
-   "priced": "2026-05-01",
-   "deal": 254880000.0
-  },
-  {
-   "sym": "COAG",
-   "name": "Hemab Therapeutics Holdings, Inc.",
-   "priced": "2026-05-01",
-   "deal": 301500000.0
   }
  ]
 }

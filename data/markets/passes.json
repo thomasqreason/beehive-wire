@@ -9716,5 +9716,75 @@
 "day": 50,
 "pass": 9,
 "no": "50.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-14",
+"at": "2026-12-14T13:52:15+00:00",
+"href": "2026-12-14.html#premarket",
+"syms": [
+"JMKE",
+"PFG",
+"COHR",
+"WSM",
+"RKLB",
+"AFRM",
+"GEV",
+"KLAR",
+"FISV",
+"CLX",
+"HBAN",
+"ORCL",
+"MRVL",
+"BMY",
+"BA",
+"ANT",
+"FCX",
+"CRWD",
+"GE",
+"HPQ",
+"AFL",
+"PANW"
+],
+"heads": [
+"JMKE +3.9% premarket, in base",
+"PFG +3.5% premarket, no base",
+"COHR +3.0% premarket, no base",
+"WSM +2.9% premarket, no base",
+"RKLB +2.8% premarket, no base",
+"AFRM +2.7% premarket, no base",
+"GEV +2.6% premarket, no base",
+"KLAR +2.4% premarket, no base",
+"FISV +2.2% premarket, no base",
+"CLX +2.1% premarket, extended",
+"HBAN +2.1% premarket, no base",
+"ORCL +2.1% premarket, no base"
+],
+"extra": "22 movers",
+"live": false,
+"day": 51,
+"pass": 1,
+"no": "51.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-14",
+"at": "2026-12-14T13:54:48+00:00",
+"href": "2026-12-14.html#pass-premarket",
+"syms": [
+"ORCL",
+"JMKE",
+"ANT"
+],
+"heads": [
+"Oracle Gains 2% Premarket As Earnings Put AI Spending In Focus",
+"Jersey Mike's Rises 3.9% Premarket As Blackstone Filing Lists Stake",
+"Anthropic Falls 3.5% Premarket Ahead Of IPO Lockup Expiration"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 51,
+"pass": 2,
+"no": "51.2"
 }
 ]
