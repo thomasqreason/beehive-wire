@@ -9941,5 +9941,60 @@
 "day": 51,
 "pass": 7,
 "no": "51.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-14",
+"at": "2026-12-14T23:03:10+00:00",
+"href": "movers/2026-12-14-1603.html",
+"syms": [
+"BRVE",
+"EIX",
+"SHOP",
+"SNOW",
+"KEYS",
+"PFG",
+"HBAN",
+"ORCL",
+"CPT",
+"PM",
+"ARE"
+],
+"heads": [
+"BRVE +24.4% on 3.1x volume, breakout past buy point, already extended",
+"EIX +3.7% on 1.8x volume, nearing buy point",
+"SHOP +1.8% on 1.8x volume, in base",
+"SNOW +4.9% on 1.6x volume, big move on the day",
+"KEYS +2.5% on 1.5x volume, no base"
+],
+"extra": "5 qualifiers",
+"live": false,
+"day": 51,
+"pass": 8,
+"no": "51.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-14",
+"at": "2026-12-14T23:08:40+00:00",
+"href": "2026-12-14.html",
+"syms": [
+"BRVE",
+"NXPI",
+"ADRX",
+"LYCA"
+],
+"heads": [
+"Heart-Drug Developer Braveheart Bio Soars 24% To A New High",
+"NXP Semiconductors Falls 4.5% Days After Export Fears Hit The Shares",
+"siRNA Developer ADARx Rebounds 6.4%, Still Far Below Its September Peak",
+"Lycia Therapeutics Adds 6% As The Allergy-Drug Newcomer Extends Its Run",
+"Company of the Day: Howmet Aerospace Lifts Cash Flow Outlook As Jet-Engine Parts Maker Climbs"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 51,
+"pass": 9,
+"no": "51.9"
 }
 ]
