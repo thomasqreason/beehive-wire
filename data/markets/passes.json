@@ -9786,5 +9786,50 @@
 "day": 51,
 "pass": 2,
 "no": "51.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-14",
+"at": "2026-12-14T14:51:24+00:00",
+"href": "movers/2026-12-14-0751.html",
+"syms": [
+"SHOP",
+"MU",
+"NET",
+"SNDK",
+"AJG",
+"AVGO",
+"DELL",
+"COHR",
+"SNOW",
+"MRVL",
+"ADRX",
+"DDOG",
+"CSCO",
+"PANW",
+"CRWD",
+"AMD",
+"ANET",
+"AFRM",
+"BE",
+"TSLA"
+],
+"heads": [
+"SHOP +3.1% on 3.7x volume, in base",
+"MU +5.8% on 3.3x volume, big move on the day",
+"NET +8.1% on 2.9x volume, slips back below buy point",
+"SNDK +9.2% on 2.8x volume, big move on the day",
+"AJG +1.5% on 2.7x volume, nearing buy point",
+"AVGO +3.6% on 2.5x volume, nearing buy point",
+"DELL +4.0% on 2.4x volume, big move on the day",
+"COHR +6.9% on 2.1x volume, big move on the day",
+"SNOW +7.3% on 2.1x volume, big move on the day",
+"MRVL +6.8% on 2.0x volume, big move on the day"
+],
+"extra": "19 qualifiers",
+"live": true,
+"day": 51,
+"pass": 3,
+"no": "51.3"
 }
 ]
