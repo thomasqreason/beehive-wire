@@ -354,6 +354,15 @@ _NOT_SURNAME = {"Times", "News", "Post", "Daily", "Star", "Dead", "Dies", "Press
                 "Christian", "Grace", "Church"}
 
 
+# A phrase with one of these words in it is not a person. "SEATTLE WOMAN DIES" locked the surname "Woman"
+# for a year from Oct 30 to Dec 14, 2026 and silently dropped every headline with that word in it,
+# including a tribute to Lee Majors ("Bionic Woman's Lindsay Wagner...").
+_NOT_A_NAME = {"woman", "man", "men", "women", "boy", "girl", "child", "teen", "dad", "mom", "mother", "father",
+               "who", "is", "are", "was", "he", "she", "they", "our", "before", "after", "way", "day", "drug",
+               "model", "driver", "uber", "counselors", "ancestors", "policy", "american", "boys", "police",
+               "officer", "student", "veteran", "driver", "worker", "suspect", "victim", "inmate", "patient"}
+
+
 def obit_names(title: str) -> list[str]:
     """Names an obituary headline is about ("Jim Bakker, televangelist ..., dies at 86")."""
     t = title or ""
@@ -367,7 +376,7 @@ def obit_names(title: str) -> list[str]:
             # drop leading descriptors the regex swallowed ("Disgraced Televangelist Jim Bakker" -> keep last two)
             if len(words) == 3 and words[0].lower() in {"star", "icon", "legend", "rocker", "singer", "actor", "actress", "televangelist", "disgraced", "former", "veteran", "author", "artist", "pastor", "evangelist", "composer", "music"}:
                 words = words[1:]
-            if len(words) >= 2:
+            if len(words) >= 2 and not any(w.lower() in _NOT_A_NAME for w in words):
                 out.append(" ".join(words))
     return list(dict.fromkeys(out))
 
@@ -407,6 +416,49 @@ def spiked_reason(c: dict, obits: dict, cfg: dict) -> str | None:
         if any(p.search(c.get("title") or "") for p in _person_patterns(name)):
             return f"death of {name} already ran"
     return None
+
+
+# A death that several outlets are reporting at once is big news and must not be lost to the ranking.
+# Lee Majors (Dec 12, 2026) was cut because candidates are ranked by feed weight and capped at
+# max_candidates, so most entertainment feeds never reached the editor.
+MAJOR_DEATH_OUTLETS = 3      # distinct outlets naming the same person
+MAJOR_DEATH_MAX = 3          # people per edition
+
+
+BAND_PLAYER_RE = re.compile(r"\b(drummer|guitarist|bassist|keyboardist|frontman|band ?member)\b", re.I)
+
+
+def rationed_hit(rule: dict, it: dict) -> bool:
+    return bool(re.search(rule["pattern"], f"{it.get('headline') or ''} {it.get('title') or ''}", re.I))
+
+
+def ration(picked: list[dict], state: dict, cfg: dict, now: datetime) -> list[dict]:
+    """config.yaml `rationed`: the editor is offered one story at most, and none until the wait is over."""
+    for rule in cfg.get("rationed") or []:
+        age = hours_since((state.get("rationed") or {}).get(rule["name"]), now)
+        allowed = 1 if age is None or age >= rule["every_days"] * 24 else 0
+        kept = []
+        for c in picked:
+            if rationed_hit(rule, c):
+                if not allowed:
+                    continue
+                allowed -= 1
+            kept.append(c)
+        picked = kept
+    return picked
+
+
+def major_deaths(fresh: list[dict]) -> list[list[dict]]:
+    """Copies of each widely reported death, best copy first, the most widely reported person first."""
+    by_name: dict[str, list[dict]] = {}
+    for c in fresh:
+        if BAND_PLAYER_RE.search(c["title"]):      # originals only (editorial.md): the editor judges these
+            continue
+        for name in obit_names(c["title"]):
+            by_name.setdefault(" ".join(name.split()[-2:]).lower(), []).append(c)
+    big = [v for v in by_name.values() if len({c["source"] for c in v}) >= MAJOR_DEATH_OUTLETS]
+    big.sort(key=lambda v: -len({c["source"] for c in v}))
+    return [sorted(v, key=lambda c: (-c["weight"], c["age_h"])) for v in big[:MAJOR_DEATH_MAX]]
 
 
 def select_candidates(cands: list[dict], state: dict, cfg: dict, now: datetime, offer_all: bool,
@@ -459,6 +511,10 @@ def select_candidates(cands: list[dict], state: dict, cfg: dict, now: datetime, 
         picked.append(c)
         if len(picked) >= rolling["max_candidates"]:
             break
+    deaths = major_deaths(fresh)
+    lead = [c for copies in deaths for c in copies[:3]]      # spares, in case a copy fails the date check
+    lead_ids = {c["id"] for c in lead}
+    picked = lead + [c for c in picked if c["id"] not in lead_ids]
     if verify:
         save_obits(obits, now)
     if verify and picked:
@@ -470,7 +526,15 @@ def select_candidates(cands: list[dict], state: dict, cfg: dict, now: datetime, 
         save_dates(cache, now)
         if len(picked) < n:
             log(f"dates: {n - len(picked)} candidate(s) the feeds called new were old; {len(picked)} remain")
-    return picked
+    alive = {c["id"] for c in picked}
+    extra: set[str] = set()
+    for copies in deaths:
+        ok = [c for c in copies[:3] if c["id"] in alive]
+        if ok:
+            ok[0]["must_run"] = True
+            extra.update(c["id"] for c in ok[1:])
+            log(f"major death: {ok[0]['source']} — {ok[0]['title'][:70]}")
+    return ration([c for c in picked if c["id"] not in extra], state, cfg, now)
 
 
 # ───────────────────────────────────────────────────────────── story stacks (clustering)
@@ -899,6 +963,7 @@ def editor_payload(state: dict, cands: list[dict], cfg: dict, now: datetime) -> 
         },
         "candidates": [
             {"id": c["id"], "source": c["source"], "title": c["title"], "summary": (c["summary"] or "")[:220], "age_h": c["age_h"], "topic_hint": c["topic_hint"],
+             **({"must_run": True} if c.get("must_run") else {}),
              **({"suggested": pre[c["id"]]["headline"]} if c["id"] in pre else {})}
             for c in cands
         ],
@@ -986,6 +1051,18 @@ def heuristic_plan(state: dict, cands: list[dict], cfg: dict) -> dict:
 
 # ────────────────────────────────────────────────────────────────────────── apply plan
 
+# War and Middle East ceiling (Todd, Dec 14, 2026: half as much). The old limit of eight lived only in
+# editorial.md; this one is enforced on the finished page.
+WAR_MAX = 4
+WAR_TOPICS = {"iran_mideast", "ukraine_russia"}
+WAR_RE = re.compile(r"\b(israel\w*|gaza\w*|west bank|netanyahu|hamas|hezbollah|iran|iranian\w*|tehran|houthis?|yemen\w*|"
+                    r"syria\w*|lebanon|lebanese|saudi\w*|kuwait\w*|iraq\w*|qatar\w*|idf|ukrain\w*|kyiv|zelensk\w*|putin)\b", re.I)
+
+
+def is_war(it: dict) -> bool:
+    return it.get("topic") in WAR_TOPICS or bool(WAR_RE.search(f"{it.get('headline') or ''} {it.get('title') or ''}"))
+
+
 def apply_plan(plan: dict, state: dict, cands: list[dict], cfg: dict, now: datetime, cap_churn: bool = True) -> dict:
     total = cfg["page"]["total_links"]
     max_flash = cfg["page"]["flash_lines"]
@@ -1026,10 +1103,16 @@ def apply_plan(plan: dict, state: dict, cands: list[dict], cfg: dict, now: datet
 
     used: set[str] = set()
     used_urls: set[str] = set()
+    war_used = 0
 
     def take(it: dict | None) -> dict | None:
+        nonlocal war_used
         if not it or it["id"] in used or it["url"] in used_urls:
             return None
+        if is_war(it):
+            if war_used >= WAR_MAX:
+                return None
+            war_used += 1
         used.add(it["id"])
         used_urls.add(it["url"])
         return it
@@ -1127,6 +1210,10 @@ def apply_plan(plan: dict, state: dict, cands: list[dict], cfg: dict, now: datet
                 y = make({"id": c["id"], "headline": head, "topic": c.get("topic_hint")}, keep_headline=False)
                 if not y or y["id"] in used or y["url"] in used_urls:
                     continue
+                if is_war(y):
+                    if war_used >= WAR_MAX:
+                        continue
+                    war_used += 1
                 used.add(y["id"])
                 used_urls.add(y["url"])
                 items[riders.pop(0)] = y
@@ -1154,6 +1241,21 @@ def apply_plan(plan: dict, state: dict, cands: list[dict], cfg: dict, now: datet
                 if y and take(y):
                     items.append(y)
             log(f"backfill: filled {holes - (room - len(items))} of {holes} empty slots to keep the page at {total}")
+
+    # A widely reported death goes on the page whether or not the editor picked it.
+    for c in cands:
+        if not c.get("must_run") or c["id"] in used:
+            continue
+        if any(n.split()[-1] in f"{x.get('headline', '')} {x.get('title', '')}".upper()
+               for n in (s.upper() for s in obit_names(c["title"]))
+               for x in ([top] if top else []) + flash + items):
+            continue
+        y = make({"id": c["id"], "headline": c["title"], "topic": "pop_culture"}, keep_headline=False)
+        if y and take(y):
+            if len(items) >= room:
+                items.pop()
+            items.insert(0, y)
+            log(f"major death: added {c['title'][:70]}")
 
     # Ten days, not three (Oct 20, 2026). `seen` is also the memory that stops a story the page
     # already ran from coming back as new when a feed re-stamps it: the Omar raid ran Oct 12,
@@ -1192,7 +1294,13 @@ def apply_plan(plan: dict, state: dict, cands: list[dict], cfg: dict, now: datet
         if fresh_n != max_swaps:
             log(f"hard fifty: this edition has {fresh_n} new stories, the rule is {max_swaps}")
 
+    rationed = dict(state.get("rationed") or {})
+    for rule in cfg.get("rationed") or []:
+        if any(rationed_hit(rule, x) for x in ([top] if top else []) + flash + items if x["id"] not in current):
+            rationed[rule["name"]] = iso(now)
+
     new_state = {
+        "rationed": rationed,
         "updated": iso(now),
         "top": top,
         "flash": flash,

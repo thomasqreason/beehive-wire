@@ -14,6 +14,18 @@
  },
  "flash": [
   {
+   "id": "9a8cbdc172",
+   "url": "https://variety.com/2026/tv/news/lee-majors-dead-six-million-dollar-man-1236973375/",
+   "title": "Lee Majors, ‘Six Million Dollar Man’ Star, Dies at 87",
+   "source": "Variety",
+   "published": "2026-12-13T13:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-14T18:45:00+00:00",
+   "topic": "pop_culture",
+   "headline": "'SIX MILLION DOLLAR MAN' LEE MAJORS DEAD AT 87...",
+   "urgent": false
+  },
+  {
    "id": "77774f89e0",
    "url": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss",
    "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
@@ -34,7 +46,9 @@
    "first_seen": "2026-12-14T11:01:50+00:00",
    "topic": "weird",
    "headline": "AFD CHIEF CALLS WWII ALLIED BOMBING A 'CRIME'..."
-  },
+  }
+ ],
+ "items": [
   {
    "id": "7d560264c1",
    "url": "https://www.dailymail.com/news/article-16367727/Tony-Blair-calls-explosion-data-centres-Britain-AI-revolution-despite-local-resistance.html?ns_mchannel=rss&ns_campaign=1490",
@@ -45,9 +59,7 @@
    "first_seen": "2026-12-14T11:01:50+00:00",
    "topic": "weird",
    "headline": "BLAIR: BRITAIN NEEDS AN AI DATA CENTER 'EXPLOSION'..."
-  }
- ],
- "items": [
+  },
   {
    "id": "196e21ac36",
    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQV0w4NVZNeV81TWN4WFhzb2hCQVRMNzJWSlNWSkRoamxoVFJRcmZqejlfOERkVFVrLWlkb3U2VDdTTXJkeXJ2Mk5acjR1eHZaZW4yc1V0S2ZBTXY1MmpfOHpRdUZyaWpzdnpzUVdUN2dPSW5nMGdWZW9jZWFqU0lwZGVIZzRmTkVlTGU0Uk13MUVTQnpBUi13RGtEeUdpZw?oc=5",
@@ -417,28 +429,6 @@
    "headline": "UK SANCTIONS RUSSIAN SPY UNIT OVER ENERGY CYBERATTACK..."
   },
   {
-   "id": "ceeb5f99aa",
-   "url": "https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again?traffic_source=rss",
-   "title": "Why has Iran struck Kuwait’s airbase again?",
-   "source": "Al Jazeera",
-   "published": "2026-12-14T10:38:50+00:00",
-   "image": null,
-   "first_seen": "2026-12-14T11:01:50+00:00",
-   "topic": "iran_mideast",
-   "headline": "WHY IS IRAN STRIKING KUWAIT'S AIRBASE AGAIN?..."
-  },
-  {
-   "id": "58d35b9e8d",
-   "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPaTJjMjhnZTcwdVVBR1h3b2JHemJSdTBuRlkyeFJ4U0swc2xTcWwwTjZVMlBObWtpaElNczN5WldMNkhjaDBsRTZna3VadmR4V2VQZHpjVmJEbEY4UmltUlF1WGZyX0dEaVFDUTlfN2tCdEVsaWdlaWVoSVYtVFgzU3FsRVl2cHRQWmFlS1p5MHNDcUZna3JKeFhqWlJPcWZlcjJ4Z0JjZkMzbnBQcWNNTFBsTnBvZkFRTVlEazFhYW1ORmhvc3RJV2VCakhlV3lNRzcwVnFFa19aRDJVVFRBdnJmSU1nOVV5Yi1kR3I1dG1jdDQ4WTNoYlMzMHNLSUhiQ2xid0tB0gGLAkFVX3lxTE5tNWZ3UW1Ibm5WbXJjZG5lR1QtTm8wdWJYeU5WV1RZVk1NejdoekxCcTNnTC14NjZET2FfSlRPcmtNekhiZDd1VW5qSWo5STVFejhxZ0VuS2JPZUQ2SjEzRnhvblU0U3d2NEVMeVpuYmxnQnhUWkVwLXB3U0dVVVJPdW1ZLW1zOTlXdTlhUTlIS1ozODFEaFB0SWFKNlQ1WUVjRmFXYnBHVWtMb2VldTF0ZC0tQ0VvWGhiMk1tM0xycGhpSWVqVXEwQ2s5ZzFPOXUxQ0pxNGVrSThjajhNQ2x1dFFUTFlINVlMOVRQX3BDZzlURFozRzR3WnN0cUNrTEgtTEtjN3FMWDg0OA?oc=5",
-   "title": "‘They should not be doing this’: Trump calls out Houthis over their actions against Saudi Arabia",
-   "source": "The Economic Times",
-   "published": "2026-12-14T02:18:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-14T11:01:50+00:00",
-   "topic": "iran_mideast",
-   "headline": "TRUMP TO HOUTHIS: 'THEY SHOULD NOT BE DOING THIS'..."
-  },
-  {
    "id": "15c5da44ea",
    "url": "https://www.bbc.co.uk/news/articles/cq39gmrkx92do?at_medium=RSS&at_campaign=rss",
    "title": "Somalia's national airline takes off again after 35 years on the ground",
@@ -461,28 +451,6 @@
    "headline": "TRUMP EYES CUBA REGIME CHANGE AS CASTRO SEEKS ASYLUM..."
   },
   {
-   "id": "cb82f0e65c",
-   "url": "https://www.bbc.co.uk/news/articles/cqn7046m1k77o?at_medium=RSS&at_campaign=rss",
-   "title": "Trump to host new Israeli PM in Florida next week",
-   "source": "BBC World",
-   "published": "2026-12-14T05:17:58+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/2853/live/989cc370-f779-11f1-ba1c-cb8c1304de57.jpg",
-   "first_seen": "2026-12-14T11:01:50+00:00",
-   "topic": "world",
-   "headline": "TRUMP TO HOST NEW ISRAELI PM IN FLORIDA NEXT WEEK..."
-  },
-  {
-   "id": "c75d2a49c9",
-   "url": "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o?at_medium=RSS&at_campaign=rss",
-   "title": "Nigeria ranks world's second-deadliest conflict nation after Ukraine",
-   "source": "BBC",
-   "published": "2026-12-14T06:38:01+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/af96/live/8e5b8e10-f782-11f1-8d39-35e8c7b540ed.jpg",
-   "first_seen": "2026-12-14T11:01:50+00:00",
-   "topic": "world",
-   "headline": "NIGERIA NOW WORLD'S 2ND-DEADLIEST CONFLICT ZONE, BEHIND UKRAINE..."
-  },
-  {
    "id": "2d2ab7efcc",
    "url": "https://www.aljazeera.com/economy/2026/12/14/china-japan-and-south-korea-bring-competing-interests-to-g20?traffic_source=rss",
    "title": "China, Japan and South Korea bring competing interests to G20",
@@ -503,19 +471,6 @@
    "first_seen": "2026-12-14T11:01:50+00:00",
    "topic": "world",
    "headline": "UK GROOMING GANGS INQUIRY TO CONFRONT 'DIFFICULT QUESTIONS' ON ETHNICITY..."
-  },
-  {
-   "id": "9f89e46642",
-   "url": "https://www.theamericanconservative.com/iran-war-day-289-protests-convulse-israel-ousted-pm-netanyahu-says-hell-set-streets-on-fire/",
-   "title": "Iran War Day 289: Protests Convulse Israel, Ousted PM Netanyahu Says He’ll ‘Set Streets on Fire’",
-   "source": "The American Conservative",
-   "published": "2026-12-13T14:45:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-13T23:02:15+00:00",
-   "topic": "iran_mideast",
-   "headline": "IRAN WAR DAY 289: NETANYAHU VOWS TO 'SET STREETS ON FIRE'...",
-   "editions": 1,
-   "last_edition": "2026-12-14-morning"
   },
   {
    "id": "37465b192d",
@@ -861,17 +816,6 @@
    "last_edition": "2026-12-14-morning"
   },
   {
-   "id": "7a61292e4d",
-   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQWJva0dNMzFQbllEY1ZteFdYSEJZbFRDYW1EWnJOSVlrNWFpUS1MdUlPX2lfcHpSUDRwdEl1aXRCemFOR3B6RjdQNkJBaFlVQWZKMkcxRHloV0lpWnA4M1QwMUxvMHBlNW5zYlN0bjk4bVJYTS01aGtuRjEyMVQxeGhwbXhIY1d2Nmg0MWRWUUNkRFhWU0d4LVg1aE1WaUZzZWNMOA?oc=5",
-   "title": "Avery Woods Going to Be ‘Even Crazier’ During Season 2 of ‘SLOMW: OC’ (Exclusive)",
-   "source": "People.com",
-   "published": "2026-12-13T23:00:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-14T11:01:50+00:00",
-   "topic": "utah_mormon",
-   "headline": "'MORMON WIVES' STAR TEASES 'EVEN CRAZIER' SEASON 2..."
-  },
-  {
    "id": "22d25f6db8",
    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQVlqTUlacnNyUmJ4dGV5VEN6bGRldGV4TmZLQUZreUJMTHREUGlYaEJMNV82Nzg0eUZBWGlwUU9vLUVjYm1Od0FDejQ5WkdQWno4Q1ZLMjZ3Q2M3dl9BblRVWmlhQnhpM2JXZ0FBQk85OHZzRjluMVVjbmZ6WTB4U2lCMA?oc=5",
    "title": "Attackers Exploit Critical Vite Bug to Plant Backdoor Targeting Claude Code and Codex",
@@ -1018,19 +962,6 @@
    "first_seen": "2026-12-14T11:01:50+00:00",
    "topic": "sports",
    "headline": "LIONS' CLARK BEGS NFL NOT TO SUSPEND HIM AFTER MELTDOWN..."
-  },
-  {
-   "id": "feb0115601",
-   "url": "https://www.bbc.co.uk/news/articles/c6n4ekm4j18vo?at_medium=RSS&at_campaign=rss",
-   "title": "Journey drummer Deen Castronovo dies aged 62",
-   "source": "BBC World",
-   "published": "2026-12-13T20:10:42+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e707/live/dd516b60-f724-11f1-8809-836296c609cb.jpg",
-   "first_seen": "2026-12-13T23:02:15+00:00",
-   "topic": "pop_culture",
-   "headline": "JOURNEY DRUMMER DEEN CASTRONOVO DEAD AT 62...",
-   "editions": 1,
-   "last_edition": "2026-12-14-morning"
   },
   {
    "id": "9360e76b19",
@@ -4524,7 +4455,11 @@
   "5eea4de4cf": "2026-12-14T11:01:50+00:00",
   "e2c2fcaa14": "2026-12-14T11:01:50+00:00",
   "319950cd0d": "2026-12-14T11:01:50+00:00",
-  "c430573c17": "2026-12-14T11:01:50+00:00"
+  "c430573c17": "2026-12-14T11:01:50+00:00",
+  "9a8cbdc172": "2026-12-14T18:45:00+00:00"
  },
- "notes": "Re-picked top on Israel's new Oct. 7 inquiry/Netanyahu fallout; war links held at the 8-link ceiling with only the top in the top-four. Immigration ran its 2-story cap (3rd Circuit detainer ruling leading the South Shore non-cooperation story) plus the one H-1B item the bench allows (DOL wage rule)."
+ "notes": "Re-picked top on Israel's new Oct. 7 inquiry/Netanyahu fallout; war links held at the 8-link ceiling with only the top in the top-four. Immigration ran its 2-story cap (3rd Circuit detainer ruling leading the South Shore non-cooperation story) plus the one H-1B item the bench allows (DOL wage rule).",
+ "rationed": {
+  "mormon_wives": "2026-12-14T18:30:00+00:00"
+ }
 }

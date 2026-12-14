@@ -484,6 +484,10 @@ beats; the spotlight moves every edition, so each beat gets the page about every
   reverse, given the same play: a movie, show, album or tour that is a genuine hit is as newsworthy as a
   flop — say so with the number. Feuds, lawsuits, courtrooms, firings, deaths. Mormon-adjacent reality TV
   doubles as a Utah story. Straight and amused, never scolding or fawning.
+  **BANDS: ORIGINAL MEMBERS ONLY (Dec 14, 2026, the publisher's order).** Never run the death of, or news
+  about, a replacement or fill-in band member, however long he played with them. This overrides the two
+  death rules below and `must_run`. (Journey drummer Deen Castronovo was not an original member.) If you
+  cannot tell that he was an original member, leave it off.
   **A FAMOUS MUSICIAN'S DEATH IS ALWAYS REPORTED.** Any musician, singer, rapper, band member or composer a
   general reader would recognize — Duncan Sheik's tier and up — runs on the first edition after the death
   breaks, without exception, even when pop-culture is otherwise full. It gets its own slot and does not
@@ -583,12 +587,24 @@ also the thing that makes the page worth visiting — anyone can read the AP.
   a feed re-dated, and it never justifies more than two deaths on one page (see accuracy rule 10);
   (2) never more than two ICE / illegal-immigration stories at once (a ceiling, whatever the topic tags).
 - THE WAR CEILING. Counting every beat together — Iran, the Mideast, the Houthis, Ukraine, Russia and
-  the military — no more than EIGHT war links on the page, and at most ONE of them in the top four
-  slots. The wars are the easiest thing on the wire to fill a page with and the fastest way to make
+  the military, plus anything else set in the Middle East — no more than FOUR war or Middle East links on the page, and at most ONE of them in the top four
+  slots (cut in half Dec 14, 2026; the page code enforces the four). The wars are the easiest thing on the wire to fill a page with and the fastest way to make
   it monotonous: on Oct 10, 2026 they took the giant headline and all three flash lines at once. A
   running counter (device 4) covers a grinding war in one line instead of four. The giant headline
   rotates across beats edition to edition — if the last edition led on the war, this one leads
   somewhere else unless something genuinely bigger happened in it.
+- STUDY SHOWS (Dec 14, 2026: the publisher wants more). Five or six links an edition that report a
+  finding a reader would repeat at lunch: diet, sleep, exercise, aging, the brain, marriage, money, pets,
+  the counterintuitive one above all. Say what was found and keep its limits (mice, a small group, a
+  correlation); never turn "linked to" into "causes".
+- MORMON WIVES AND ITS CAST (Dec 14, 2026): not even daily. One link at most, every few days, and only when
+  something actually happened. A cast interview or a season tease is not news.
+- WHAT FILLS THE WAR SPACE (Dec 14, 2026, the publisher: run the kinds of story Drudge runs that we miss):
+  money warnings (bank stocks sliding, recession and austerity talk, the housing downturn); the rich and
+  powerful in trouble or losing fortunes; the Epstein investigation; White House intrigue and staff walking
+  out; a strange new trend people are paying for. Free outlets only, and the accuracy rules still hold.
+- MAJOR DEATHS. A candidate marked `must_run` is a death several outlets are reporting. Run it, and give a
+  household name a flash line.
 - THE TAIL IS NOT FILLER. A fifth of the page should be the odd corners: the weird story, the one
   about how people actually live, the strange science, the local absurdity, the thing that is simply
   interesting. A bear stealing a corpse, a hole nobody can explain, a town voting on foie gras, the

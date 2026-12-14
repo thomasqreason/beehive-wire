@@ -60,6 +60,13 @@ spiked:
   - Bakker's
   - PTL Club
 
+# Subjects that are rationed (Dec 14, 2026: five Mormon Wives items a day; "we don't even need one a day").
+# At most one story, and none again until `every_days` have passed since the last one.
+rationed:
+  - name: mormon_wives
+    pattern: 'mormon wives|momtok|taylor frankie paul|slomw|secret lives of mormon'
+    every_days: 3
+
 # Subscriber-only outlets never reach the page (Nov 7, 2026 — "I can't read those"). Feeds and Google News
 # items from these are dropped on fetch; every other story's own page is also checked for the schema.org
 # isAccessibleForFree=false flag (how the New York Post marks Post+ pieces), and a locked page is dropped
@@ -72,7 +79,7 @@ paywalled:
   sources: [New York Times, NYT, Wall Street Journal, WSJ, Washington Post, Bloomberg, Financial Times,
             The Economist, The Atlantic, The New Yorker, Barron's, The Athletic, Business Insider,
             The Information, Los Angeles Times, Boston Globe, Foreign Affairs]
-  allow: [sltrib.com, beehivewire.com]
+  allow: [sltrib.com, beehivewire.com, deadline.com]   # deadline.com added Dec 14, 2026: free to readers, was being dropped as locked
 
 blocklist:
   sources: []                      # never run a story from these outlets, on any beat
@@ -129,31 +136,31 @@ blocklist:
 # How the 100 links should roughly break down. These are targets the editor aims for, not hard caps.
 # Positive stories are not a topic — every beat is expected to carry its own (see editorial.md).
 mix:
-  iran_mideast: 3                 # 6 -> 3 on Oct 13, 2026: the page was putting far too many headlines on the wars
-  ukraine_russia: 2               # 4 -> 2 on Oct 13, 2026 (same reason)
+  iran_mideast: 2                 # 3 -> 2 on Dec 14, 2026; 6 -> 3 on Oct 13, 2026: the page was putting far too many headlines on the wars
+  ukraine_russia: 1               # 2 -> 1 on Dec 14, 2026; 4 -> 2 on Oct 13, 2026 (same reason)
   world: 4                        # 5 -> 4 on Oct 8, 2026 (mix retuned to 100 after investing was added)
   immigration: 2                  # HARD CAP: max 2 ICE/illegal-immigration links on the page (see editorial.md)
-  crime: 4                        # 5 -> 4 on Nov 7, 2026 (room for entertainment)
-  trump_watch: 4                  # 5 -> 4 on Nov 7, 2026
+  crime: 3                        # 4 -> 3 on Dec 14, 2026; 5 -> 4 on Nov 7, 2026 (room for entertainment)
+  trump_watch: 5                  # 4 -> 5 on Dec 14, 2026; 5 -> 4 on Nov 7, 2026
   elections: 4                    # 5 -> 4 on Nov 7, 2026
-  politics_culture_world: 3       # 4 -> 3 on Nov 7, 2026. Washington and the culture war (5 -> 4, Oct 8, 2026)
+  politics_culture_world: 2       # 3 -> 2 on Dec 14, 2026; 4 -> 3 on Nov 7, 2026. Washington and the culture war (5 -> 4, Oct 8, 2026)
   media: 2
   faith_family_schools: 4
-  military: 2                     # 3 -> 2 on Oct 13, 2026 (same reason)
+  military: 1                     # 2 -> 1 on Dec 14, 2026; 3 -> 2 on Oct 13, 2026 (same reason)
   business_ai: 6                  # AI and the data-center controversies, one beat
-  tech: 4
+  tech: 3                         # 4 -> 3 on Dec 14, 2026
   surveillance: 3               # the surveillance state and civil liberties — added Sep 18, 2026
   american_life: 6              # how Americans actually live — added Sep 18, 2026; 5 -> 6 on Oct 13
-  economy: 5                      # 6 -> 5 on Nov 7, 2026; investing has its own line now
+  economy: 6                      # 5 -> 6 on Dec 14, 2026; 6 -> 5 on Nov 7, 2026; investing has its own line now
   investing: 4                  # stocks and investing, 3-5 links every edition; the Market Desk's own pieces count (added Oct 5, 2026)
-  energy: 3
+  energy: 2                       # 3 -> 2 on Dec 14, 2026
   housing: 3
-  health: 4                       # 5 -> 4 on Oct 8, 2026
+  health: 6                       # 4 -> 6 on Dec 14, 2026: more "study shows"; 5 -> 4 on Oct 8, 2026
   utah_mormon: 4
-  sports: 6                       # 4 -> 6 on Nov 7, 2026: sports personalities, not just results
-  pop_culture: 7                  # 4 -> 7 on Nov 7, 2026: more Variety/Deadline, new movies, trailers, biopics
+  sports: 5                       # 6 -> 5 on Dec 14, 2026; 4 -> 6 on Nov 7, 2026: sports personalities, not just results
+  pop_culture: 9                  # 7 -> 9 on Dec 14, 2026; 4 -> 7 on Nov 7, 2026: more Variety/Deadline, new movies, trailers, biopics
   weather_disasters: 2
-  weird: 6                        # 2 -> 6 on Oct 13, 2026: the odd-corner tail is what makes the page scrollable
+  weird: 8                        # 7 -> 8 on Dec 14, 2026; 6 -> 7 on Dec 14, 2026; 2 -> 6 on Oct 13, 2026: the odd-corner tail is what makes the page scrollable
   video: 3                        # WATCH: links — PJW, Tucker, Candace and the like, clustered at the foot
 
 # The YouTube video (video.py, .github/workflows/video.yml): a few minutes on each edition's top stories,
