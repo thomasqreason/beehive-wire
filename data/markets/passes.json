@@ -10192,5 +10192,56 @@
 "day": 52,
 "pass": 7,
 "no": "52.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-15",
+"at": "2026-12-15T23:03:07+00:00",
+"href": "movers/2026-12-15-1603.html",
+"syms": [
+"NET",
+"PCG",
+"CASY",
+"SHOP",
+"ORCL",
+"JBL",
+"IRM",
+"ARE"
+],
+"heads": [
+"NET +10.3% on 2.7x volume, slips back below buy point",
+"PCG +2.4% on 1.6x volume, extended",
+"CASY +1.0% on 1.5x volume, extended",
+"SHOP +2.6% on 1.5x volume, in base"
+],
+"extra": "4 qualifiers",
+"live": false,
+"day": 52,
+"pass": 8,
+"no": "52.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-15",
+"at": "2026-12-15T23:07:44+00:00",
+"href": "2026-12-15.html",
+"syms": [
+"ADRX",
+"INSM",
+"NET",
+"ETRA"
+],
+"heads": [
+"ADARx Drops 5.7% As Takeover-Candidate Talk Fails To Lift Shares",
+"Insmed Holds Near $170 After Sanofi Deal News",
+"Cloudflare Jumps 10% After Landing $8.6 Billion AI Deal, Its Biggest Ever",
+"Electra Therapeutics Falls 8.5% In Its 62nd Session Of Trading",
+"Company of the Day: TKO Group Climbs Toward Its High Amid Talk Of A Formula 1 Bid"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 52,
+"pass": 9,
+"no": "52.9"
 }
 ]
