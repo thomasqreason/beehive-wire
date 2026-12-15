@@ -10059,5 +10059,38 @@
 "day": 52,
 "pass": 2,
 "no": "52.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-15",
+"at": "2026-12-15T14:51:15+00:00",
+"href": "movers/2026-12-15-0751.html",
+"syms": [
+"NET",
+"MU",
+"SHOP",
+"ORCL",
+"TSLA",
+"SLV",
+"IREN",
+"PFG",
+"CRWV",
+"SPCX",
+"NBIS",
+"GLD",
+"RKLB",
+"META",
+"MSFT"
+],
+"heads": [
+"NET +5.1% on 8.0x volume, slips back below buy point",
+"MU +3.5% on 2.8x volume, no base",
+"SHOP +3.3% on 1.9x volume, in base"
+],
+"extra": "3 qualifiers",
+"live": true,
+"day": 52,
+"pass": 3,
+"no": "52.3"
 }
 ]
