@@ -10148,5 +10148,49 @@
 "day": 52,
 "pass": 5,
 "no": "52.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-15",
+"at": "2026-12-15T21:57:58+00:00",
+"href": "movers/2026-12-15-1457.html",
+"syms": [
+"NET",
+"PCG",
+"ORCL",
+"JBL",
+"IRM",
+"ARE"
+],
+"heads": [
+"NET +10.3% on 2.7x volume, slips back below buy point",
+"PCG +2.4% on 1.5x volume, extended"
+],
+"extra": "2 qualifiers",
+"live": false,
+"day": 52,
+"pass": 6,
+"no": "52.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-15",
+"at": "2026-12-15T22:02:08+00:00",
+"href": "2026-12-15.html#pass-midday",
+"syms": [
+"GILD",
+"BRVE",
+"ULTA"
+],
+"heads": [
+"Gilead Slides 3.3% Even As Weekly HIV Pill Gains FDA Review",
+"Heart Drug Developer Braveheart Bio Gives Back 6.8% After Month-Long Run",
+"Ulta Beauty Sinks 5.1% Days After Laying Out Fragrance, AI Profit Plan"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 52,
+"pass": 7,
+"no": "52.7"
 }
 ]
