@@ -9996,5 +9996,68 @@
 "day": 51,
 "pass": 9,
 "no": "51.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-15",
+"at": "2026-12-15T13:52:25+00:00",
+"href": "2026-12-15.html#premarket",
+"syms": [
+"ORCL",
+"NET",
+"TSLA",
+"CMCSA",
+"NBIS",
+"MU",
+"NEM",
+"COHR",
+"LITE",
+"CIEN",
+"SLV",
+"TER",
+"RDDT",
+"OKLO",
+"IP"
+],
+"heads": [
+"ORCL +5.4% premarket, no base",
+"NET +5.0% premarket, no base",
+"TSLA +2.7% premarket, back below buy point",
+"CMCSA +2.5% premarket, breakout",
+"NBIS +2.4% premarket, no base",
+"MU +2.2% premarket, no base",
+"NEM +2.2% premarket, no base",
+"COHR +2.1% premarket, no base",
+"LITE +2.1% premarket, no base",
+"CIEN +2.0% premarket, extended",
+"SLV +2.0% premarket, no base",
+"TER +2.0% premarket, no base"
+],
+"extra": "15 movers",
+"live": false,
+"day": 52,
+"pass": 1,
+"no": "52.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-15",
+"at": "2026-12-15T13:54:46+00:00",
+"href": "2026-12-15.html#pass-premarket",
+"syms": [
+"ORCL",
+"VENU",
+"NET"
+],
+"heads": [
+"Oracle Jumps 5.5% Premarket After Earnings And Revenue Beat",
+"Venu Holding Bounces 7.8% Premarket After 18% Plunge To Near Low",
+"Cloudflare Jumps 5% Premarket On $8.6 Billion AI Compute Deal"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 52,
+"pass": 2,
+"no": "52.2"
 }
 ]
