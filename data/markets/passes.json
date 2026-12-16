@@ -10315,5 +10315,50 @@
 "day": 53,
 "pass": 2,
 "no": "53.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-16",
+"at": "2026-12-16T14:51:21+00:00",
+"href": "movers/2026-12-16-0751.html",
+"syms": [
+"JBL",
+"MU",
+"SNDK",
+"ARM",
+"FLEX",
+"NET",
+"AMD",
+"APP",
+"AVGO",
+"DELL",
+"BE",
+"MRVL",
+"PANW",
+"WDC",
+"FICO",
+"ORCL",
+"CAT",
+"TRMB",
+"NVDA",
+"SKHY"
+],
+"heads": [
+"JBL +14.3% on 12.0x volume, big move on the day",
+"MU +5.6% on 3.2x volume, big move on the day",
+"SNDK +7.6% on 3.1x volume, big move on the day",
+"ARM +6.5% on 2.6x volume, big move on the day",
+"FLEX +7.4% on 2.4x volume, big move on the day",
+"NET +1.8% on 2.0x volume, slips back below buy point",
+"AMD +4.8% on 1.9x volume, big move on the day",
+"APP +3.6% on 1.9x volume, no base",
+"AVGO +2.5% on 1.8x volume, nearing buy point",
+"DELL +5.0% on 1.8x volume, big move on the day"
+],
+"extra": "14 qualifiers",
+"live": true,
+"day": 53,
+"pass": 3,
+"no": "53.3"
 }
 ]
