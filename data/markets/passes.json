@@ -10243,5 +10243,77 @@
 "day": 52,
 "pass": 9,
 "no": "52.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-16",
+"at": "2026-12-16T13:52:33+00:00",
+"href": "2026-12-16.html#premarket",
+"syms": [
+"JBL",
+"FLEX",
+"AMD",
+"ARM",
+"TER",
+"ALAB",
+"CRDO",
+"KLAC",
+"CIEN",
+"STX",
+"APLD",
+"CRWV",
+"BE",
+"LRCX",
+"SKHY",
+"WDC",
+"MPWR",
+"AMAT",
+"MRVL",
+"LITE",
+"UNH",
+"VICI",
+"MSTR",
+"DIS"
+],
+"heads": [
+"JBL +18.5% premarket, no base",
+"FLEX +7.0% premarket, no base",
+"AMD +6.5% premarket, no base",
+"ARM +6.3% premarket, extended",
+"TER +6.1% premarket, no base",
+"ALAB +6.0% premarket, no base",
+"CRDO +6.0% premarket, no base",
+"KLAC +6.0% premarket, no base",
+"CIEN +5.8% premarket, extended",
+"STX +5.7% premarket, extended",
+"APLD +5.4% premarket, no base",
+"CRWV +5.4% premarket, no base"
+],
+"extra": "25 movers",
+"live": false,
+"day": 53,
+"pass": 1,
+"no": "53.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-16",
+"at": "2026-12-16T13:55:36+00:00",
+"href": "2026-12-16.html#pass-premarket",
+"syms": [
+"STLD",
+"AMD",
+"ARM"
+],
+"heads": [
+"Steel Dynamics Jumps 7.2% Premarket After A Month-Long Slide",
+"AMD Jumps 6.4% Premarket As China Says Trump Vowed Chip Cooperation",
+"Arm Extends Rebound With 6.1% Premarket Gain After Oracle-Fueled Rise"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 53,
+"pass": 2,
+"no": "53.2"
 }
 ]
