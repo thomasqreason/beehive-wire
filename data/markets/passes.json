@@ -10578,5 +10578,76 @@
 "day": 53,
 "pass": 10,
 "no": "53.10"
+},
+{
+"kind": "premarket",
+"date": "2026-12-17",
+"at": "2026-12-17T13:53:12+00:00",
+"href": "2026-12-17.html#premarket",
+"syms": [
+"MRNA",
+"TEM",
+"ARM",
+"APLD",
+"IREN",
+"MSTR",
+"CORZ",
+"BE",
+"ASTS",
+"P",
+"NVDA",
+"HOOD",
+"VRT",
+"FDS",
+"RIOT",
+"ALAB",
+"COIN",
+"CRCL",
+"CRWV",
+"STRL",
+"LEN",
+"SHOP",
+"RKT"
+],
+"heads": [
+"MRNA +22.3% premarket, no base",
+"TEM +7.9% premarket, no base",
+"ARM +7.3% premarket, extended",
+"APLD +6.9% premarket, no base",
+"IREN +6.8% premarket, no base",
+"MSTR +5.8% premarket, no base",
+"CORZ +5.2% premarket, no base",
+"BE +4.9% premarket, extended",
+"ASTS +4.8% premarket, no base",
+"P +4.8% premarket, no base",
+"NVDA +4.7% premarket, no base",
+"HOOD +4.6% premarket, no base"
+],
+"extra": "23 movers",
+"live": false,
+"day": 54,
+"pass": 1,
+"no": "54.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-17",
+"at": "2026-12-17T13:55:20+00:00",
+"href": "2026-12-17.html#pass-premarket",
+"syms": [
+"TEM",
+"VENU",
+"ARM"
+],
+"heads": [
+"Tempus AI Jumps 8% Premarket, Adding To Wednesday's 6% Rebound",
+"Venu Holding Rises 8% Premarket After A 90% Slide This Year",
+"Arm Holdings Climbs 7% Premarket After Chip Export Readout Rally"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 54,
+"pass": 2,
+"no": "54.2"
 }
 ]
