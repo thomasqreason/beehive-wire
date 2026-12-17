@@ -10855,5 +10855,73 @@
 "day": 54,
 "pass": 9,
 "no": "54.9"
+},
+{
+"kind": "movers",
+"date": "2026-12-17",
+"at": "2026-12-17T23:02:49+00:00",
+"href": "movers/2026-12-17-1602.html",
+"syms": [
+"MRNA",
+"JBL",
+"CPAY",
+"ARM",
+"CSCO",
+"LNG",
+"TRV",
+"NDAQ",
+"CTAS",
+"TRMB",
+"GPC",
+"APD",
+"PL",
+"STT",
+"AMCR",
+"CI",
+"GIS",
+"TFC",
+"NKE",
+"TPL"
+],
+"heads": [
+"MRNA +9.6% on 2.9x volume, new 52-week high",
+"JBL +7.2% on 2.4x volume, big move on the day",
+"CPAY +2.8% on 2.3x volume, nearing buy point",
+"ARM +12.8% on 2.2x volume, big move on the day",
+"CSCO +4.2% on 1.9x volume, breakout past buy point",
+"LNG +1.6% on 1.6x volume, bounce off 50-day line",
+"TRV +1.5% on 1.6x volume, in base",
+"NDAQ +1.1% on 1.6x volume, extended",
+"CTAS +3.6% on 1.5x volume, bounce off 50-day line"
+],
+"extra": "9 qualifiers",
+"live": false,
+"day": 54,
+"pass": 10,
+"no": "54.10"
+},
+{
+"kind": "edition",
+"date": "2026-12-17",
+"at": "2026-12-17T23:06:02+00:00",
+"href": "2026-12-17.html",
+"syms": [
+"ACCV",
+"ITG",
+"ATTO",
+"BRVE"
+],
+"heads": [
+"Accelevation Holdings Corp. Breaks Out Past 13.08 Buy Point",
+"ITG, Inc. Breaks Out Past 7.09 Buy Point",
+"Attovia Therapeutics, Inc. Breaks Out Past 18.56 Buy Point",
+"Braveheart Bio, Inc. Extended Past Buy Range At New High",
+"Company of the Day: Arista Networks, Inc. Breaks Out Past 217.51 Buy Point"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 54,
+"pass": 11,
+"no": "54.11"
 }
 ]
