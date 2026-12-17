@@ -42,6 +42,7 @@
     <h2>Issue a code</h2>
     <div class="row"><div><label>Email (optional)</label><input id="m-email" type="email" placeholder="reader@example.com"></div><div><label>Note</label><input id="m-note" placeholder="Jim from church"></div><button id="mint">Mint a code</button></div>
     <div class="msg" id="mmsg"></div>
+    <p id="tlsub" class="msg" hidden></p>
     <h2>Every code <button class="quiet" id="reload" style="margin-left:8px">Refresh</button> <button class="quiet" id="out">Sign out</button></h2>
     <div class="msg">Revoking takes effect at once; the reader's next page asks for a code again. Stripe cancellations revoke on their own.</div>
     <table><thead><tr><th>Code</th><th>Who</th><th>Source</th><th>Issued</th><th>Last used</th><th>Uses</th><th></th></tr></thead><tbody id="rows"></tbody></table>
@@ -56,6 +57,8 @@
   function when(s) { return s ? s.slice(0, 10) : '–'; }
   function list() {
     api('list').then(function (j) {
+      if (j.tl_topic) { var t = document.getElementById('tlsub'); t.hidden = false;   // Trendline Breaks pushes (Dec 17, 2026)
+        t.innerHTML = 'Trendline break alerts, every 5 minutes premarket through the close: in the ntfy app, subscribe to <b style="font-family:Courier New,monospace">' + esc(j.tl_topic) + '</b> (or open <a href="https://ntfy.sh/' + esc(j.tl_topic) + '">ntfy.sh/' + esc(j.tl_topic) + '</a> on your phone).'; }
       rows.innerHTML = j.codes.map(function (c) {
         return '<tr class="' + (c.status === 'revoked' ? 'revoked' : '') + '"><td class="code">' + esc(c.code) + '</td><td>' + esc(c.email || '') + (c.note ? ' <span style="color:#777">' + esc(c.note) + '</span>' : '') + '</td><td>' + esc(c.source) + (c.subscription ? ' (sub)' : '') + '</td><td>' + when(c.created) + '</td><td>' + when(c.last_used) + '</td><td>' + (c.uses || 0) + '</td><td class="act"><button class="quiet" data-op="' + (c.status === 'revoked' ? 'restore' : 'revoke') + '" data-code="' + esc(c.code) + '">' + (c.status === 'revoked' ? 'Restore' : 'Revoke') + '</button></td></tr>';
       }).join('') || '<tr><td colspan="7">No codes yet.</td></tr>';

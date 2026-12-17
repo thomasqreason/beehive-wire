@@ -106,7 +106,7 @@ trendlines:
   max_past_line_pct: 10         # how far past the line still counts (the column shows it; the reader judges the chase)
   near_pct: 3                   # "Nearing the line" = within 3% under it
   just_broke_sessions: 5
-  alerts_per_pass: 8            # phone pushes (ntfy) for names breaking their line, strongest RS first; once per name a day
+  alerts_per_pass: 0            # pass-time pushes to NTFY_TOPIC; 0 = off since the relay Worker pushes every 5 minutes (relay/quote-worker.js runTrendlines)
 
 # Premarket Movers (7:15 a.m.) and After Hours (3:20 p.m.): S&P 500 + Nasdaq-100 + the desk list, in the Volume Surges
 # columns, with the distance from the buy point measured at the extended-session price.

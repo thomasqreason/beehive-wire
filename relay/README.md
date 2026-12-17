@@ -58,3 +58,9 @@ Two settings in Cloudflare, once, after pasting the worker:
    beehivewire.com/markets/holidays.json, written at every render). Regular-session prices only.
 Readers subscribe to their topic in the free ntfy app (iOS, Android, desktop) or at ntfy.sh/<topic>; the Alerts
 panel shows it with a Test button. Pages that are open check alerts in the browser too, every minute.
+
+## Trendline Breaks pushes (Dec 17, 2026)
+The same 5-minute cron runs `runTrendlines()`: from 4 a.m. to 4:05 p.m. Eastern on trading days, once that day's
+trendlines.json is up (the 6:30 a.m. Mountain premarket pass), it prices every name the file tracks (premarket print
+before the open) and pushes each name newly over its downtrend line, once a name a day (KV `tl:sent:<date>`), at most
+8 a run. Topic = topicFor(ALERT_SALT, "desk-trendlines"); Todd's keys page (/markets/keys/) shows it. No new secret.

@@ -132,6 +132,7 @@ export default {
   // The Cron Trigger (Cloudflare: beehive-quotes → Settings → Triggers → Cron Triggers → */5 * * * 1-5).
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runAlerts(env).then(r => console.log("alerts", JSON.stringify(r))).catch(e => console.log("alerts failed", String(e))));
+    ctx.waitUntil(runTrendlines(env).then(r => console.log("trendlines", JSON.stringify(r))).catch(e => console.log("trendlines failed", String(e))));
   },
 };
 
@@ -438,7 +439,7 @@ async function gate(req, url, env, cors) {
       const out = []; let cursor;
       do { const l = await env.GATE.list({ prefix: "code:", cursor }); out.push(...l.keys.map(k => k.metadata || { code: k.name.slice(5) })); cursor = l.list_complete ? null : l.cursor; } while (cursor);
       out.sort((a, b) => (b.created || "").localeCompare(a.created || ""));
-      return json({ codes: out }, 200, cors);
+      return json({ codes: out, tl_topic: await topicFor(env, TL_TOPIC_KEY) }, 200, cors);
     }
     const b = req.method === "POST" ? await req.json().catch(() => ({})) : {};
     if (op === "mint") {
@@ -632,4 +633,65 @@ async function runAlerts(env, opts = {}) {
     fired += hits.length;
   }
   return { readers: docs.length, symbols: syms.length, fired };
+}
+
+
+// ── Trendline Breaks pushes (Todd, Dec 17, 2026). Every 5 minutes on weekdays, from the morning's premarket read
+//    (trendlines.json dated today, written by the 6:30 a.m. Mountain pass) to 4:05 p.m. Eastern: prices each name the
+//    file tracks (premarket print before the open, the regular price after) and pushes every name newly over its
+//    downtrend line, once a name a day, strongest RS first, at most 8 a run. trendlines.py classify(), line for line.
+//    Topic: derived from ALERT_SALT (no new secret); Todd's keys page shows it with a subscribe link.
+const TL_URL = "https://beehivewire.com/markets/trendlines.json";
+const TL_TOPIC_KEY = "desk-trendlines";
+
+function tlClassify(price, lt, broke, c) {
+  if (price == null || !lt) return null;
+  const past = (price / lt - 1) * 100;
+  if (past > c.max_past_line_pct) return null;
+  if (broke) return broke <= c.just_broke_sessions && past >= -1 ? "just_broke" : null;
+  if (past > 0) return "breaking";
+  if (past >= -c.near_pct) return "near";
+  return null;
+}
+
+async function runTrendlines(env, opts = {}) {
+  if (!env.GATE || !env.ALERT_SALT) return { skipped: "no GATE binding or ALERT_SALT" };
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(opts.now || new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
+  const mins = (+p.hour % 24) * 60 + +p.minute, day = `${p.year}-${p.month}-${p.day}`;
+  if (!opts.force) {
+    if (p.weekday === "Sat" || p.weekday === "Sun" || mins < 4 * 60 || mins > 16 * 60 + 5) return { skipped: "outside hours" };
+    const cal = await fetch(HOLIDAYS_URL, { cf: { cacheTtl: 86400 } }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (cal?.holidays?.includes(day)) return { skipped: "NYSE holiday" };
+  }
+  const tl = await fetch(TL_URL + "?t=" + Math.floor(Date.now() / 300000), { cf: { cacheTtl: 60 } }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!tl?.rows) return { skipped: "no trendlines.json" };
+  if (!opts.force && tl.session !== day) return { skipped: `file is for ${tl.session}, waiting for today's first pass` };
+  const recs = tl.rows.map(a => Object.fromEntries(tl.cols.map((k, i) => [k, a[i]])));
+  const syms = recs.map(r => r.sym), quotes = {};
+  for (let i = 0; i < syms.length; i += 25) Object.assign(quotes, await quoteFeed(syms.slice(i, i + 25)).catch(() => ({})));
+  const sentKey = "tl:sent:" + day, sent = new Set((await env.GATE.get(sentKey, "json")) || []);
+  const hits = [];
+  for (const r of recs) {
+    if (sent.has(r.sym)) continue;
+    const q = quotes[r.sym];
+    if (!q) continue;
+    const pre = q.marketState === "PRE" || q.marketState === "PREPRE";
+    const px = num(pre ? q.preMarketPrice : q.regularMarketPrice);
+    if (tlClassify(px, r.lt, r.broke, tl.criteria) === "breaking") hits.push({ ...r, px, pre });
+  }
+  hits.sort((a, b) => (b.rs || 0) - (a.rs || 0));
+  const topic = await topicFor(env, TL_TOPIC_KEY), yr = day.slice(0, 4);
+  const md = ds => { if (!ds) return ""; const [y, m, d] = ds.split("-"); return `${+m}/${+d}` + (y !== yr ? "/" + y.slice(2) : ""); };
+  let n = 0;
+  for (const r of hits.slice(0, 8)) {
+    const past = (r.px / r.lt - 1) * 100;
+    const body = `${r.sym} ${r.px.toFixed(2)}${r.pre ? " premarket" : ""}, ${past >= 0 ? "+" : ""}${past.toFixed(1)}% over the line at ${r.lt.toFixed(2)}. ` +
+      `Line from the ${md(r.a_d)} high ${r.a_p.toFixed(2)} through ${md(r.t_d)} ${r.t_p.toFixed(2)}. RS ${r.rs}.` + (r.ne ? ` Earnings ${md(r.ne)}.` : "");
+    const ok = await ntfyPost(topic, `${r.sym} breaking its trend line${r.pre ? " premarket" : ""}`, body,
+                              `https://beehivewire.com/markets/#chart=${encodeURIComponent(r.sym)}`, "chart_with_upwards_trend").catch(() => false);
+    if (ok) { sent.add(r.sym); n++; }
+  }
+  if (n) await env.GATE.put(sentKey, JSON.stringify([...sent]), { expirationTtl: 3 * 86400 });
+  return { tracked: recs.length, quoted: Object.keys(quotes).length, breaking: hits.length, sent: n };
 }
