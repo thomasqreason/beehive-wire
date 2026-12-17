@@ -10694,5 +10694,71 @@
 "day": 54,
 "pass": 3,
 "no": "54.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-17",
+"at": "2026-12-17T15:51:23+00:00",
+"href": "movers/2026-12-17-0851.html",
+"syms": [
+"MRNA",
+"JBL",
+"ARM",
+"CPAY",
+"FDS",
+"MU",
+"BRVE",
+"SAIL",
+"SNDK",
+"PSX",
+"NDAQ",
+"NTAP",
+"AVGO",
+"MRVL",
+"NUE",
+"BE",
+"CSCO",
+"LNG",
+"CTAS",
+"WDC"
+],
+"heads": [
+"MRNA +26.0% on 7.0x volume, nearing buy point",
+"JBL +5.6% on 3.5x volume, big move on the day",
+"ARM +10.8% on 2.9x volume, still in buy range after breakout",
+"CPAY +2.2% on 2.7x volume, nearing buy point",
+"FDS +3.8% on 2.3x volume, in base",
+"MU +3.0% on 2.2x volume, no base",
+"BRVE +4.6% on 2.1x volume, breakout past buy point, already extended",
+"SAIL +5.2% on 2.0x volume, big move on the day",
+"SNDK +3.4% on 2.0x volume, no base",
+"PSX +2.0% on 1.9x volume, no base"
+],
+"extra": "20 qualifiers",
+"live": true,
+"day": 54,
+"pass": 4,
+"no": "54.4"
+},
+{
+"kind": "open",
+"date": "2026-12-17",
+"at": "2026-12-17T15:54:40+00:00",
+"href": "2026-12-17.html#pass-open",
+"syms": [
+"ACCV",
+"ETRA",
+"ITG"
+],
+"heads": [
+"Accelevation Holdings Jumps 11% In 52nd Session Since Its IPO",
+"Electra Therapeutics Climbs 5% As Biotech Newcomer Extends One-Month Run",
+"ITG Rises 6% Five Weeks After Posting Record Revenue, 49% Growth"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 54,
+"pass": 5,
+"no": "54.5"
 }
 ]
