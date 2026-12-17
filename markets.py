@@ -2348,6 +2348,12 @@ def save_trendlines(prices: dict, rs_rank_of, cfg: dict, now: datetime, today: s
     out = trendlines.screen(prices, rs_rank_of, cfg, now, today, live, DATA / "trendlines.json", ext=ext, kind=kind,
                             earnings=earn, names=identities(syms, max_fetch=0))
     log(f"trendline breaks: {len(out['rows'])} lines tracked; {out['counts']}")
+    try:   # phone push (ntfy, the NTFY_TOPIC secret) for each name over its line, once per name per session (Dec 17, 2026)
+        from desk_extras import send_alerts
+        send_alerts(trendlines.alerts(out, "https://beehivewire.com/", int((cfg.get("trendlines") or {}).get("alerts_per_pass", 8))),
+                    "https://beehivewire.com/")
+    except Exception as e:  # noqa: BLE001
+        log(f"trendline alerts skipped ({e})")
 
 
 def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today: str, now: datetime, live: bool, m: dict) -> None:

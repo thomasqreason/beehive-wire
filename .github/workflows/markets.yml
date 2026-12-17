@@ -168,6 +168,8 @@ jobs:
         id: premarket
         if: steps.mode.outputs.mode == 'premarket'
         continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python markets.py premarket
 
       # ── Stocks on the Move: every pass but the premarket one (no session to screen before the open). Free.

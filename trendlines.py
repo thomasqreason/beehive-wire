@@ -174,3 +174,27 @@ def screen(prices: dict, rs_rank_of, cfg: dict, now: datetime, today: str, live:
            "rows": rows, "counts": counts}
     out_path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return out
+
+
+def _md(ds: str, year: str | None = None) -> str:
+    y, m, d = ds.split("-")
+    return f"{int(m)}/{int(d)}" + (f"/{y[2:]}" if year and y != year else "")
+
+
+def alerts(out: dict, site_url: str, cap: int = 8) -> list[dict]:
+    """Phone pushes for names breaking their line in the screened session: over it at the premarket print, live in the
+    session, or at the close. Keyed per name per session, so each break pushes once however many passes see it.
+    Strongest RS first, at most `cap` a pass."""
+    recs = [dict(zip(out["cols"], r)) for r in out["rows"]]
+    hits = sorted((r for r in recs if r["status"] == "breaking"), key=lambda r: -(r["rs"] or 0))[:cap]
+    when = {"premarket": "premarket", "close": "at the close"}.get(out.get("kind"), "today")
+    items, yr = [], str(out.get("session", ""))[:4]
+    for r in hits:
+        past = (r["price"] / r["lt"] - 1) * 100
+        items.append({"key": f"tl:{r['sym']}:{out['session']}",
+                      "title": f"{r['sym']} breaking its trend line {when}",
+                      "body": f"{r['sym']} {r['price']:.2f}, {past:+.1f}% over the line at {r['lt']:.2f}. Line from the {_md(r['a_d'], yr)} high "
+                              f"{r['a_p']:.2f} through {_md(r['t_d'], yr)} {r['t_p']:.2f}. RS {r['rs']}."
+                              + (f" Earnings {_md(r['ne'])}." if r.get("ne") else ""),
+                      "url": f"{site_url}markets/#chart={r['sym']}", "tag": "chart_with_upwards_trend"})
+    return items
