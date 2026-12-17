@@ -10760,5 +10760,52 @@
 "day": 54,
 "pass": 5,
 "no": "54.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-17",
+"at": "2026-12-17T18:40:31+00:00",
+"href": "movers/2026-12-17-1140.html",
+"syms": [
+"MRNA",
+"JBL",
+"CPAY",
+"ARM",
+"TRMB",
+"PL",
+"NVDA"
+],
+"heads": [
+"MRNA +18.9% on 3.2x volume, new 52-week high",
+"JBL +5.9% on 2.0x volume, big move on the day",
+"CPAY +2.9% on 1.9x volume, nearing buy point",
+"ARM +10.9% on 1.8x volume, still in buy range after breakout"
+],
+"extra": "4 qualifiers",
+"live": true,
+"day": 54,
+"pass": 6,
+"no": "54.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-17",
+"at": "2026-12-17T18:43:32+00:00",
+"href": "2026-12-17.html#pass-midday",
+"syms": [
+"ETRA",
+"ATTO",
+"ITG"
+],
+"heads": [
+"Electra Therapeutics Rises 4.1% In 64th Session As A Public Company",
+"Attovia Therapeutics Jumps 8.8% As Itch Drug Developer Plans Phase 2",
+"ITG Climbs 6.6% After Earnings Calls Touted Record Revenue Growth"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 54,
+"pass": 7,
+"no": "54.7"
 }
 ]
