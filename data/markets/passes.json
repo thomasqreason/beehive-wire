@@ -10649,5 +10649,50 @@
 "day": 54,
 "pass": 2,
 "no": "54.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-17",
+"at": "2026-12-17T14:51:14+00:00",
+"href": "movers/2026-12-17-0751.html",
+"syms": [
+"MRNA",
+"ARM",
+"JBL",
+"NDAQ",
+"SNDK",
+"PSX",
+"MU",
+"FDS",
+"CRWD",
+"BE",
+"WDC",
+"MRVL",
+"AMD",
+"META",
+"NUE",
+"DELL",
+"AVGO",
+"STX",
+"INTC",
+"NVDA"
+],
+"heads": [
+"MRNA +11.9% on 10.8x volume, big move on the day",
+"ARM +10.9% on 4.2x volume, still in buy range after breakout",
+"JBL +3.3% on 4.1x volume, in base",
+"NDAQ +1.2% on 3.4x volume, extended",
+"SNDK +2.7% on 3.2x volume, no base",
+"PSX +1.4% on 3.2x volume, no base",
+"MU +2.4% on 3.1x volume, no base",
+"FDS +1.5% on 3.0x volume, in base",
+"CRWD +2.5% on 2.3x volume, slips back below buy point",
+"BE +9.3% on 2.2x volume, big move on the day"
+],
+"extra": "19 qualifiers",
+"live": true,
+"day": 54,
+"pass": 3,
+"no": "54.3"
 }
 ]
