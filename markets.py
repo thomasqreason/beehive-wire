@@ -1272,7 +1272,7 @@ def render_site(site_cfg: dict | None = None) -> int:
         (SITE / "series").mkdir(exist_ok=True)
         for f in SERIES_DIR.glob("*.json"):
             shutil.copy2(f, SITE / "series" / f.name)
-    for name in ("rs_dist.json", "screen.json", "early.json"):
+    for name in ("rs_dist.json", "screen.json", "early.json", "trendlines.json"):
         if (DATA / name).is_file():
             import shutil
             shutil.copy2(DATA / name, SITE / name)
@@ -1702,8 +1702,13 @@ def premarket(cfg: dict) -> dict:
     prices = before_session(download(syms + [spx], cfg["desk"].get("history_period", "2y")), session)
     bench = prices.get(spx)
     _, _, rs_rank_of = rs_ranker(prices)
-    ext = extended_movers("pre", prices, bench, cfg, rs_rank_of, session=None if forced else session)
+    tape = extended_tape("pre", prices, None if forced else session)
+    ext = extended_movers("pre", prices, bench, cfg, rs_rank_of, session=None if forced else session, tape=tape)
     ext["futures"] = index_futures()
+    try:   # Trendline Breaks at the premarket prints (Todd, Dec 17, 2026)
+        save_trendlines(prices, rs_rank_of, cfg, now, session, False, ext={k: v["price"] for k, v in tape.items()}, kind="premarket")
+    except Exception as e:  # noqa: BLE001
+        log(f"trendline screen skipped ({e})")
     return ext
 
 
@@ -1949,6 +1954,10 @@ def movers(cfg: dict) -> dict:
         save_early(prices, bench, cfg, now)
     except Exception as e:  # noqa: BLE001
         log(f"early-entry map failed ({e})")
+    try:
+        save_trendlines(prices, rs_rank_of, cfg, now, today, live, kind="session" if live else "close")
+    except Exception as e:  # noqa: BLE001
+        log(f"trendline screen skipped ({e})")
     try:
         save_screen(prices, bench, cfg, rs_all, rs_rank_of, today, now, live, m)
     except Exception as e:  # noqa: BLE001
@@ -2321,6 +2330,24 @@ def save_early(prices: dict, bench, cfg: dict, now: datetime) -> None:
     (DATA / "early.json").write_text(json.dumps({"built": now.isoformat(timespec="seconds"), "cols": ["kind", "price", "from", "today"],
                                                  "rows": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"early entries: {len(rows)} names")
+
+
+def save_trendlines(prices: dict, rs_rank_of, cfg: dict, now: datetime, today: str, live: bool, ext: dict | None = None,
+                    kind: str = "session") -> None:
+    """data/markets/trendlines.json: Trendline Breaks (trendlines.py). The page re-sorts it from live quotes every
+    minute of the session (templates/markets_trend.js); before the open it shows the premarket pass's read, after
+    the close the closing pass's."""
+    import trendlines
+    try:
+        from desk_extras import next_earnings_cached
+        earn = lambda s: next_earnings_cached(s, fetch=False)  # noqa: E731
+    except Exception:  # noqa: BLE001
+        earn = None
+    syms = [s for s in prices if not s.startswith("^")]
+    DATA.mkdir(parents=True, exist_ok=True)
+    out = trendlines.screen(prices, rs_rank_of, cfg, now, today, live, DATA / "trendlines.json", ext=ext, kind=kind,
+                            earnings=earn, names=identities(syms, max_fetch=0))
+    log(f"trendline breaks: {len(out['rows'])} lines tracked; {out['counts']}")
 
 
 def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today: str, now: datetime, live: bool, m: dict) -> None:

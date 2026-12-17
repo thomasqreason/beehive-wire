@@ -46,6 +46,15 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
   "% below buy point" (Todd, Dec 4, 2026).
 - `tests/compare_bases.py OLD_DIR` compares the old and new reads on real prices (needs Yahoo, so run it in Actions).
 
+## Trendline Breaks (Dec 17, 2026)
+
+- `trendlines.py` draws each name's downtrend line (the high of the last 250/120/60 sessions through the confirmed swing
+  highs after it) and runs on every pass: premarket (at the premarket print), every Volume Surges pass, the close.
+  Output `data/markets/trendlines.json`; the page section `#trendlines` (templates/markets_trend.js) re-prices it from
+  the relay every minute of the session. `classify()` exists in both files: change both, then run
+  `python tests/test_trendlines.py`. KEYS Dec 2026 is the model case (near Dec 9-11, breaking Dec 14, just broke Dec 15-16).
+- Volume is never a condition here either. Thresholds live in markets.yaml `trendlines`.
+
 ## The Market Desk gate (Oct 30, 2026)
 
 - `/markets/` is for readers with a code. `desk_gate.py` seals every desk page at render time. Codes are

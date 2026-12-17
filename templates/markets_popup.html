@@ -77,6 +77,14 @@
         if(a.today&&a.date){var it=idx(a.date);if(it!=null&&it>=0&&it<n){var xt=xs(it),yb=ys(s.l[it])+14;
           o.push('<path d="M'+xt.toFixed(1)+' '+(yb-7).toFixed(1)+' l5 8 h-10 z" fill="var(--early)"/>');}}
       });}
+    // Trendline Breaks (Dec 17, 2026): a name on that screen gets its line drawn from trendlines.json (window.BW_TL,
+    // set by markets_trend.js) unless the early-entry read above already drew one.
+    var TL=window.BW_TL&&d.sym&&window.BW_TL[d.sym];
+    if(s.mode==='d'&&TL&&!(d.aggressive||[]).some(function(a){return a.line;})){
+      var i0=s.d.indexOf(TL.a_d),it=s.d.indexOf(TL.t_d);
+      if(it>=0){var ln=function(i){return TL.t_p+TL.slope*(i-it);},k0=Math.max(0,i0),a1=n+1;while(k0<it&&ln(k0)>hi)k0++;   // the touch is the reference; the anchor may sit off the left edge
+        o.push('<line x1="'+xs(k0).toFixed(1)+'" x2="'+xs(a1).toFixed(1)+'" y1="'+ys(ln(k0)).toFixed(1)+'" y2="'+ys(ln(a1)).toFixed(1)+'" stroke="var(--early)" stroke-width="1.6"/>');
+        o.push('<text x="'+(xs(a1)-4).toFixed(1)+'" y="'+(ys(ln(a1))+14).toFixed(1)+'" class="lbl early" text-anchor="end">'+(TL.broke||TL.status==='breaking'?'trend line broken':'trend line '+f2(TL.lt))+'</text>');}}
     var step=niceStep((hi-lo)/5),g=Math.ceil(lo/step)*step;
     while(g<hi){var y=ys(g);o.push('<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--grid)" stroke-width="0.6"/><text x="'+(W-PR+4)+'" y="'+(y+4).toFixed(1)+'" class="lbl">'+(+g.toPrecision(6))+'</text>');g+=step;}
     var last=null,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];

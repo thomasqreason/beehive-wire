@@ -120,6 +120,10 @@
   </div>
   {% endif %}
 
+  {# Trendline Breaks (Todd, Dec 17, 2026): drawn by markets_trend.js from trendlines.json, live during the session. #}
+  <h3 class="sec" id="trendlines" style="margin-top:22px">Trendline Breaks</h3>
+  <div id="tl-out"><div class="none" style="font-size:13px;color:var(--mut)">Loading the trendline read&hellip;</div></div>
+
   {% if ed.chief %}
   <h3 class="sec" id="chief" style="margin-top:22px">Desk Chief</h3>
   <div class="legend">{% if carried.chief %}From {{ carried.chief }}'s close. {% endif %}The one opinion on the desk: an editor's pass over every setup the numbers found, ranked by judgment. Numbers from the desk; the calls are the chief's.</div>
@@ -156,6 +160,7 @@
   <ul class="toc">
     {% if ext %}<li class="extsec" data-kind="{{ ext.kind }}" data-date="{{ ext.date }}"><a href="#{{ ext.anchor }}">{{ ext.title }}</a></li>{% endif %}
     {% if movers %}<li><a href="#movers">Volume Surges</a></li>{% endif %}
+    <li><a href="#trendlines">Trendline Breaks</a></li>
     {% if ed.chief %}<li><a href="#chief">Desk Chief</a></li>{% endif %}
     {% if ed.earnings_week %}<li><a href="#earnings">Earnings this week</a></li>{% endif %}
     {% if webster %}<li><a href="#webster">Health screen</a></li>{% endif %}
@@ -509,6 +514,7 @@
 </script>
 <script>window.BW_RELAY={{ desk.quote_relay|tojson }};window.BW_MBASE={{ ((root or '../') ~ 'markets/')|tojson }};window.BW_STORY={{ story_syms|tojson }};</script>
 <script>{% include "markets_live.js" %}</script>
+<script>{% include "markets_trend.js" %}</script>
 {% endif %}
 <script>
 (function(){var K='bw-theme',r=document.documentElement,b=document.getElementById('theme-btn');

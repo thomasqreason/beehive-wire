@@ -94,6 +94,19 @@ movers:
   rows_up: 20
   rows_down: 10
 
+# Trendline Breaks (Todd, Dec 17, 2026): names breaking, or 1-5 sessions past breaking, the downtrend line across their
+# highs, on every pass (premarket print, live in the session, the close). trendlines.py; the page's markets_trend.js.
+# Liquidity floor only; volume on the break is never a condition (Todd's rule, Oct 24, 2026).
+trendlines:
+  min_price: 10
+  min_dollar_volume: 20000000   # 50-day average dollars traded a day
+  min_rs_rank: 70
+  max_under_200d_pct: 3         # price may sit up to 3% under the 200-day line
+  max_off_high_pct: 35          # a correction inside an uptrend, not a collapse
+  max_past_line_pct: 10         # how far past the line still counts (the column shows it; the reader judges the chase)
+  near_pct: 3                   # "Nearing the line" = within 3% under it
+  just_broke_sessions: 5
+
 # Premarket Movers (7:15 a.m.) and After Hours (3:20 p.m.): S&P 500 + Nasdaq-100 + the desk list, in the Volume Surges
 # columns, with the distance from the buy point measured at the extended-session price.
 extended:
