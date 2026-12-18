@@ -10923,5 +10923,67 @@
 "day": 54,
 "pass": 11,
 "no": "54.11"
+},
+{
+"kind": "premarket",
+"date": "2026-12-18",
+"at": "2026-12-18T13:53:20+00:00",
+"href": "2026-12-18.html#premarket",
+"syms": [
+"DRI",
+"PANW",
+"PNW",
+"CRWD",
+"MU",
+"SNDK",
+"MSTR",
+"CRCL",
+"SKHY",
+"COIN",
+"DELL",
+"ALAB",
+"HOOD",
+"CRDO"
+],
+"heads": [
+"DRI +7.2% premarket, extended",
+"PANW +2.6% premarket, extended",
+"PNW +2.2% premarket, in base",
+"CRWD +2.0% premarket, back below buy point",
+"MU -6.8% premarket, in base",
+"SNDK -6.5% premarket, no base",
+"MSTR -6.4% premarket, no base",
+"CRCL -5.6% premarket, no base",
+"SKHY -5.6% premarket, in base",
+"COIN -4.5% premarket, no base",
+"DELL -3.8% premarket, no base",
+"ALAB -3.6% premarket, no base"
+],
+"extra": "14 movers",
+"live": false,
+"day": 55,
+"pass": 1,
+"no": "55.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-18",
+"at": "2026-12-18T13:55:47+00:00",
+"href": "2026-12-18.html#pass-premarket",
+"syms": [
+"MU",
+"SNDK",
+"MSTR"
+],
+"heads": [
+"Micron Falls 7% Premarket As Weak Sales Outlook Overshadows Earnings Beat",
+"Sandisk Drops 6.6% Premarket As Micron Outlook Hits Chip Stocks",
+"Strategy Gives Back 6.5% Premarket After Bitcoin-Driven 9.6% Jump"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 55,
+"pass": 2,
+"no": "55.2"
 }
 ]
