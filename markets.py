@@ -506,8 +506,8 @@ def enrich(f: dict) -> None:
         if q is not None and not q.empty:
             cols = sorted(q.columns, reverse=True)[:6]
             for c in cols:
-                eps = _num(q.at["Diluted EPS", c]) if "Diluted EPS" in q.index else None
-                rev = _num(q.at["Total Revenue", c]) if "Total Revenue" in q.index else None
+                eps = stmt_val(q, c, EPS_ROWS)
+                rev = stmt_val(q, c, REV_ROWS)
                 rows.append({"quarter": c.date().isoformat(), "eps": None if eps is None else round(eps, 2),
                              "revenue": None if rev is None else int(rev)})
         for i, r in enumerate(rows):
@@ -2161,6 +2161,21 @@ def load_movers() -> dict | None:
 
 FUND_CACHE = DATA / "fund_cache"
 
+# Yahoo renamed / dropped quarterly income rows around Dec 4, 2026: "Diluted EPS" and "Total Revenue" vanished
+# (revenue is "Operating Revenue" now; no per-share row, no share count). Each list is tried in order.
+EPS_ROWS = ("Diluted EPS", "Basic EPS")
+REV_ROWS = ("Total Revenue", "Operating Revenue")
+NI_ROWS = ("Net Income Common Stockholders", "Net Income")   # earnings growth stand-in when there is no EPS row
+
+
+def stmt_val(q, c, names):
+    for n in names:
+        if n in q.index:
+            v = _num(q.at[n, c])
+            if v is not None:
+                return v
+    return None
+
 
 def fundamentals_cached(sym: str, max_age_days: int = 7) -> dict:
     """Name, market cap, industry, latest-quarter EPS/revenue growth. Cached per symbol in data/markets/fund_cache/."""
@@ -2169,8 +2184,9 @@ def fundamentals_cached(sym: str, max_age_days: int = 7) -> dict:
     if p.is_file():
         try:
             c = json.loads(p.read_text(encoding="utf-8"))
-            if (datetime.now(timezone.utc) - datetime.fromisoformat(c["fetched"])).days < max_age_days:
-                return c
+            blank = not any(g.get("eps_yoy") is not None or g.get("rev_yoy") is not None for g in (c.get("growth") or []))
+            if not blank and (datetime.now(timezone.utc) - datetime.fromisoformat(c["fetched"])).days < max_age_days:
+                return c   # a record with no growth at all is refetched every run (Dec 18, 2026: 220 blanks emptied the Beehive 100)
         except Exception:  # noqa: BLE001
             pass
     import yfinance as yf
@@ -2188,15 +2204,17 @@ def fundamentals_cached(sym: str, max_age_days: int = 7) -> dict:
         rows = []
         if q is not None and not q.empty:
             for c in sorted(q.columns, reverse=True)[:8]:
-                eps = _num(q.at["Diluted EPS", c]) if "Diluted EPS" in q.index else None
-                rev = _num(q.at["Total Revenue", c]) if "Total Revenue" in q.index else None
-                rows.append({"quarter": c.date().isoformat(), "eps": eps, "revenue": rev})
+                rows.append({"quarter": c.date().isoformat(), "eps": stmt_val(q, c, EPS_ROWS), "revenue": stmt_val(q, c, REV_ROWS),
+                             "ni": stmt_val(q, c, NI_ROWS)})
         yo = []
         for i, r in enumerate(rows[:3]):
             if i + 4 < len(rows):
                 pv = rows[i + 4]
-                yo.append({"quarter": r["quarter"],
-                           "eps_yoy": pct(r["eps"], pv["eps"]) if r["eps"] is not None and pv["eps"] and pv["eps"] > 0 else None,
+                ey = pct(r["eps"], pv["eps"]) if r["eps"] is not None and pv["eps"] and pv["eps"] > 0 else None
+                basis = "eps"
+                if ey is None and r["eps"] is None and r["ni"] is not None and pv["ni"] and pv["ni"] > 0:
+                    ey, basis = pct(r["ni"], pv["ni"]), "net_income"   # no per-share row from Yahoo: net income growth stands in
+                yo.append({"quarter": r["quarter"], "eps_yoy": ey, "eps_basis": basis,
                            "rev_yoy": pct(r["revenue"], pv["revenue"]) if r["revenue"] and pv["revenue"] else None})
         out["growth"] = yo
     except Exception as e:  # noqa: BLE001
