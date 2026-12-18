@@ -291,7 +291,8 @@
       for(var n=0;p&&n<6;n++,p=p.previousElementSibling){if(/^H[2-4]$/.test(p.tagName))return p.textContent.trim();var h=p.querySelector&&p.querySelector('h2,h3,h4');if(h)return h.textContent.trim();}}
     return '';}
   function navFrom(a){var box=a.closest('table,ol,ul');if(!box)return null;var syms=[];
-    box.querySelectorAll('a.tk[data-sym]').forEach(function(x){var s=x.getAttribute('data-sym');if(s&&syms.indexOf(s)<0&&x.getClientRects().length)syms.push(s);});
+    // a name with a story today links to its story (td.sym a href="#SYM"), not the chart; it still counts as a row
+    box.querySelectorAll('a.tk[data-sym], td.sym a[href^="#"]').forEach(function(x){var s=x.getAttribute('data-sym')||(x.getAttribute('href')||'').slice(1);if(/^chart=/.test(s))s=s.slice(6);if(s&&syms.indexOf(s)<0&&x.getClientRects().length)syms.push(s);});
     var i=syms.indexOf(a.getAttribute('data-sym'));return syms.length>1&&i>=0?{syms:syms,i:i,label:navLabel(box)}:null;}
   function paintNav(){if(!mnav)return;if(!NAV){mnav.innerHTML='';mnav.style.display='none';return;}
     mnav.style.display='';mnav.innerHTML='<button type="button" class="np" aria-label="Previous ticker"'+(NAV.i?'':' disabled')+'>&lsaquo;</button><span class="nc">'+(NAV.i+1)+' of '+NAV.syms.length+(NAV.label?' <span class="nl">&middot; '+esc(NAV.label)+'</span>':'')+'</span><button type="button" class="nn" aria-label="Next ticker"'+(NAV.i<NAV.syms.length-1?'':' disabled')+'>&rsaquo;</button>';}
