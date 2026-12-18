@@ -11030,5 +11030,71 @@
 "day": 55,
 "pass": 3,
 "no": "55.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-18",
+"at": "2026-12-18T15:51:45+00:00",
+"href": "movers/2026-12-18-0851.html",
+"syms": [
+"CCL",
+"DRI",
+"FFIV",
+"FTNT",
+"DUOL",
+"PLTR",
+"NCLH",
+"PANW",
+"VRSK",
+"RBRK",
+"BRK-B",
+"CRWD",
+"ICE",
+"CSCO",
+"APP",
+"LNG",
+"IBM",
+"DIS",
+"MSI",
+"PG"
+],
+"heads": [
+"CCL +7.7% on 5.4x volume, slips back below buy point",
+"DRI +5.2% on 5.1x volume, new 52-week high",
+"FFIV +7.6% on 3.4x volume, breakout past buy point, already extended",
+"FTNT +9.0% on 3.0x volume, breakout past buy point",
+"DUOL +4.1% on 2.9x volume, breakout past buy point",
+"PLTR +5.3% on 2.6x volume, breakout past buy point, already extended",
+"NCLH +6.3% on 2.3x volume, nearing buy point",
+"PANW +7.8% on 2.3x volume, new 52-week high",
+"VRSK +2.8% on 2.3x volume, nearing buy point",
+"RBRK +6.8% on 2.2x volume, big move on the day"
+],
+"extra": "20 qualifiers",
+"live": true,
+"day": 55,
+"pass": 4,
+"no": "55.4"
+},
+{
+"kind": "open",
+"date": "2026-12-18",
+"at": "2026-12-18T15:55:47+00:00",
+"href": "2026-12-18.html#pass-open",
+"syms": [
+"FTNT",
+"GILD",
+"ANET"
+],
+"heads": [
+"Fortinet Jumps 9% In Early Trade, Nearing Its 52-Week High",
+"Gilead Sells $86 Million Of Arcus Stock; Shares 13.5% Off High",
+"Arista Networks Hits New High; Latest Quarter's Sales Rose 58.5%"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 55,
+"pass": 5,
+"no": "55.5"
 }
 ]
