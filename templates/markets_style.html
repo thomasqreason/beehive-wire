@@ -117,6 +117,11 @@
   .scrim.on{display:flex}
   .modal{background:var(--bg);color:var(--ink);width:100%;padding:16px 18px 18px;border:1px solid var(--soft);position:relative;box-sizing:border-box}
   .modal .x{position:absolute;top:8px;right:10px;font:900 22px/1 Arial,sans-serif;background:none;border:0;color:var(--mut);cursor:pointer}
+  .modal .mnav{position:absolute;top:6px;right:44px;z-index:5;display:flex;align-items:center;gap:6px;background:var(--bg);font:700 12px/1 Arial,sans-serif;color:var(--mut);letter-spacing:.04em}
+  .modal .mnav button{font:900 22px/1 Arial,sans-serif;width:36px;height:32px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+  .modal .mnav button:disabled{opacity:.25;cursor:default}
+  .modal .mnav .nl{text-transform:uppercase}
+  @media (max-width:640px){.modal .mnav .nl{display:none}.modal .kick{padding-right:150px}}
   .modal h2{font:900 22px/1.15 "Arial Black",Impact,Arial,sans-serif;margin:4px 28px 4px 0}
   .modal h2 .nm{font:700 15px/1.2 Arial,sans-serif;color:var(--mut);letter-spacing:0}
   .livetag{font-size:13px;color:var(--mut);margin:4px 0 8px}
@@ -172,6 +177,7 @@
   .tabs button.on2{border-color:var(--pivot);color:var(--pivot)}
   .tabs .badge{display:inline-block;min-width:14px;padding:1px 4px;margin-left:4px;background:var(--coral);color:#fff;border-radius:8px;font-size:10px;letter-spacing:0}
   .wlmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:6;min-width:240px;max-width:92vw;background:var(--bg);border:1px solid var(--rule);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .wltoast{position:absolute;right:0;top:calc(100% + 4px);z-index:6;padding:8px 12px;background:var(--pivot);color:#fff;font:700 13px/1.2 Arial,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
   .wlrow{display:flex;border-bottom:1px solid var(--soft)}
   .wlrow button{font:700 13px/1.2 Arial,sans-serif;background:none;border:0;color:var(--ink);padding:9px 10px;cursor:pointer;text-align:left}
   .wlrow .wlt{flex:1}

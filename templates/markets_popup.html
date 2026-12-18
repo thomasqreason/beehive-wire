@@ -1,4 +1,4 @@
-<div class="scrim" id="scrim"><div class="modal" id="modal"><button class="x" id="mx" aria-label="Close">&times;</button><div id="mbody" class="wait">Loading chart…</div></div></div>
+<div class="scrim" id="scrim"><div class="modal" id="modal"><div class="mnav" id="mnav" style="display:none"></div><button class="x" id="mx" aria-label="Close">&times;</button><div id="mbody" class="wait">Loading chart…</div></div></div>
 <script>{% include "markets_analyze.js" %}</script>
 <script>
 (function(){
@@ -246,6 +246,7 @@
       else h+='<div><b>Base</b><span class="st">no buy point yet &mdash; '+(d.from_hi52!=null?Math.round(-d.from_hi52)+'% off the 52-week high':'no base')+'</span></div>';
       h+='<div><b>RS rank</b>'+esc(d.rs_rank==null?'–':d.rs_rank)+'</div><div><b>Volume vs 50-day</b>'+(d.vol_ratio==null?'–':Number(d.vol_ratio).toFixed(1)+'x')+'</div><div><b>52-week high</b>'+f2(d.hi52)+' ('+pc(d.from_hi52)+')</div><div><b>vs 50-day line</b>'+pc(d.vs_sma50)+'</div><div><b>vs 21-day line</b>'+pc(d.vs_ema21)+(d.ext_atr==null?'':' <span class="st">('+(d.ext_atr>0?'+':'')+Number(d.ext_atr).toFixed(1)+' ATR)</span>')+'</div>'+(d.ipo_sessions?'<div><b>New issue</b>'+d.ipo_sessions+' sessions</div>':'')+'</div>';
       body.className='';body.innerHTML=h;body.setAttribute('data-sym',d.sym);
+      if(NAV&&NAV.syms[NAV.i]!==d.sym){NAV=null;paintNav();}   // opened some other way (watchlist browse, quote box): no table arrows
       lastW=width();
       var sv=body.querySelector('svg.chart');if(sv&&window.BWXH){if(d.base&&d.base.buy_max)sv.setAttribute('data-buymax',d.base.buy_max);BWXH.attach(sv,frameOf(d,'d',lastW));}
       wireTabs(body,d);
@@ -282,7 +283,27 @@
       if(HOOK.quote)try{HOOK.quote(d);}catch(e){}
     }).catch(function(){});
   }
-  function hide(){scrim.classList.remove('on');if(HOOK.closed)try{HOOK.closed();}catch(e){}
+  // ‹ 3 of 100 › (Todd, Dec 18, 2026): a chart opened from a table steps through that table's tickers in page order,
+  // stopping at its first and last row. Arrows top right; Space = next, Shift+Space = back on a laptop.
+  var NAV=null,mnav=document.getElementById('mnav');
+  function navLabel(el){var L=el.closest('.list'),b=L&&L.firstElementChild;if(b&&b.tagName==='B')return b.textContent.trim();   // a sub-list's own title (Breakouts this week, Breaking now)
+    for(var up=0;el&&up<5;up++,el=el.parentElement){var p=el.previousElementSibling;
+      for(var n=0;p&&n<6;n++,p=p.previousElementSibling){if(/^H[2-4]$/.test(p.tagName))return p.textContent.trim();var h=p.querySelector&&p.querySelector('h2,h3,h4');if(h)return h.textContent.trim();}}
+    return '';}
+  function navFrom(a){var box=a.closest('table,ol,ul');if(!box)return null;var syms=[];
+    box.querySelectorAll('a.tk[data-sym]').forEach(function(x){var s=x.getAttribute('data-sym');if(s&&syms.indexOf(s)<0&&x.getClientRects().length)syms.push(s);});
+    var i=syms.indexOf(a.getAttribute('data-sym'));return syms.length>1&&i>=0?{syms:syms,i:i,label:navLabel(box)}:null;}
+  function paintNav(){if(!mnav)return;if(!NAV){mnav.innerHTML='';mnav.style.display='none';return;}
+    mnav.style.display='';mnav.innerHTML='<button type="button" class="np" aria-label="Previous ticker"'+(NAV.i?'':' disabled')+'>&lsaquo;</button><span class="nc">'+(NAV.i+1)+' of '+NAV.syms.length+(NAV.label?' <span class="nl">&middot; '+esc(NAV.label)+'</span>':'')+'</span><button type="button" class="nn" aria-label="Next ticker"'+(NAV.i<NAV.syms.length-1?'':' disabled')+'>&rsaquo;</button>';}
+  function navGo(k){if(!NAV)return;var j=NAV.i+k;if(j<0||j>=NAV.syms.length)return;NAV.i=j;var s=NAV.syms[j];
+    history.replaceState(null,'','#chart='+s);paintNav();show(s);
+    var nx=NAV.syms[j+k];if(nx)fetch(MBASE+'series/'+encodeURIComponent(nx)+'.json',{cache:'no-cache'}).catch(function(){});}
+  if(mnav)mnav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;b.blur();navGo(b.classList.contains('nn')?1:-1);});
+  document.addEventListener('keydown',function(e){
+    if(!NAV||!scrim.classList.contains('on')||(e.key!==' '&&e.code!=='Space')||e.altKey||e.ctrlKey||e.metaKey)return;
+    var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+    e.preventDefault();navGo(e.shiftKey?-1:1);},true);
+  function hide(){NAV=null;paintNav();scrim.classList.remove('on');if(HOOK.closed)try{HOOK.closed();}catch(e){}
     if(/^#(chart|quote|list)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);}
   // Watchlist / Alerts (markets_watch.html) work through this: open a symbol, see the body, hear about renders.
   var HOOK={};
@@ -291,7 +312,7 @@
   if(qb)qb.addEventListener('submit',function(e){e.preventDefault();var inp=document.getElementById('qsym');
     var s=(inp.value||'').trim().toUpperCase().replace(/^\$/,'').replace(/^([A-Z]+)[.\/]([A-Z])$/,'$1-$2');
     if(!/^[A-Z0-9.\-^=]{1,12}$/.test(s))return;inp.blur();history.replaceState(null,'','#quote='+s);fresh(s);});
-  document.addEventListener('click',function(e){var a=e.target.closest('a.tk');if(a){e.preventDefault();history.replaceState(null,'','#chart='+a.getAttribute('data-sym'));show(a.getAttribute('data-sym'));}});
+  document.addEventListener('click',function(e){var a=e.target.closest('a.tk');if(a){e.preventDefault();NAV=navFrom(a);paintNav();history.replaceState(null,'','#chart='+a.getAttribute('data-sym'));show(a.getAttribute('data-sym'));}});
   document.getElementById('mx').addEventListener('click',hide);
   scrim.addEventListener('click',function(e){if(e.target===scrim)hide();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});

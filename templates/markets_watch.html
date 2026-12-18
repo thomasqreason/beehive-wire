@@ -85,15 +85,22 @@
   function redrawMenu(){if(!MENU||!CUR)return;var box=document.createElement('div');box.innerHTML=menuHtml(CUR.d.sym);var m=box.firstChild;MENU.parentNode.replaceChild(m,MENU);MENU=m;wireMenu();}
   function wireMenu(){
     MENU.addEventListener('click',function(e){e.stopPropagation();var b=e.target.closest('button');if(!b||b.disabled)return;var sym=CUR.d.sym,i=+b.getAttribute('data-i');
-      if(b.classList.contains('wlt')){var l=WL.lists[i],k=l.syms.indexOf(sym);if(k>=0)l.syms.splice(k,1);else if(l.syms.length<MAX)l.syms.push(sym);saveWL();redrawMenu();}
+      if(b.classList.contains('wlt')){var l=WL.lists[i],k=l.syms.indexOf(sym),msg;if(k>=0){l.syms.splice(k,1);msg='Removed '+esc(sym)+' from '+esc(l.name);}else if(l.syms.length<MAX){l.syms.push(sym);msg='&#10003; Added '+esc(sym)+' to '+esc(l.name);}
+        closeMenu();saveWL();if(msg)toast(msg);}
       else if(b.classList.contains('wlo')){var L=WL.lists[i];closeMenu();if(L.syms.length)listMode(L.name,Math.max(0,L.syms.indexOf(sym)));}
       else if(b.classList.contains('wln')){NEWING=true;redrawMenu();var inp=MENU.querySelector('.wlname');if(inp)inp.focus();}});
     var inp=MENU.querySelector('.wlname');
     if(inp)inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDefault();var name=inp.value.trim().slice(0,30);
       if(!name)return;var ex=WL.lists.filter(function(l){return l.name.toLowerCase()===name.toLowerCase();})[0];
-      if(ex){if(ex.syms.indexOf(CUR.d.sym)<0&&ex.syms.length<MAX)ex.syms.push(CUR.d.sym);}else WL.lists.push({name:name,syms:[CUR.d.sym]});
-      NEWING=false;saveWL();redrawMenu();});
+      var sym=CUR.d.sym,lname=ex?ex.name:name;
+      if(ex){if(ex.syms.indexOf(sym)<0&&ex.syms.length<MAX)ex.syms.push(sym);}else WL.lists.push({name:name,syms:[sym]});
+      closeMenu();saveWL();toast('&#10003; Added '+esc(sym)+' to '+esc(lname));});
   }
+  // a one-line confirmation under the tabs row after an add / remove (Dec 18, 2026: the ✓ in the menu was too quiet)
+  var tT=null;
+  function toast(html){if(!CUR)return;var old=CUR.wrap.querySelector('.wltoast');if(old)old.parentNode.removeChild(old);
+    var t=document.createElement('div');t.className='wltoast';t.setAttribute('role','status');t.innerHTML=html;CUR.wrap.appendChild(t);
+    clearTimeout(tT);tT=setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t);},2500);}
   document.addEventListener('click',function(e){if(MENU&&!MENU.contains(e.target)&&!(CUR&&CUR.wb.contains(e.target)))closeMenu();});
 
   // ── Alerts panel: this symbol's rules, quick picks from the chart's own numbers, a custom price
