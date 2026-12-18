@@ -11137,5 +11137,52 @@
 "day": 55,
 "pass": 6,
 "no": "55.6"
+},
+{
+"kind": "movers",
+"date": "2026-12-18",
+"at": "2026-12-18T18:26:08+00:00",
+"href": "movers/2026-12-18-1126.html",
+"syms": [
+"CCL",
+"DRI",
+"FFIV",
+"LNG",
+"FTNT",
+"AAPL"
+],
+"heads": [
+"CCL +7.1% on 2.8x volume, nearing buy point",
+"DRI +6.2% on 2.6x volume, new 52-week high",
+"FFIV +4.5% on 1.8x volume, breakout past buy point, already extended",
+"LNG +1.6% on 1.7x volume, bounce off 50-day line",
+"FTNT +5.4% on 1.5x volume, breakout past buy point"
+],
+"extra": "5 qualifiers",
+"live": true,
+"day": 55,
+"pass": 7,
+"no": "55.7"
+},
+{
+"kind": "midday",
+"date": "2026-12-18",
+"at": "2026-12-18T18:29:37+00:00",
+"href": "2026-12-18.html#pass-midday",
+"syms": [
+"ACCV",
+"FTNT",
+"DUOL"
+],
+"heads": [
+"Accelevation Climbs Nearly 5% A Day After Its Move, Below October High",
+"Fortinet Jumps 5% As Wells Fargo, BofA Upbeat On Cybersecurity In 2027",
+"Duolingo Rises 5% As It Phases Out Its Most Expensive Subscription"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 55,
+"pass": 8,
+"no": "55.8"
 }
 ]
