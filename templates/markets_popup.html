@@ -303,6 +303,17 @@
     if(!NAV||!scrim.classList.contains('on')||(e.key!==' '&&e.code!=='Space')||e.altKey||e.ctrlKey||e.metaKey)return;
     var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
     e.preventDefault();navGo(e.shiftKey?-1:1);},true);
+  // Phone (Todd, Dec 18, 2026): thumb swipe left = next, right = back, through the same table; stops at the ends.
+  // A quick flick anywhere counts, the chart included; press-hold-drag on the chart stays the crosshair.
+  var mdl=document.getElementById('modal'),nsw=null;
+  if(mdl){
+    mdl.addEventListener('touchstart',function(e){nsw=null;if(!NAV||e.touches.length!==1)return;var el=e.target;
+      if(el.closest&&el.closest('.tabsw,.wlmenu,.alpanel,input,textarea,.tblwrap,.mnav'))return;
+      var t=e.touches[0];nsw={x:t.clientX,y:t.clientY,t:Date.now(),chart:!!(el.closest&&el.closest('svg.chart'))};},{passive:true});
+    mdl.addEventListener('touchend',function(e){var s=nsw;nsw=null;if(!s||!NAV||!e.changedTouches.length)return;var t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
+      if(s.chart&&Date.now()-s.t>280)return;
+      if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy)*1.5)navGo(dx<0?1:-1);},{passive:true});
+  }
   function hide(){NAV=null;paintNav();scrim.classList.remove('on');if(HOOK.closed)try{HOOK.closed();}catch(e){}
     if(/^#(chart|quote|list)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);}
   // Watchlist / Alerts (markets_watch.html) work through this: open a symbol, see the body, hear about renders.
