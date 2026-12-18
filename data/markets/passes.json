@@ -10985,5 +10985,50 @@
 "day": 55,
 "pass": 2,
 "no": "55.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-18",
+"at": "2026-12-18T14:51:49+00:00",
+"href": "movers/2026-12-18-0751.html",
+"syms": [
+"DRI",
+"CCL",
+"DUOL",
+"FTNT",
+"MSI",
+"IRM",
+"CSCO",
+"PANW",
+"V",
+"CRWD",
+"TRGP",
+"MA",
+"RBRK",
+"PLTR",
+"DG",
+"LYV",
+"IBM",
+"MMM",
+"TGT",
+"RCL"
+],
+"heads": [
+"DRI +4.1% on 8.9x volume, still in buy range after breakout",
+"CCL +4.1% on 7.1x volume, nearing buy point",
+"DUOL +3.9% on 4.1x volume, breakout past buy point",
+"FTNT +5.7% on 3.8x volume, breakout past buy point",
+"MSI +1.0% on 3.7x volume, extended",
+"IRM +1.9% on 3.2x volume, nearing buy point",
+"CSCO +3.5% on 3.2x volume, breakout past buy point, already extended",
+"PANW +5.9% on 3.2x volume, new 52-week high",
+"V +1.1% on 3.2x volume, bounce off 50-day line",
+"CRWD +5.1% on 3.1x volume, slips back below buy point"
+],
+"extra": "20 qualifiers",
+"live": true,
+"day": 55,
+"pass": 3,
+"no": "55.3"
 }
 ]
