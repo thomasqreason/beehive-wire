@@ -11096,5 +11096,46 @@
 "day": 55,
 "pass": 5,
 "no": "55.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-18",
+"at": "2026-12-18T17:23:16+00:00",
+"href": "movers/2026-12-18-1023.html",
+"syms": [
+"CCL",
+"DRI",
+"FFIV",
+"FTNT",
+"DUOL",
+"LNG",
+"PLTR",
+"CSCO",
+"NCLH",
+"PANW",
+"GL",
+"AAPL",
+"BALL",
+"SYY",
+"PL",
+"BSP"
+],
+"heads": [
+"CCL +6.8% on 3.4x volume, nearing buy point",
+"DRI +7.3% on 3.2x volume, new 52-week high",
+"FFIV +6.6% on 2.2x volume, breakout past buy point, already extended",
+"FTNT +6.7% on 1.9x volume, breakout past buy point",
+"DUOL +4.8% on 1.6x volume, breakout past buy point",
+"LNG +2.0% on 1.6x volume, bounce off 50-day line",
+"PLTR +5.1% on 1.6x volume, breakout past buy point, already extended",
+"CSCO +5.6% on 1.6x volume, breakout past buy point, already extended",
+"NCLH +6.3% on 1.6x volume, nearing buy point",
+"PANW +5.5% on 1.5x volume, new 52-week high"
+],
+"extra": "10 qualifiers",
+"live": true,
+"day": 55,
+"pass": 6,
+"no": "55.6"
 }
 ]
