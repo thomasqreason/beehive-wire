@@ -11184,5 +11184,75 @@
 "day": 55,
 "pass": 8,
 "no": "55.8"
+},
+{
+"kind": "movers",
+"date": "2026-12-18",
+"at": "2026-12-18T23:17:05+00:00",
+"href": "movers/2026-12-18-1617.html",
+"syms": [
+"BRK-B",
+"CCL",
+"ACN",
+"LYNX",
+"DRI",
+"CSCO",
+"TXN",
+"ROP",
+"FTNT",
+"IBM",
+"MAR",
+"FTV",
+"RL",
+"FFIV",
+"DD",
+"PG",
+"ADP",
+"TYL",
+"GEN",
+"MA"
+],
+"heads": [
+"BRK-B +1.7% on 5.1x volume, bounce off 50-day line",
+"CCL +6.5% on 4.3x volume, nearing buy point",
+"ACN +3.8% on 4.0x volume, no base",
+"LYNX +2.2% on 3.8x volume, in base",
+"DRI +6.0% on 3.6x volume, new 52-week high",
+"CSCO +4.6% on 3.6x volume, breakout past buy point, already extended",
+"TXN +3.1% on 3.5x volume, in base",
+"ROP +2.2% on 3.4x volume, bounce off 50-day line",
+"FTNT +5.8% on 3.3x volume, breakout past buy point",
+"IBM +2.1% on 3.2x volume, nearing buy point"
+],
+"extra": "20 qualifiers",
+"live": false,
+"day": 55,
+"pass": 9,
+"no": "55.9"
+},
+{
+"kind": "edition",
+"date": "2026-12-18",
+"at": "2026-12-18T23:23:27+00:00",
+"href": "2026-12-18.html",
+"syms": [
+"FTNT",
+"BSP",
+"TLN",
+"ZETA"
+],
+"heads": [
+"Fortinet Jumps 5.8% As The Cybersecurity Rally Broadens",
+"Bending Spoons Jumps 8.9% As Report Says Cost Cuts Aren't Killing Growth",
+"Talen Energy Climbs 5% Amid Questions On Faster Nuclear Sales To AWS",
+"Zeta Global Sets New High After $400 Million Buyback Plan",
+"Company of the Day: Visa Rises After Earnings Beat As Its Network Keeps Growing",
+"The Lesson: IPO Bases: Why New Issues Can Go From Short Bases, And Why They Fail"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 55,
+"pass": 10,
+"no": "55.10"
 }
 ]
