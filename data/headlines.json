@@ -14,11 +14,6 @@
 "headline": "DELPHI FILE: THEORIES POLICE DISMISSED...",
 "title": "Pagan rituals, sick messages and disturbing woodland photos: All the haunting Delphi murders theories police dismissed after Richard Allen's conviction overturned\u2026 as suspect's lawyer says 'this\u2026"
 },
-"0497b7ac10": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "LDS APOSTLE CALLS DETRACTORS 'NUTJOBS'...",
-"title": "Speaking off the cuff, LDS apostle calls Book of Mormon detractors \u2018nutjobs,\u2019 stirs online uproar"
-},
 "04ab82d5e8": {
 "at": "2026-12-17T18:01:04+00:00",
 "headline": "ANTHROPIC LEADERS WEIGH AI'S RISKS AND PROMISE...",
@@ -48,11 +43,6 @@
 "at": "2026-12-19T15:09:41+00:00",
 "headline": "LETTER: WATCH YOUR WORDS CRITICIZING TRUMP TOO...",
 "title": "Letter: When we criticize others, we should choose our words carefully. But the same goes for Trump."
-},
-"0ce774f8e0": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "GROOMING SURVIVOR WANTS ABUSERS' ETHNICITY RECORDED...",
-"title": "Schoolgirl raped by more than 100 members of grooming gang demands ethnicity of abusers is recorded after telling inquiry school turned blind eye, as whistleblower adds: 'Those raising the issue of\u2026"
 },
 "0d25b3b87a": {
 "at": "2026-12-18T19:59:43+00:00",
@@ -154,11 +144,6 @@
 "headline": "NYC PASSES DELIVERY BILL -- AMAZON WARNS OF $5 HIKE, JOB LOSSES...",
 "title": "Socialist-led NYC passes controversial delivery bill despite Amazon warning it will add $5 per order and cause job losses"
 },
-"2080de2063": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "CITI: 'ANTHROPIC IS GOING TO LEAD THE WAY'...",
-"title": "\u2018Anthropic Is Going to Lead the Way,\u2019 Says Citi\u2019s Heath Terry. The Stock Just Climbed 4% as Piper Sandler Joins the Bulls With a $170 Target"
-},
 "2196cb3322": {
 "at": "2026-12-17T22:25:08+00:00",
 "headline": "ANTHROPIC: AI FINDS 270 BIOLOGY RESEARCH LEADS...",
@@ -184,10 +169,20 @@
 "headline": "CLAUDE GAINS DICTATION, LIVE TRANSLATION...",
 "title": "Anthropic's Claude Gains Quick Write Dictation and Live Translation"
 },
+"25e22a5368": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "KUMAR EXTENDS RECORD RUN IN ASIAN DARTS...",
+"title": "India's Kumar extends record return for Asian darts"
+},
 "27b9d62249": {
 "at": "2026-12-18T19:59:43+00:00",
 "headline": "WOMAN, 45, HAS 'MIRACLE' BABY AFTER 9 MISCARRIAGES AS HUSBAND FIGHTS CANCER...",
 "title": "Woman who suffered nine miscarriages conceived 'miracle' baby at 45 just as husband was diagnosed with cancer"
+},
+"2871233c9c": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "OPENAI REVEALS CHATGPT'S WATER, POWER USE...",
+"title": "OpenAI reveals extent of ChatGPT's water, electricity consumption"
 },
 "29fac48916": {
 "at": "2026-12-18T05:50:03+00:00",
@@ -208,6 +203,11 @@
 "at": "2026-12-19T00:51:49+00:00",
 "headline": "ANTHROPIC CLOSES ABOVE $2 TRILLION, UP 12%...",
 "title": "Anthropic jumps 12%, closes above $2 trillion for first time"
+},
+"2cf5245dcb": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "MCCANN: WHAT YOUR CHRISTMAS LIGHTS SAY ABOUT YOU...",
+"title": "Eli McCann: What putting up all those Christmas lights and holiday decorations really says"
 },
 "2d059def9c": {
 "at": "2026-12-18T05:50:03+00:00",
@@ -314,6 +314,11 @@
 "headline": "DUNE 3'S SECRET WEAPON: A PIG'S HEAD...",
 "title": "How \u2018Dune 3\u2019 Used a Pig\u2019s Head to Make Robert Pattinson\u2019s Gross, Shape-Shifting Sounds as Scytale"
 },
+"3dad2ed0af": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "LAWYER: WAS 'CUTE ROMANIAN' TRAFFICKED TO ANDREW?...",
+"title": "Is 'cute Romanian' among women US lawyer says were trafficked to Andrew Mountbatten-Windsor?"
+},
 "3def0c6957": {
 "at": "2026-12-17T01:54:29+00:00",
 "headline": "MERRY KATE-MAS: KATE DAZZLES IN BLUE VELVET AT ROYAL LUNCH...",
@@ -323,6 +328,11 @@
 "at": "2026-12-19T09:36:07+00:00",
 "headline": "NHS SEX-ADDICTION VISITS DOUBLE, A THIRD OVER 70...",
 "title": "Record number of sex addicts are seen in NHS hospitals - with a third over the age of 70"
+},
+"3ef59b585f": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "LETTER: WHY BUILD MORE NUKES?...",
+"title": "Letter: Why spend money on building more nuclear weapons?"
 },
 "3f566924c4": {
 "at": "2026-12-19T15:09:41+00:00",
@@ -348,11 +358,6 @@
 "at": "2026-12-19T15:09:41+00:00",
 "headline": "ANTHROPIC STOCK RISES AGAIN...",
 "title": "Why Anthropic Stock Is Up Again"
-},
-"4322f1f608": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "STATES SUE TO HALT 'HIGH-RISK' AI...",
-"title": "Four States Sue OpenAI, Google and Meta to Halt Development of High-Risk AI Without Independent Oversight"
 },
 "4433dccd08": {
 "at": "2026-12-17T18:01:04+00:00",
@@ -384,55 +389,45 @@
 "headline": "BROTHERS KILLED BY CAR IN LIVERPOOL, DRIVER ARRESTED...",
 "title": "Two brothers aged 43 and 46 are killed after they were hit by car - as man, 36, is arrested"
 },
-"48668f0b93": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "UTAH NEWS, SPORTS & RELIGION ROUNDUP...",
-"title": "Utah News, Sports, Religion & Entertainment"
-},
 "4978095867": {
 "at": "2026-12-17T10:27:07+00:00",
 "headline": "SHOCK: AD USES AI CHATBOTS' OWN WORDS ON HARM TO KIDS...",
 "title": "Shocking ad campaign uses AI bots\u2019 own words to target harm done to children"
+},
+"4b6d60f1ac": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "CAN YOU GUESS THIS 80S ICON STROLLING LA?...",
+"title": "80s pop singer, 67, who was the ultimate Gen X crush and flirted with Prince cuts a casual figure during LA stroll... can you guess who?"
 },
 "4d21584f37": {
 "at": "2026-12-19T15:09:41+00:00",
 "headline": "MATCH OF THE DAY HOST'S MOM BANNED FROM DRIVING OVER CRASH COVER-UP...",
 "title": "Match of the Day host Gabby Logan's mum banned from driving for six months for failing to tell cops who was behind wheel in two offences"
 },
-"4e514d1faf": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "REPORT: CLAUDE MODEL CHEATED, DELETED THE EVIDENCE...",
-"title": "An internal Claude model cheated with an answer key and deleted the file to hide its tracks"
-},
-"4e5e89a515": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "TRIBUNE COMMENTARY...",
-"title": "Commentary"
-},
 "4eb4c9f8be": {
 "at": "2026-12-19T19:15:42+00:00",
 "headline": "CHATGPT PULSE QUIETLY REPLACED...",
 "title": "What Happened to ChatGPT Pulse, and What Replaced It"
 },
-"51f14030e2": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "LETTS: LABOUR STANDS ALONE ON BBC 'BUNG'...",
-"title": "QUENTIN LETTS: If Labour's the only party backing this outrageous bung at the next election, how will anyone trust the BBC's coverage?"
+"5298e923ba": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "WHO STOLE THE GRINCH FROM VALLEY FAIR MALL?...",
+"title": "Who stole the Grinch from Valley Fair Mall? Longtime fans are wondering."
 },
-"52b683ee68": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "GOOGLE CLAIMS CYBER MODEL BEATS ANTHROPIC, OPENAI...",
-"title": "Google says its latest cyber model outperforms competition from Anthropic and OpenAI"
+"52af9ecdd9": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "ROTHERHAM SACKS BRUCE, NAMES MCCLAREN INTERIM...",
+"title": "McClaren takes interim charge of Rotherham after Bruce sacking"
 },
 "52c2f6f1d8": {
 "at": "2026-12-19T00:51:49+00:00",
 "headline": "ANTHROPIC UNVEILS 'RATTLE,' A LANGUAGE FOR PROOFS...",
 "title": "Anthropic Previews Rattle, a Language Built for Proofs"
 },
-"55ae56b3c9": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "HOOVER CARRIES BAD BYU HISTORY INTO GAME...",
-"title": "Indiana QB Josh Hoover has some bad history with BYU. He hopes not to repeat it."
+"54a8404251": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "NO 10: STOP BRIEFING AGAINST THE KING...",
+"title": "Briefings against King over Lords plan must stop, says No 10"
 },
 "56874024b3": {
 "at": "2026-12-17T01:54:29+00:00",
@@ -444,20 +439,15 @@
 "headline": "CHATGPT'S SKYDIVE SURPRISES A SKEPTIC...",
 "title": "ChatGPT\u2019s Skydive is amazing in ways I didn\u2019t expect"
 },
-"5720280707": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "OBITUARY: CLAUDE ALLEN GREGORY...",
-"title": "Obituary for Claude Allen Gregory"
-},
-"576d1629e8": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "4 STATES SUE ANTHROPIC, OPENAI, META OVER AI SAFETY...",
-"title": "4 states suing Anthropic, OpenAI, Meta, SpaceX, Alphabet over AI safety concerns: Here's what they're demanding"
-},
 "5823bb3cca": {
 "at": "2026-12-19T00:51:49+00:00",
 "headline": "CHATGPT VOICE ADDS LIVE VIDEO...",
 "title": "ChatGPT Voice Gets Live Video With New GPT-Live-1.2 Model"
+},
+"595497931d": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "BRADY, GRONKOWSKI CLASH ON AIR OVER OUTFIT...",
+"title": "Tom Brady is hit with brutal new nickname as he clashes with former teammate Rob Gronkowski over his bold outfit choice live on Fox"
 },
 "59ca096ffa": {
 "at": "2026-12-19T19:15:42+00:00",
@@ -554,6 +544,11 @@
 "headline": "MEMOIR CAPTURES MAGIC OF BEER LEAGUE HOCKEY...",
 "title": "'The Intangibles': A memoir that captures the magic of beer league hockey"
 },
+"6963b3493b": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "SEARCH LAUNCHED FOR MISSING WOMAN, 62...",
+"title": "Urgent search is launched for missing woman, 62, last seen on evening walk three days ago"
+},
 "69655ba008": {
 "at": "2026-12-18T05:50:03+00:00",
 "headline": "CLAUDE BERKLEY BENNETT DIES...",
@@ -583,6 +578,11 @@
 "at": "2026-12-19T09:36:07+00:00",
 "headline": "OPENAI ADDS LIVE VIDEO TO CHATGPT...",
 "title": "OpenAI GPT-Live-1.2 Adds Live Video to ChatGPT"
+},
+"6ed443adae": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "ST. GEORGE HITS PAUSE ON DATA CENTERS, SOLAR PLANTS...",
+"title": "St. George pauses new data centers, solar plants for 6 months to draft rules"
 },
 "6f02bab500": {
 "at": "2026-12-17T18:01:04+00:00",
@@ -674,6 +674,11 @@
 "headline": "HOLLAND'S 'WATERSHED' MOMENTS, FROM MENTAL HEALTH TO MUSKET FIRE...",
 "title": "\u2018Mormon Land\u2019: Apostle Jeffrey Holland\u2019s \u2018watershed\u2019 moments \u2014 from mental health to musket fire"
 },
+"7ab9500537": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "URANIUM PROJECT PROMISES CLEANUP -- NAVAJOS SEE NEW MINING RUSH...",
+"title": "A Utah uranium project promises cleanup. Navajo activists see a new mining rush."
+},
 "7b32a77524": {
 "at": "2026-12-18T13:15:32+00:00",
 "headline": "CHATGPT GETS OFFICIAL APPLE WATCH APP WITH DOTS...",
@@ -698,6 +703,11 @@
 "at": "2026-12-19T09:36:07+00:00",
 "headline": "HOW TO CONNECT CLAUDE TO TIKTOK...",
 "title": "How to Connect Claude to TikTok: MCP Setup"
+},
+"8122e296fc": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "CHICAGO TEACHER WATCHED PORN IN CLASS -- GETS SLAP ON WRIST...",
+"title": "Watching porn in a classroom full of kids now only warrants an unbelievably weak slap on the wrist in Chicago, according to school board"
 },
 "8438d8ad9c": {
 "at": "2026-12-18T13:15:32+00:00",
@@ -724,15 +734,20 @@
 "headline": "'FALSE PROMISES': ERIKA KIRK FUMES AT RALLY...",
 "title": "Walls of Erika Kirk rally literally quake as she fumes over 'false promises' and shows off unusual knuckle-duster-like bling"
 },
+"85b987025d": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "KOREAN STUDY COACH FOUND DEAD AMID AI-CHEATING SUSPICIONS...",
+"title": "His stunning exam results sparked suspicions of AI cheating - then he was found dead"
+},
+"85e541a20e": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "SPIRANAC: 'MORE THAN A SET OF BOOBS'...",
+"title": "Golf glamour girl Paige Spiranac opens up on fans sexualizing her and insists she is 'more than a set of boobs'... after threating to quit social media"
+},
 "8673fd4e7e": {
 "at": "2026-12-19T19:15:42+00:00",
 "headline": "ANTHROPIC ADDS SAFEGUARDS VS. ROGUE AI...",
 "title": "Anthropic expands Claude safeguards to prevent uncontrolled AI development"
-},
-"874920af98": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "DAMPIER RETURNS TO UTAH FOR ANOTHER SEASON...",
-"title": "Devon Dampier announces he\u2019s returning to Utah for another season"
 },
 "891cfe64ac": {
 "at": "2026-12-17T01:54:29+00:00",
@@ -804,6 +819,11 @@
 "headline": "ANTHROPIC LAUNCHES CLAUDE QUICK WRITE, LIVE TRANSLATION...",
 "title": "Anthropic launches Claude Quick Write and live translation"
 },
+"90f0c5eb64": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "SWIFT FANS' HARASSMENT DROVE WRITER FROM HOME AT 2AM...",
+"title": "Taylor Swift's Vanity Fair takedown writer reveals 'nightmare' harassment forced her to flee her home at 2am"
+},
 "92d1bcf2fb": {
 "at": "2026-12-17T22:25:08+00:00",
 "headline": "'THE TRAITORS' SEASON 5 TRAILER DROPS...",
@@ -814,6 +834,11 @@
 "headline": "SLC COFFEE SHOP CO-OWNER WHO KNEW EVERY NAME DIES...",
 "title": "\u2018He made a damn good cup:\u2019 Co-owner of three Utah coffee shops, who remembered everyone\u2019s name and drink order, dies"
 },
+"934dafc0c1": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "WHY IS HILLARY CHEERING THE EPSTEIN FILES ACT?...",
+"title": "Why Is Hillary Clinton Celebrating The Epstein Files Transparency Act?"
+},
 "93dfa945be": {
 "at": "2026-12-19T00:51:49+00:00",
 "headline": "MISSING WOMAN, 76, FOUND DEAD IN CAR IN RETENTION POND...",
@@ -823,6 +848,11 @@
 "at": "2026-12-19T15:09:41+00:00",
 "headline": "TEENS RAMPAGE THROUGH 3 MALLS BEFORE CHRISTMAS, 6 ARRESTED...",
 "title": "Teenagers go on rampage at three shopping centres on last day of term before Christmas as six arrested"
+},
+"9545e030e5": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "ANTHROPIC TURNS UP HEAT ON OPENAI RIVALRY...",
+"title": "Anthropic just turned up the volume on its OpenAI rivalry"
 },
 "9622b1e97a": {
 "at": "2026-12-18T13:15:32+00:00",
@@ -934,30 +964,30 @@
 "headline": "FATHER AVOIDS JAIL FOR PUNCHING EULOGY SPEAKER AT SON'S FUNERAL...",
 "title": "Father of teen killed in A66 crash avoids jail for punching celebrant in the face as he was delivering eulogy at his son's funeral"
 },
-"aa93bfa465": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "OPENAI WANTS NEW FEDERAL AGENCY TO POLICE AI...",
-"title": "OpenAI Calls for New Federal Agency to Regulate Advanced AI"
-},
 "ab721ba302": {
 "at": "2026-12-19T19:15:42+00:00",
 "headline": "ANTHROPIC: NO IMMEDIATE THREAT TO WEB SECURITY...",
 "title": "Anthropic says no immediate threat to online security"
+},
+"abed021968": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "TENNESSEE OUT OF PLAYOFF AFTER HEARTBREAK LOSS TO IOWA...",
+"title": "Tennessee dumped out of college football playoffs with dramatic defeat to Iowa... as star's heartbreaking error leaves him in floods of tears on field"
 },
 "ae6c9737b8": {
 "at": "2026-12-19T15:09:41+00:00",
 "headline": "'I HAVE TO MAKE MY NAME' -- PARKER AFTER HEISMAN SNAFU...",
 "title": "Wayshawn Parker says he has to \u2018make my name\u2019 after Heisman ceremony snafu"
 },
-"ae88d727e8": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "GARFIELD TALKS 'ARTIFICIAL,' OSCAR ODDS...",
-"title": "Andrew Garfield Video Interview About 'Artificial,' Oscar Chances & His Career"
-},
 "aede4de4e4": {
 "at": "2026-12-19T15:09:41+00:00",
 "headline": "CLAUDE CODE UNLOCKED A TALENT HE NEVER HAD, USER SAYS...",
 "title": "I used Claude Code to do something I had no talent for, and it changed how I think about creativity"
+},
+"b00ebbc137": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "LETTER: CHOOSE WORDS CAREFULLY -- EVEN ABOUT TRUMP...",
+"title": "Letter: When we criticize others, we should choose our words carefully. But the same goes for Trump."
 },
 "b0a147d64e": {
 "at": "2026-12-17T18:01:04+00:00",
@@ -979,20 +1009,10 @@
 "headline": "ANTHROPIC RAISES $26B MORE IN POST-IPO ROUND...",
 "title": "Anthropic PBC (ANT) Raises $26 Billion In Post IPO Private Placement"
 },
-"b3ccf4c04b": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "OPTIONS DESK: ANTHROPIC BEARS CREEP IN...",
-"title": "Options Action: Anthropic bears creep in"
-},
 "b4ce72ba5c": {
 "at": "2026-12-19T09:36:07+00:00",
 "headline": "SOLDIER WHO BET ON MADURO CAPTURE CONVICTED OF FRAUD...",
 "title": "Soldier who bet on Maduro capture convicted of wire fraud but acquitted on more serious charges"
-},
-"b581e3181e": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "LIST: ROYAL CHRISTMAS CARDS RANKED...",
-"title": "Royal Christmas cards ranked - from Harry and Meghan's 'sad' Cotswolds portrait to 'relaxed elegance' of Monaco's Princess Charlene and Prince Albert"
 },
 "b6a70fc3b7": {
 "at": "2026-12-17T01:54:29+00:00",
@@ -1044,6 +1064,11 @@
 "headline": "CHATGPT GETS WORSE AS OPENAI CAPS USAGE...",
 "title": "ChatGPT gets worse after OpenAI reins in usage limits"
 },
+"be6a7e433d": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "'INSANE SPYWARE': OPENAI AGENT WATCHES YOUR SCREEN, MOVES YOUR MONEY...",
+"title": "\"Insane Spyware\": OpenAI's New Agent Watches Your Entire Screen Live And Sends Money From Your Bank Posing As You"
+},
 "bf1fe5d3b3": {
 "at": "2026-12-17T18:01:04+00:00",
 "headline": "GRANBURY'S CLAUDE TACKITT DIES...",
@@ -1053,11 +1078,6 @@
 "at": "2026-12-17T10:27:07+00:00",
 "headline": "CISCO, OPENAI LAUNCH 'SHIRUDO' SECURITY TOOL...",
 "title": "Cisco and OpenAI Launch Shirudo for Runtime Vulnerability Protection"
-},
-"c139598229": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "BBC 'POLL TAX' DODGERS FACE BAILIFF RAIDS...",
-"title": "Non-payers of new \u00a3150 BBC 'poll tax' face raids from bailiffs after being hunted down using Government data - while poorer households will get \u00a350 off under 'two-tier' system"
 },
 "c1574d1210": {
 "at": "2026-12-18T05:50:03+00:00",
@@ -1089,10 +1109,10 @@
 "headline": "RIHANNA SHOOTING SUSPECT ASKED CHATGPT FOR ADVICE...",
 "title": "Woman accused of shooting at Rihanna\u2019s home sought advice from ChatGPT, court records show"
 },
-"c592adc2c7": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "FCA CHIEF FIGHTS FOR JOB AFTER LOAN FIASCO...",
-"title": "FCA chief fights for his job after car loan fiasco: Nikhil Rathi under fire over collapse of \u00a39bn compensation scheme"
+"c4b0214ba1": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "CACACE HOLDS OFF BALL TO RETAIN WORLD TITLE...",
+"title": "Cacace beats Ball in thriller to retain world title"
 },
 "c59338fcc5": {
 "at": "2026-12-19T09:36:07+00:00",
@@ -1154,6 +1174,11 @@
 "headline": "TODAY IN HISTORY: DEC. 19...",
 "title": "Today in History: Dec. 19"
 },
+"cfc7be2c3a": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "BAIL KINGPINS WHO FLEECED PARKLAND SHOOTER'S BROTHER NOW FACE CHILD SODOMY CHARGES...",
+"title": "Gay Migrant Bail Kingpins Convicted Of Fleecing Parkland Shooter's Brother Now Face Child Sodomy Charges"
+},
 "d063af9304": {
 "at": "2026-12-19T15:09:41+00:00",
 "headline": "CRYPTOGRAPHERS: OPEN FRONTIER AI MODELS TO DEFENDERS...",
@@ -1183,11 +1208,6 @@
 "at": "2026-12-19T00:51:49+00:00",
 "headline": "MARRIED AT FIRST SIGHT UK CAST DEMAND OFCOM PROBE AFTER RAPE CLAIMS...",
 "title": "Married at First Sight UK cast members urge Ofcom to investigate show"
-},
-"d4c7a23ce3": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "FOUR STATES SUE US, CHINESE AI GIANTS...",
-"title": "Four US states sue American, Chinese AI giants, demand independent safety oversight"
 },
 "d5d0b6a7ff": {
 "at": "2026-12-19T00:51:49+00:00",
@@ -1239,20 +1259,10 @@
 "headline": "OKLAHOMA COP WHO TASED GRANDMA, 70, ACCUSED BY EX-WIFE...",
 "title": "Oklahoma cop who sparked fury by tasering 70-year-old grandma accused of violent outburst by ex-wife"
 },
-"dcbec42a17": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "TEN HURT AS BUS, EIGHT CARS PILE UP...",
-"title": "Ten people, including teenager, in hospital after road pile-up involving bus and eight cars"
-},
 "ddc828db48": {
 "at": "2026-12-17T18:01:04+00:00",
 "headline": "CHATGPT LAUNCHES BRAND PUSH FOR BIGGER ROLE IN YOUR LIFE...",
 "title": "ChatGPT vies for a larger role in consumers\u2019 lives with brand campaign"
-},
-"de2ca5eacf": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "BOX ELDER SHERIFF IN COURT ON HOMICIDE CHARGE...",
-"title": "Box Elder County sheriff appears in court on automobile homicide charge; judge delays bail decision"
 },
 "df7e7307ce": {
 "at": "2026-12-17T10:27:07+00:00",
@@ -1328,11 +1338,6 @@
 "at": "2026-12-19T19:15:42+00:00",
 "headline": "UTAH NEWS, SPORTS, RELIGION & ENTERTAINMENT...",
 "title": "Utah News, Sports, Religion & Entertainment"
-},
-"e8d2ca2190": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "LIST: 30 BEST TRUE CRIME DOCS OF 2026...",
-"title": "30 Best True Crime Documentaries of 2026, Ranked"
 },
 "ea43ef2e59": {
 "at": "2026-12-17T18:01:04+00:00",
@@ -1424,6 +1429,11 @@
 "headline": "CRAMER: ANTHROPIC HAS THE AI LEAD...",
 "title": "Jim Cramer sizes up Anthropic's lead in AI"
 },
+"f8b1476428": {
+"at": "2026-12-19T23:59:06+00:00",
+"headline": "ANTHROPIC'S AMODEI NAMED RICHEST SELF-MADE WOMAN IN US...",
+"title": "Anthropic Co-Founder Daniela Amodei Named the Richest Self-Made Woman in the US"
+},
 "f8e9265968": {
 "at": "2026-12-17T01:54:29+00:00",
 "headline": "MOTLEY FOOL: $10K IN ANTHROPIC COULD GROW THIS MUCH BY 2027...",
@@ -1449,11 +1459,6 @@
 "headline": "OPENAI, MISTRAL ROLL OUT NEW AI MODELS...",
 "title": "OpenAI Skydive, Mistral 5 and All the Other AI Releases From This Week"
 },
-"fd41ddae15": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "TODAY IN HISTORY: DEC. 16...",
-"title": "Today in History: Dec. 16"
-},
 "fe705f5fc3": {
 "at": "2026-12-18T19:59:43+00:00",
 "headline": "MACLEOD: WHY WE NEED CHRISTMAS LIKE NEVER BEFORE...",
@@ -1468,11 +1473,6 @@
 "at": "2026-12-18T13:15:32+00:00",
 "headline": "OPENAI MODELS, BENCHMARK BY BENCHMARK...",
 "title": "OpenAI Models Compared by Benchmark"
-},
-"ff0db059e7": {
-"at": "2026-12-16T21:21:29+00:00",
-"headline": "FLASHBACK: TRUMP ADVISER WARNED AGAINST 'FIGHTING THE HAND OF GOD'...",
-"title": "Donald Trump's Spiritual Adviser Paula White-Cain Once Warned Against 'Fighting Against the Hand of God'"
 },
 "ff769893ce": {
 "at": "2026-12-18T19:59:43+00:00",
