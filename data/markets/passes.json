@@ -11422,5 +11422,44 @@
 "day": 56,
 "pass": 5,
 "no": "56.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-21",
+"at": "2026-12-21T19:30:18+00:00",
+"href": "movers/2026-12-21-1230.html",
+"syms": [
+"LYNX",
+"ASTS"
+],
+"heads": [
+"LYNX +10.9% on 2.3x volume, breakout past buy point"
+],
+"extra": "1 qualifiers",
+"live": true,
+"day": 56,
+"pass": 6,
+"no": "56.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-21",
+"at": "2026-12-21T19:33:51+00:00",
+"href": "2026-12-21.html#pass-midday",
+"syms": [
+"LYNX",
+"DPC",
+"ADRX"
+],
+"heads": [
+"Lyntris Jumps 11% To New High In Its 87th Session Of Trading",
+"DPC Holdings Rises 5% But Sits A Third Below Its August High",
+"ADARx Pharmaceuticals Falls 4% As Last Week's Gain Slips Away"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 56,
+"pass": 7,
+"no": "56.7"
 }
 ]
