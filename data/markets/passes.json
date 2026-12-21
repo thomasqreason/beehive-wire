@@ -11322,5 +11322,46 @@
 "day": 56,
 "pass": 2,
 "no": "56.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-21",
+"at": "2026-12-21T14:51:17+00:00",
+"href": "movers/2026-12-21-0751.html",
+"syms": [
+"PLTR",
+"TEM",
+"SAIL",
+"RBRK",
+"META",
+"AVGO",
+"ASTS",
+"OKLO",
+"RKLB",
+"LEU",
+"LUNR",
+"VST",
+"PL",
+"GOOGL",
+"GOOG",
+"ORCL",
+"AVAV",
+"MSFT",
+"CEG",
+"NFLX"
+],
+"heads": [
+"PLTR +1.8% on 2.3x volume, breakout past buy point, already extended",
+"TEM +7.4% on 2.2x volume, big move on the day",
+"SAIL +3.4% on 2.0x volume, new 52-week high",
+"RBRK +3.0% on 1.9x volume, nearing buy point",
+"META +2.2% on 1.7x volume, in base",
+"AVGO +1.1% on 1.6x volume, breakout past buy point, already extended"
+],
+"extra": "6 qualifiers",
+"live": true,
+"day": 56,
+"pass": 3,
+"no": "56.3"
 }
 ]
