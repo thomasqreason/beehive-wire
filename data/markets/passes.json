@@ -11254,5 +11254,73 @@
 "day": 55,
 "pass": 10,
 "no": "55.10"
+},
+{
+"kind": "premarket",
+"date": "2026-12-21",
+"at": "2026-12-21T13:53:16+00:00",
+"href": "2026-12-21.html#premarket",
+"syms": [
+"OKLO",
+"VST",
+"LEU",
+"GOOG",
+"GOOGL",
+"ILMN",
+"ORCL",
+"TEM",
+"NOW",
+"OKTA",
+"RBRK",
+"CEG",
+"META",
+"CRM",
+"CRWV",
+"TLN",
+"ZS",
+"ALAB",
+"ANT",
+"QCOM"
+],
+"heads": [
+"OKLO +6.3% premarket, no base",
+"VST +5.3% premarket, no base",
+"LEU +3.8% premarket, no base",
+"GOOG +3.7% premarket, setting up",
+"GOOGL +3.7% premarket, setting up",
+"ILMN +3.5% premarket, no base",
+"ORCL +3.3% premarket, no base",
+"TEM +2.9% premarket, no base",
+"NOW +2.6% premarket, no base",
+"OKTA +2.3% premarket, setting up",
+"RBRK +2.3% premarket, setting up",
+"CEG +2.1% premarket, breakout"
+],
+"extra": "20 movers",
+"live": false,
+"day": 56,
+"pass": 1,
+"no": "56.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-21",
+"at": "2026-12-21T13:55:53+00:00",
+"href": "2026-12-21.html#pass-premarket",
+"syms": [
+"OKLO",
+"SMR",
+"VST"
+],
+"heads": [
+"Oklo Climbs 6.5% Premarket As Nuclear Stocks Rally Again",
+"NuScale Adds 6.1% Premarket After 15.7% Friday Surge In Nuclear Rally",
+"Vistra Jumps 5.3% Premarket On Amazon-Backed Nuclear Deal With X-Energy"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 56,
+"pass": 2,
+"no": "56.2"
 }
 ]
