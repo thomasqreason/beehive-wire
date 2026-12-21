@@ -11482,5 +11482,55 @@
 "day": 56,
 "pass": 8,
 "no": "56.8"
+},
+{
+"kind": "movers",
+"date": "2026-12-21",
+"at": "2026-12-21T23:17:55+00:00",
+"href": "movers/2026-12-21-1617.html",
+"syms": [
+"LYNX",
+"SHOP",
+"GM",
+"ASTS",
+"PL",
+"TPR",
+"RKLB",
+"VST"
+],
+"heads": [
+"LYNX +15.7% on 2.9x volume, breakout past buy point, already extended",
+"SHOP +4.8% on 1.9x volume, nearing buy point",
+"GM +7.4% on 1.6x volume, nearing buy point"
+],
+"extra": "3 qualifiers",
+"live": false,
+"day": 56,
+"pass": 9,
+"no": "56.9"
+},
+{
+"kind": "edition",
+"date": "2026-12-21",
+"at": "2026-12-21T23:23:58+00:00",
+"href": "2026-12-21.html",
+"syms": [
+"LYNX",
+"BSP",
+"FTNT",
+"MPWR"
+],
+"heads": [
+"Lyntris Jumps 15.7% To A New High Days After Drone Order",
+"Bending Spoons Slides 5.7% As Critics Question Its Deal-Driven Price",
+"Fortinet Rises 2.8% Near Its High As Cybersecurity Stocks Keep Running",
+"Monolithic Power Steadies After Its Run As Sales Climb 63.1%",
+"Company of the Day: Insmed Sits Near A $175 Cash Offer After Sanofi Deal News"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 56,
+"pass": 10,
+"no": "56.10"
 }
 ]
