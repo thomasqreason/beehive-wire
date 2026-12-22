@@ -11597,5 +11597,24 @@
 "day": 57,
 "pass": 2,
 "no": "57.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-22",
+"at": "2026-12-22T14:51:34+00:00",
+"href": "movers/2026-12-22-0751.html",
+"syms": [
+"HPQ",
+"GILD",
+"NVO"
+],
+"heads": [
+"HPQ +2.5% on 1.8x volume, nearing buy point"
+],
+"extra": "1 qualifiers",
+"live": true,
+"day": 57,
+"pass": 3,
+"no": "57.3"
 }
 ]
