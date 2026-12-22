@@ -11707,5 +11707,47 @@
 "day": 57,
 "pass": 8,
 "no": "57.8"
+},
+{
+"kind": "movers",
+"date": "2026-12-22",
+"at": "2026-12-22T23:05:26+00:00",
+"href": "movers/2026-12-22-1605.html",
+"syms": [
+"SHOP",
+"PAYX"
+],
+"heads": [
+"SHOP +1.4% on 2.0x volume, nearing buy point"
+],
+"extra": "1 qualifiers",
+"live": false,
+"day": 57,
+"pass": 9,
+"no": "57.9"
+},
+{
+"kind": "edition",
+"date": "2026-12-22",
+"at": "2026-12-22T23:11:27+00:00",
+"href": "2026-12-22.html",
+"syms": [
+"RBRK",
+"CLF",
+"TKO",
+"ADRX"
+],
+"heads": [
+"Rubrik Nears Its High As Wedbush Names It A Top Pick",
+"Cleveland-Cliffs Climbs 3.4% Days After Its Credit Facility Extension",
+"TKO Rises 1.7% Amid Formula One Takeover Talk And A Fund Stake",
+"ADARx Pharmaceuticals Falls 5.2% In Its 62nd Session Of Trading",
+"Company of the Day: Arm Drops 5.1% On A Day A Chip Export Bill Clears The House"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 57,
+"pass": 10,
+"no": "57.10"
 }
 ]
