@@ -11616,5 +11616,44 @@
 "day": 57,
 "pass": 3,
 "no": "57.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-22",
+"at": "2026-12-22T15:51:30+00:00",
+"href": "movers/2026-12-22-0851.html",
+"syms": [
+"PAYX",
+"GILD",
+"MSTR",
+"NVO"
+],
+"heads": [],
+"extra": "0 qualifiers",
+"live": true,
+"day": 57,
+"pass": 4,
+"no": "57.4"
+},
+{
+"kind": "open",
+"date": "2026-12-22",
+"at": "2026-12-22T15:55:40+00:00",
+"href": "2026-12-22.html#pass-open",
+"syms": [
+"LYNX",
+"ACCV",
+"ARM"
+],
+"heads": [
+"Lyntris Slips 3.6% Early As Defense Newcomer's Rally Pauses",
+"Accelevation Dips 4.1% Early; Revenue Up 65.9% In Latest Quarter",
+"Arm Slides 5.4% Early As Chip Designer Trades 58.8% Off High"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 57,
+"pass": 5,
+"no": "57.5"
 }
 ]
