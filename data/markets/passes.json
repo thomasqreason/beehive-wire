@@ -11655,5 +11655,39 @@
 "day": 57,
 "pass": 5,
 "no": "57.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-22",
+"at": "2026-12-22T19:31:39+00:00",
+"href": "movers/2026-12-22-1231.html",
+"syms": [],
+"heads": [],
+"extra": "0 qualifiers",
+"live": true,
+"day": 57,
+"pass": 6,
+"no": "57.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-22",
+"at": "2026-12-22T19:35:18+00:00",
+"href": "2026-12-22.html#pass-midday",
+"syms": [
+"ITG",
+"ANET",
+"TLN"
+],
+"heads": [
+"ITG Shares Slip 4% After Record Quarter Of 49% Revenue Growth",
+"Arista Networks Eases 2% Near High On AI Networking Demand",
+"Talen Energy Holds Steady After Quarter Of 63% Revenue Growth"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 57,
+"pass": 7,
+"no": "57.7"
 }
 ]
