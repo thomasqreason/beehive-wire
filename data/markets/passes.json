@@ -11532,5 +11532,70 @@
 "day": 56,
 "pass": 10,
 "no": "56.10"
+},
+{
+"kind": "premarket",
+"date": "2026-12-22",
+"at": "2026-12-22T13:53:29+00:00",
+"href": "2026-12-22.html#premarket",
+"syms": [
+"GILD",
+"OXY",
+"APA",
+"COP",
+"DVN",
+"KR",
+"XOM",
+"COHR",
+"ALAB",
+"CRDO",
+"SNDK",
+"LRCX",
+"LITE",
+"AMAT",
+"KLAC",
+"TER",
+"MRVL"
+],
+"heads": [
+"GILD +3.4% premarket, in buy range",
+"OXY +2.3% premarket, no base",
+"APA +2.2% premarket, no base",
+"COP +2.1% premarket, in base",
+"DVN +2.1% premarket, in base",
+"KR +2.1% premarket, setting up",
+"XOM +2.0% premarket, no base",
+"COHR -8.6% premarket, no base",
+"ALAB -8.5% premarket, no base",
+"CRDO -7.5% premarket, no base",
+"SNDK -7.5% premarket, no base",
+"LRCX -7.4% premarket, no base"
+],
+"extra": "17 movers",
+"live": false,
+"day": 57,
+"pass": 1,
+"no": "57.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-22",
+"at": "2026-12-22T13:55:51+00:00",
+"href": "2026-12-22.html#pass-premarket",
+"syms": [
+"ALAB",
+"CRDO",
+"LRCX"
+],
+"heads": [
+"Astera Labs Drops 8.8% Premarket As China Chip Export Crackdown Hits Futures",
+"Credo Slides 7.5% Premarket As Chip Export Curbs Hit The Group",
+"Lam Research Sinks 7.4% Premarket As House Passes Chip Export Bill"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 57,
+"pass": 2,
+"no": "57.2"
 }
 ]
