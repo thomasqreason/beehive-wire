@@ -11689,5 +11689,23 @@
 "day": 57,
 "pass": 7,
 "no": "57.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-22",
+"at": "2026-12-22T21:51:47+00:00",
+"href": "movers/2026-12-22-1451.html",
+"syms": [
+"SHOP",
+"PAYX"
+],
+"heads": [
+"SHOP +1.4% on 2.0x volume, nearing buy point"
+],
+"extra": "1 qualifiers",
+"live": false,
+"day": 57,
+"pass": 8,
+"no": "57.8"
 }
 ]
