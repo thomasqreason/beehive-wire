@@ -11909,5 +11909,18 @@
 "day": 58,
 "pass": 7,
 "no": "58.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-23",
+"at": "2026-12-23T21:27:08+00:00",
+"href": "movers/2026-12-23-1427.html",
+"syms": [],
+"heads": [],
+"extra": "0 qualifiers",
+"live": false,
+"day": 58,
+"pass": 8,
+"no": "58.8"
 }
 ]
