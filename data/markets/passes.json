@@ -11838,5 +11838,42 @@
 "day": 58,
 "pass": 3,
 "no": "58.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-23",
+"at": "2026-12-23T15:51:34+00:00",
+"href": "movers/2026-12-23-0851.html",
+"syms": [
+"MSTR",
+"SPCX"
+],
+"heads": [],
+"extra": "0 qualifiers",
+"live": true,
+"day": 58,
+"pass": 4,
+"no": "58.4"
+},
+{
+"kind": "open",
+"date": "2026-12-23",
+"at": "2026-12-23T15:55:27+00:00",
+"href": "2026-12-23.html#pass-open",
+"syms": [
+"RBRK",
+"CLF",
+"TKO"
+],
+"heads": [
+"Rubrik Hits New High As Wedbush Names It A Top 2027 Pick",
+"Cleveland-Cliffs Jumps 5% In Early Trade Days After Credit Facility Extension",
+"TKO Group Rises 2.6% Near Its High After Formula One Takeover Headlines"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 58,
+"pass": 5,
+"no": "58.5"
 }
 ]
