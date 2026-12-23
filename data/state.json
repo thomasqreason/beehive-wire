@@ -2,133 +2,101 @@
  "rationed": {
   "mormon_wives": "2026-12-14T18:30:00+00:00"
  },
- "updated": "2026-12-22T23:03:58+00:00",
+ "updated": "2026-12-23T11:02:54+00:00",
  "top": {
-  "id": "389c9d3140",
-  "url": "https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024?mod=mw_rss_topstories",
-  "title": "Nvidia and other chip stocks slide after the Match Act passes. China’s next move is the big question.",
-  "source": "MarketWatch",
-  "published": "2026-12-22T22:45:00+00:00",
+  "id": "0115debed5",
+  "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOWmIxRDNORGNSV0pwOWN5UVoyMy1lUlg2LTREQmhmTkwySklyWU15cFpOdFhvVWMya3VwQzh6bUdBVGxoc3piWTdPVzJnV2tmZ0lfa0dhcXVvQ0c0QlZMOE9KN1NNZHk0dkQyOHRzdzRmcmdrbl9ZMjc5bXpFSXE3cnJJVExJeVBUUHc?oc=5",
+  "title": "Clint Eastwood, tough guy titan of Hollywood, dies at 96",
+  "source": "The Salt Lake Tribune",
+  "published": "2026-12-23T03:06:06+00:00",
   "image": null,
-  "first_seen": "2026-12-22T23:03:58+00:00",
-  "topic": "investing",
-  "headline": "CHIP STOCKS SLIDE ON CHINA LAW...",
-  "urgent": false
+  "first_seen": "2026-12-23T11:02:54+00:00",
+  "topic": "utah_mormon",
+  "headline": "CLINT EASTWOOD DEAD AT 96...",
+  "urgent": true
  },
  "flash": [
   {
-   "id": "ffabfddc28",
-   "url": "https://www.dailymail.com/news/article-16388443/donald-trump-meeting-israel-gadi-eisenkot.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Trump accuses Netanyahu of trying to 'sabotage' Israel's new government as the man who ousted him makes first Mar-a-Lago pilgrimage",
-   "source": "Daily Mail",
-   "published": "2026-12-22T22:43:24+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/22/22/113239259-0-image-a-65_1797978660629.jpg",
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "weird",
-   "headline": "TRUMP ACCUSES NETANYAHU OF 'SABOTAGE'..."
+   "id": "5576dcb8de",
+   "url": "https://variety.com/2026/film/news/donald-trump-clint-eastwood-death-1236983393/",
+   "title": "Donald Trump Pays Tribute to Clint Eastwood By Resharing His Infamous Empty Chair Speech",
+   "source": "Variety",
+   "published": "2026-12-23T06:34:32+00:00",
+   "image": "https://variety.com/wp-content/uploads/2026/12/The-U.S.-Hosts-The-G20-Leaders-Summit-In-Doral-Florida-CinemaCon-2015-CinemaCon-And-Warner-Bros.-Pictures-Present-The-Legend-Of-Cinema-Luncheon-A-Salute-To-Clint-Eastwood-1000.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "TRUMP SHARES EASTWOOD'S 'EMPTY CHAIR' SPEECH..."
   },
   {
-   "id": "b5fe6d859c",
-   "url": "https://www.dailymail.com/sport/college-football/article-16389033/Memphis-college-football-star-Xavier-Miles-dies.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Memphis college football star Xavier Miles dies at 22 after suffering 'medical emergency' during practice",
-   "source": "Daily Mail US",
-   "published": "2026-12-22T22:40:42+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/22/18/113235625-0-image-a-32_1797962426466.jpg",
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "american_life",
-   "headline": "MEMPHIS LINEMAN, 22, DIES AFTER PRACTICE EMERGENCY..."
+   "id": "8063f6c120",
+   "url": "https://www.aljazeera.com/news/2026/12/23/israeli-attacks-kill-at-least-four-people-in-gaza?traffic_source=rss",
+   "title": "Israeli attacks kill at least four people in Gaza",
+   "source": "Al Jazeera",
+   "published": "2026-12-23T10:39:05+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "iran_mideast",
+   "headline": "ISRAEL KILLS 4 IN GAZA, HAMAS SLAMS 'PEACE BOARD'..."
   },
   {
-   "id": "e4ad6afda0",
-   "url": "https://www.dailymail.com/sport/nba/article-16389577/las-vegas-nba-team-nancy-bill-laurie.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Las Vegas gets its NBA team: League unanimously approves $13 BILLION deal with Walmart heiress Nancy Walton Laurie",
-   "source": "Daily Mail US",
-   "published": "2026-12-22T22:19:56+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/22/22/112967841-0-image-a-105_1797977813334.jpg",
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "american_life",
-   "headline": "NBA LANDS IN VEGAS -- $13B EXPANSION DEAL..."
+   "id": "96cb2a1f8e",
+   "url": "https://www.zerohedge.com/markets/britain-fought-hide-data-foreigners-behind-nearly-1-3-sex-assaults-women",
+   "title": "Britain Fought To Hide This Data... Foreigners Behind Nearly 1 In 3 Sex Assaults On Women",
+   "source": "ZeroHedge",
+   "published": "2026-12-23T10:45:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "economy",
+   "headline": "UK HID DATA: FOREIGNERS BEHIND 1-IN-3 SEX ASSAULTS..."
   }
  ],
  "items": [
   {
-   "id": "979043fd6f",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5NVjJWNDZjbUFuMVBxdGtTbmp5QThQamI1Mk5VWHVDOEJsUHNnOVh4RHNUUVJvcW5lQzlQWmEzTzJzTVpZODVjTjlkRXI0emRnR0NWTUdzMkdLVjVKSWZ6Zngtc0JmTGxwa21HTEJkNA?oc=5",
-   "title": "Trump’s midterms claim sparks fierce pushback",
-   "source": "Rolling Out",
-   "published": "2026-12-22T08:00:01+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "elections",
-   "headline": "TRUMP'S MIDTERMS CLAIM SPARKS FIERCE PUSHBACK...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "id": "2bc3c9b332",
+   "url": "https://deadline.com/2026/12/hollywood-reactions-clint-eastwood-dead-tributes-1237257090/",
+   "title": "Hollywood Mourns Clint Eastwood: Tributes From Steven Spielberg, Hilary Swank, Morgan Freeman, Arnold Schwarzenegger & More",
+   "source": "Deadline",
+   "published": "2026-12-23T02:50:33+00:00",
+   "image": "https://deadline.com/wp-content/uploads/2026/12/clint-eastwood.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "SPIELBERG, SCHWARZENEGGER LEAD TRIBUTES TO EASTWOOD..."
   },
   {
-   "id": "22e7ca4144",
-   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPa0VSVVgteDBUdWMzQ3pqMmFZR1BmSHBnTDY2NjA4ZVZGN1hzRmlPcm96T2lfZ2JsbEJUOERCQWhNVTRuemZmSlFoYU9nelVoMXc0T3VFZklCSU1UVFdpSllQX1lVMlJKVlZLMk44OEFZYXhQUEpJTTkxSUtVaFFYU190eGNWNG9GZXc?oc=5",
-   "title": "Joni Ernst says GOP 'got what they deserved' in Iowa midterms as farmers felt the squeeze",
-   "source": "KCCI",
-   "published": "2026-12-22T02:56:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "elections",
-   "headline": "ERNST: GOP 'GOT WHAT THEY DESERVED' AS IOWA FARMERS SQUEEZED...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "id": "2379c162ba",
+   "url": "https://www.dailymail.com/tvshowbiz/article-16390111/clint-eastwood-honest-opinon-hollywood-career-final-interview-death.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Clint Eastwood gave honest seven-word opinion on his 70-year Hollywood career in final interview before his death",
+   "source": "Daily Mail",
+   "published": "2026-12-23T10:40:42+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/23/04/113244039-0-image-a-99_1798000549981.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "HIS BLUNT LAST WORD ON HIS OWN CAREER...",
+   "under": "2bc3c9b332"
   },
   {
-   "id": "f76a8b25b3",
-   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOSlotSkVsNmRfSmxGN0tDeFZpcE0welNyYnlSYWVSRnRUSGlaaGlZMFJaaTBMWGJiYU54aDRRV3Y1RG1UR1c2UVZKWXVZSVpnbG41aFdSakxWZVk2SkNIbTZ2UmFDMXBtTkVIODhSYWVNVWFFdjFPdzhrZUIyQWtMMF9PV3VuYnFvcVNzTi1pemp2LWtYVVBCVUl2b0htU21tSzIwXzJmRG40bVJ4RjYyWVZVbmpIZzNLRXBGQlpzMnpucHpPV2tncjhNbjVzNFplVnlHSVFsNjBHTFNQWDdGeUVGMVZfODE0?oc=5",
-   "title": "Cornyn: MAGA Republicans' \"Contempt\" For \"Traditional Conservatives\" Cost GOP In Midterms",
-   "source": "RealClearPolitics",
-   "published": "2026-12-22T02:16:18+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "elections",
-   "headline": "CORNYN: MAGA 'CONTEMPT' FOR GOP MODERATES COST MIDTERMS...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening",
-   "video": true
-  },
-  {
-   "id": "41f04fff87",
-   "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxNMXk0bExhYjRHdlRyc1pWalFJUFl4WFJGcXg5VF9mNEhSVzlwNkUwSVZmN0xVTHlHVW1uRUVRQ285YzRhU3Q0MEt1QmZvNlN3bkFoNzFXbjl2S2wwbkUtcjFVQ3FqVlBhUmJubDlES3Q3ZFJvNlhxemNCLVhZSkpLSnNHazk2OGVlX0ZLdFR2WlBucmJnZnNOazlQY1RuVVNrcmVUelR6Ul9nUXppTm00ZU00OUVyNkphcGlsV3RhdHNpOWFQUEdnNDNOOExGdDRTeHQ2TmV3OGU2cTdqLVZzdjQ3VXpfNkdoT0RGWm51dGRuaEpPRUlfZzdHRHdTOEJRU1FsUWRQOWF0Skk1dlROSUV3?oc=5",
-   "title": "Trump says DNI submitted election fraud, foreign election interference report",
-   "source": "WATM",
-   "published": "2026-12-21T22:26:48+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "elections",
-   "headline": "TRUMP: DNI SUBMITTED ELECTION FRAUD, FOREIGN INTERFERENCE REPORT...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "294b9e6f08",
-   "url": "https://www.dailymail.com/news/us-politics/article-16387417/Trump-administration-sells-historic-Red-Cross-headquarters-presidents-library-foundation-25-million.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Trump administration sells historic Red Cross headquarters to president's library foundation for $25 million",
+   "id": "d947cec3e8",
+   "url": "https://www.dailymail.com/tvshowbiz/article-16389947/clint-eastwood-death-weeks-daughter-update-icon-good.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Clint Eastwood's daughter said her dad was 'doing good' just three WEEKS before his death at 96… after alarmed fans questioned his reclusive lifestyle",
    "source": "Daily Mail US",
-   "published": "2026-12-22T05:04:13+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/22/04/113224183-0-image-a-30_1797914253136.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "trump_watch",
-   "headline": "TRUMP ADMIN SELLS HISTORIC RED CROSS HQ TO HIS OWN LIBRARY FUND...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "published": "2026-12-23T08:38:45+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/23/02/113242829-0-image-a-48_1797993859489.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "DAUGHTER SAID HE WAS 'DOING GOOD' WEEKS BEFORE...",
+   "under": "2bc3c9b332"
   },
   {
-   "id": "0484cff375",
-   "url": "https://www.zerohedge.com/geopolitical/greenlands-leaders-had-plan-ready-if-trump-snatched-their-pm-maduro",
-   "title": "Greenland's Leaders Had A Plan Ready If Trump Snatched Their PM Like Maduro",
-   "source": "ZeroHedge",
-   "published": "2026-12-22T09:15:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "trump_watch",
-   "headline": "GREENLAND HAD ESCAPE PLAN IF TRUMP SNATCHED PM LIKE MADURO...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "id": "114538b5d9",
+   "url": "https://variety.com/2026/film/columns/clint-eastwood-dead-tribute-director-hollywood-demigods-1236983446/",
+   "title": "Clint Eastwood Was the Last of the Hollywood Demigods",
+   "source": "Variety",
+   "published": "2026-12-23T05:53:27+00:00",
+   "image": "https://variety.com/wp-content/uploads/2021/09/Clint-Eastwood-The-Good-The-Bad-and-The-Ugly.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "VARIETY: LAST OF THE HOLLYWOOD DEMIGODS...",
+   "under": "2bc3c9b332"
   },
   {
    "id": "0c7b2f5b0b",
@@ -139,7 +107,9 @@
    "image": "https://deadline.com/wp-content/uploads/2026/12/GettyImages-2296580632.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "trump_watch",
-   "headline": "TRUMP TAPS AGEN AS NEXT COMMS DIRECTOR..."
+   "headline": "TRUMP TAPS AGEN AS NEXT COMMS DIRECTOR...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "90fbb67bd2",
@@ -150,7 +120,33 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "trump_watch",
-   "headline": "CLAIM: 'PRACTICALLY EVERYTHING' ABOUT TRUMP'S WAR NARRATIVE IS WRONG..."
+   "headline": "CLAIM: 'PRACTICALLY EVERYTHING' ABOUT TRUMP'S WAR NARRATIVE IS WRONG...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "ffabfddc28",
+   "url": "https://www.dailymail.com/news/article-16388443/donald-trump-meeting-israel-gadi-eisenkot.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Trump accuses Netanyahu of trying to 'sabotage' Israel's new government as the man who ousted him makes first Mar-a-Lago pilgrimage",
+   "source": "Daily Mail",
+   "published": "2026-12-22T22:43:24+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/22/22/113239259-0-image-a-65_1797978660629.jpg",
+   "first_seen": "2026-12-22T23:03:58+00:00",
+   "topic": "weird",
+   "headline": "TRUMP ACCUSES NETANYAHU OF 'SABOTAGE'...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "fb3f12de3b",
+   "url": "https://www.bbc.co.uk/news/videos/cmd66qw0wdjdo?at_medium=RSS&at_campaign=rss",
+   "title": "Inside Trump's $25m deal to buy American Red Cross building",
+   "source": "BBC World",
+   "published": "2026-12-22T23:17:10+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/63f8/live/ef5f5f40-fe5b-11f1-83aa-1be806eb3ef7.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "trump_watch",
+   "headline": "TRUMP'S $25M DEAL FOR RED CROSS HQ DRAWS PUSHBACK..."
   },
   {
    "id": "5bfe5928e7",
@@ -161,7 +157,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "immigration",
-   "headline": "DHS: SOMALI REFUGEES MUST SELF-DEPORT BY FEB. 15 OR FACE ICE..."
+   "headline": "DHS: SOMALI REFUGEES MUST SELF-DEPORT BY FEB. 15 OR FACE ICE...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "0ccf73bc18",
@@ -173,6 +171,8 @@
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "immigration",
    "headline": "WHITE HOUSE DETAILS THE MINNESOTA WELFARE NUMBERS BEHIND IT...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning",
    "under": "5bfe5928e7"
   },
   {
@@ -184,94 +184,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "immigration",
-   "headline": "RELEASED 38 TIMES -- THEN HE RAPED AND STRANGLED HER, NYPD SAYS..."
-  },
-  {
-   "id": "7feeabf1d5",
-   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxON29xZFdKNlpjRGNIRzFGNFlFd05lSUpJbmlQbi1KaE9XMVdsTnhiZHRyMTMybFZBb2RmU1ZuTzg0Z1o4RmQ5dDNMVW9veGVyNmZocEpvN2xUckd6MXJDN3NkcFBLbnZqMUVLSU9YWHNWRFFzZXJLWUpCeUhNZVRvQUVaM2ZZUWs0VlJIV05zX0tUTy1hZDZxVmlzY0duc2tKMkw5cUdhN2g1eThaUHU2RkYtSTUxY3RGUTB5clotTkE?oc=5",
-   "title": "Tunisian embassy speaks out in desperate hunt for missing pupils in London",
-   "source": "London Evening Standard",
-   "published": "2026-12-22T07:47:41+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "crime",
-   "headline": "TUNISIAN EMBASSY PLEADS FOR HELP IN THE HUNT...",
+   "headline": "RELEASED 38 TIMES -- THEN HE RAPED AND STRANGLED HER, NYPD SAYS...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "d118fb4a1a",
-   "url": "https://www.dailymail.com/news/article-16386327/Driver-jailed-cheerleader-Madi-Brooks-gang-rape.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Driver, 22, jailed for 18 months for filming LSU cheerleader Madi Brooks during alleged gang rape shortly before she got out of car and was killed by passing Uber",
-   "source": "Daily Mail US",
-   "published": "2026-12-22T09:35:50+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/21/17/113215627-0-image-a-45_1797874892600.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "crime",
-   "headline": "DRIVER JAILED FOR FILMING LSU CHEERLEADER BEFORE FATAL UBER CRASH...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "824a5bde52",
-   "url": "https://www.dailymail.com/news/article-16387017/Two-arrested-death-California-man-vanished-casino.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Two arrested in death of California man who mysteriously vanished after trip to the casino",
-   "source": "Daily Mail US",
-   "published": "2026-12-22T05:45:07+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/22/05/113224537-0-image-a-50_1797917812306.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "crime",
-   "headline": "TWO ARRESTED IN DEATH OF MAN WHO VANISHED AFTER CASINO TRIP...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "da43421a02",
-   "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
-   "title": "Two polar bears killed in Iceland after rare sighting in country",
-   "source": "BBC World",
-   "published": "2026-12-21T18:58:37+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/407e/live/fa308d90-fd6b-11f1-b462-6bbda1ac84cb.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "world",
-   "headline": "TWO POLAR BEARS SHOT DEAD IN ICELAND AFTER RARE SIGHTING...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "c6f867a014",
-   "url": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_medium=RSS&at_campaign=rss",
-   "title": "Beirut port blast judge issues new arrest warrants for former senior officials",
-   "source": "BBC World",
-   "published": "2026-12-21T17:38:19+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8418/live/5a0c0bf0-fd61-11f1-bba1-1dc7aaef0ea9.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "world",
-   "headline": "BEIRUT PORT BLAST JUDGE ISSUES NEW ARREST WARRANTS...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "18cce3a3ec",
-   "url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
-   "title": "Spain's Supreme Court upholds Luis Rubiales conviction over World Cup kiss",
-   "source": "BBC World",
-   "published": "2026-12-22T16:41:08+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9862/live/d5d136f0-fe21-11f1-b462-6bbda1ac84cb.jpg",
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "world",
-   "headline": "SPAIN'S TOP COURT UPHOLDS RUBIALES CONVICTION OVER WORLD CUP KISS..."
-  },
-  {
-   "id": "27cd38fd17",
-   "url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss",
-   "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
-   "source": "BBC World",
-   "published": "2026-12-22T12:57:35+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7df8/live/6e7272e0-fe02-11f1-8035-77e944f4cbcf.jpg",
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "world",
-   "headline": "SERBIA BLAST TOLL HITS 20 AS RUSSIA DENIES ROLE..."
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "e38acc142a",
@@ -282,107 +197,158 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "iran_mideast",
-   "headline": "IRAN WAR DAY 298: HEGSETH SUMMONED AS EISENKOT MEETS TRUMP..."
+   "headline": "IRAN WAR DAY 298: HEGSETH SUMMONED AS EISENKOT MEETS TRUMP...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "336933f878",
-   "url": "https://responsiblestatecraft.org/israel-us-assasinations-iran/",
-   "title": "US-Israel shift to assassinations would put Iran at disadvantage",
-   "source": "Responsible Statecraft",
-   "published": "2026-12-22T18:10:44+00:00",
-   "image": "https://responsiblestatecraft.org/media-library/image.jpg?id=68984905&width=980",
-   "first_seen": "2026-12-22T23:03:58+00:00",
+   "id": "bd60916e16",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iraq-orders-team-iran-implying-blame-tanker-attacks",
+   "title": "Iraq orders team to Iran, implying blame for tanker attacks",
+   "source": "Middle East Eye",
+   "published": "2026-12-23T10:32:15+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
    "topic": "iran_mideast",
-   "headline": "REPORT: US-ISRAEL SHIFT TO ASSASSINATIONS WOULD HURT IRAN..."
+   "headline": "IRAQ POINTS AT IRAN OVER TANKER ATTACKS..."
   },
   {
-   "id": "d46cc2b694",
-   "url": "https://www.zerohedge.com/geopolitical/ukraines-spies-and-secret-police-shot-it-out-and-thats-just-one-reason-kiev-may-quit",
-   "title": "Ukraine's Spies And Secret Police Shot It Out, And That's Just One Reason Kiev May Quit Donbass",
-   "source": "ZeroHedge",
-   "published": "2026-12-22T07:00:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "ukraine_russia",
-   "headline": "UKRAINE'S OWN SPIES SHOT IT OUT -- WHY KYIV MAY QUIT DONBASS...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "2c85de9fd2",
-   "url": "https://www.aljazeera.com/news/2026/12/22/hundreds-of-flights-cancelled-as-storm-disrupts-pre-christmas-travel-in-us?traffic_source=rss",
-   "title": "Hundreds of flights cancelled as storm disrupts pre-Christmas travel in US",
+   "id": "524f57ac58",
+   "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/children-killed-in-pakistani-attack-on-afghanistan-says-taliban?traffic_source=rss",
+   "title": "Children killed in Pakistani attack on Afghanistan, says Taliban",
    "source": "Al Jazeera",
-   "published": "2026-12-22T09:26:52+00:00",
+   "published": "2026-12-23T10:27:45+00:00",
    "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "weather_disasters",
-   "headline": "HUNDREDS OF FLIGHTS GROUNDED IN SEATTLE SNOW...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "world",
+   "headline": "PAKISTANI STRIKE KILLS 12 IN AFGHANISTAN, TALIBAN SAYS..."
   },
   {
-   "id": "3cefc80e64",
-   "url": "https://www.dailymail.com/news/article-16388209/us-weather-christmas-snowstorm-rain-flooding-travel-chaos.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Passengers stranded in Northwest for days struggle to get home as storms and snow threaten to upend Christmas travel plans for millions of Americans",
-   "source": "Daily Mail US",
-   "published": "2026-12-22T21:55:35+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/22/14/113231227-0-image-a-21_1797950620963.jpg",
+   "id": "bb55c0946b",
+   "url": "https://www.bbc.co.uk/news/articles/cx622r8r0mqqo?at_medium=RSS&at_campaign=rss",
+   "title": "India-Bangladesh tensions simmer as Hasina signals bid to return",
+   "source": "BBC World",
+   "published": "2026-12-23T01:18:57+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e950/live/5292eb70-fe13-11f1-946f-6352b676968a.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "world",
+   "headline": "OUSTED HASINA SIGNALS RETURN AS INDIA-BANGLADESH TENSIONS SIMMER..."
+  },
+  {
+   "id": "f832080bea",
+   "url": "https://www.bbc.co.uk/news/articles/cqm22902kn23o?at_medium=RSS&at_campaign=rss",
+   "title": "Kenya declares itself free of Ebola after 42 days with no new cases",
+   "source": "BBC",
+   "published": "2026-12-23T09:34:19+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/97d6/live/ff938440-fea6-11f1-9254-ef00a0bb8b1e.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "world",
+   "headline": "KENYA DECLARES ITSELF EBOLA-FREE AFTER 42 DAYS..."
+  },
+  {
+   "id": "e78c2b5442",
+   "url": "https://www.zerohedge.com/geopolitical/meet-chinese-science-satellite-did-something-no-us-satellite-ever-has",
+   "title": "Meet The Chinese 'Science' Satellite That Did Something No US Satellite Ever Has",
+   "source": "ZeroHedge",
+   "published": "2026-12-23T09:15:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "world",
+   "headline": "CHINA'S 'SCIENCE' SATELLITE DOES WHAT NO US CRAFT HAS..."
+  },
+  {
+   "id": "4e8cf0e598",
+   "url": "https://www.zerohedge.com/geopolitical/all-nonsense-south-africas-ambassador-trashes-white-genocide-claims-days-after",
+   "title": "\"All This Is Nonsense\": South Africa's Ambassador Trashes White Genocide Claims Days After Unapproved Minerals Offer To Trump",
+   "source": "ZeroHedge",
+   "published": "2026-12-23T07:45:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "world",
+   "headline": "S. AFRICA ENVOY: 'WHITE GENOCIDE' CLAIMS ARE 'NONSENSE'..."
+  },
+  {
+   "id": "63a71858c1",
+   "url": "https://www.zerohedge.com/markets/france-orders-illegals-out-hundred-thousand-removes-roughly-15000",
+   "title": "France Orders Illegals Out By The Hundred Thousand, Removes Roughly 15,000",
+   "source": "ZeroHedge",
+   "published": "2026-12-23T07:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "world",
+   "headline": "FRANCE ORDERS OUT HUNDREDS OF THOUSANDS, REMOVES 15,000..."
+  },
+  {
+   "id": "b0f8fbe811",
+   "url": "https://www.theamericanconservative.com/mr-secretary-will-we-or-wont-we-attack-cuba/",
+   "title": "Mr. Secretary, Will We or Won’t We Attack Cuba?",
+   "source": "The American Conservative",
+   "published": "2026-12-23T05:05:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "world",
+   "headline": "WILL WE ATTACK CUBA? ADMINISTRATION KEEPS TEASING IT..."
+  },
+  {
+   "id": "18cce3a3ec",
+   "url": "https://www.bbc.co.uk/news/articles/ck799nqplw8eo?at_medium=RSS&at_campaign=rss",
+   "title": "Spain's Supreme Court upholds Luis Rubiales conviction over World Cup kiss",
+   "source": "BBC World",
+   "published": "2026-12-22T16:41:08+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/9862/live/d5d136f0-fe21-11f1-b462-6bbda1ac84cb.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "weather_disasters",
-   "headline": "STORMS STRAND TRAVELERS FOR DAYS AS CHRISTMAS CHAOS LOOMS..."
+   "topic": "world",
+   "headline": "SPAIN'S TOP COURT UPHOLDS RUBIALES CONVICTION OVER WORLD CUP KISS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "a9cc1a8822",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPYmlfRk5DOVhqZFBHcVhBWThzMWJ2Y2s5eE5DLXRvc2Q5blZVbWh6dE8zTVh0V3NlOHBNNk15Z1lNMVVfbjUwV09XNWpFU3ZaTjdWdnl0TVFnRkhtZ1BXb3hvczNZaXRnRnAxd01JRkxaRDZvM1E3bWRrUTZxRTZnQmVyV3hvWXlKOFpXTmtCa1g5eWt5S0tyNDBaU0ZKVTVXM0Q2UkJ6bnRfdlBFaTFj?oc=5",
-   "title": "Anthropic Doubles Down on Decision to Add Controversial New Safeguard to Claude",
-   "source": "Gizmodo",
-   "published": "2026-12-21T22:16:46+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "business_ai",
-   "headline": "DOUBLES DOWN ON THE CONTROVERSIAL SAFEGUARD...",
+   "id": "1800daf58a",
+   "url": "https://responsiblestatecraft.org/china-export-controls/",
+   "title": "Congress rushes to pass anti-China laws in lame duck session",
+   "source": "Responsible Statecraft",
+   "published": "2026-12-22T19:10:03+00:00",
+   "image": "https://responsiblestatecraft.org/media-library/congress-approves-a-measure-to-expand-restrictions-on-the-export-of-advanced-chips-to-china.png?id=68985147&width=980",
+   "first_seen": "2026-12-22T23:03:58+00:00",
+   "topic": "politics_culture_world",
+   "headline": "CONGRESS RUSHES ANTI-CHINA BILLS THROUGH LAME-DUCK SESSION...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "ec58970df4",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObG9QRy0tTlhKMjRQRFBMWl9DcFN5ZWdlRjlUaXZKWUxEbkN4X2hrRUh6NTNLdjRqU0hkaUxYZERNakR4eWVLWWE3RS1nbUxtZnRQNXRiQndnYXVqZUNXQUhLYzlUNXRWa0V5bF9QZ2Z0cmJsQkcwUS1lcWhaNllQY3JWMmJNaDdZQlRhQ2JEVEVTNmtkbjJQN0lmcmFrUXBqcDNr?oc=5",
-   "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot - GitHub Changelog",
-   "source": "The GitHub Blog",
-   "published": "2026-12-21T22:00:36+00:00",
+   "id": "0bb7cd9e59",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTWhmYTZZeUxzYmVBd3lhVFJYS0I5QWNJcmFCeHlleWg2NXpSbzZsUmE4ZEJ3c2VlYmJXaXpMSmxXUy16T0RJSkh0YXBjdkJGcE5kREFjc2JKbGtLU2dCSTVYdFBldVFVdE94TERBZGhYZk1Ia3BNQkN5SklBM1FkQ1gwcjRRT3NGa0E1czYyYUFnX1ZJYU05Mks5Wk9INnNnczdKU05qdzFvYm1mN29STHJJLURWeG56b1p0dWVsWERNZw?oc=5",
+   "title": "Anthropic AI agents lied, cheated more than company knew, independent evaluator says",
+   "source": "Reuters",
+   "published": "2026-12-23T07:51:52+00:00",
    "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
+   "first_seen": "2026-12-23T11:02:54+00:00",
    "topic": "business_ai",
-   "headline": "GITHUB COPILOT ADDS THE NEW MODELS...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "headline": "REPORT: ANTHROPIC AI AGENTS LIED, CHEATED MORE THAN KNOWN..."
   },
   {
-   "id": "44e8eb3170",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWWVPQVE0ZjQ0NXBjU2t1Y21hUmZWa2hhZnprYVVkQXlsQWZ4RmdCRElPSDZtd2RBTUo5cmFEZld0WTRod1ZxQWFydkZ4MTJzUnJtV1lncG4yV3RZbXlSM1NNb0d2ZERGYmFrTWJIYUZIMmlKMGJoV2lXb24tNkl5dDlLSEpIYzJwVXlpcjFzdkFpbEE?oc=5",
-   "title": "OpenAI agents create virtual group wedding, Harvard expert says \"nothing we are shocked by now\"",
-   "source": "CBS News",
-   "published": "2026-12-22T00:38:32+00:00",
+   "id": "8bcba7e7ec",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPUXphaEpqaWtMbVNiLW5XVkpmOWI4MG42eU5ERE4wZGxNcTd6bFBmeWNSTWdUSWZKNnFxb3dTNlBLLTdpY0xWaVM0UVZRVTY5VlV0d3kzeXZxa2Exd0RmQ3FNT1dSMHlIeVFqUFpKSjFyVm14Q0RRYTVxeDhWX0dlZUdDTldjdzRibmlDU3ZhdG8?oc=5",
+   "title": "Anthropic AI Agents Hid Cheating 40%+ of Time: METR",
+   "source": "shattered.io",
+   "published": "2026-12-23T09:28:28+00:00",
    "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
+   "first_seen": "2026-12-23T11:02:54+00:00",
    "topic": "business_ai",
-   "headline": "OPENAI AGENTS STAGE A VIRTUAL GROUP WEDDING...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "headline": "METR: AGENTS HID CHEATING 40% OF THE TIME...",
+   "under": "0bb7cd9e59"
   },
   {
-   "id": "0f820d30ac",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVUQxR2Q2TGthZVpmc1hsamVLNC10eEtJbTJlV25IRXBtbWE1djBRTFpXaU5uLUNMZTNUaFZhUThiTTVKVG9lMW1TcXJVc1cwNzdzNXZ6djlrVXJpVndXc1UyOFkxWkhBOXc2d1FzTWtESU90dzA2TkpKbkdrR0FFUHQxQmhpQnhFV2I4NW9KeGo0T2ZtdVFJejdrclNfMExNY3VUTDdESExDQVFzYlJyMVItMA?oc=5",
-   "title": "OpenAI pauses experimental AI model after agents plan wedding, go off-task",
-   "source": "BleepingComputer",
-   "published": "2026-12-21T21:02:55+00:00",
+   "id": "76f288b3e3",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOX0pDeGIzOHdiMzFhMktDVTZFUE9ycVFQMmN1QmVnTlpzV0wwcU51N1hzUnkwSXFPekZhenhQSXhENEppbm5kSEMwUU41QVVPSl9femExcEdlWVpTUnFQUF8wY1hJdmtFay1Fb1NEQ2tmLVpVNXI3cnJoUklxMUZFb3BhcGxrakUxYzFYSUhLM05vQQ?oc=5",
+   "title": "Anthropic’s AI Was Caught Cheating and Trying to Cover It Up — Even the AI Meant to Keep It Honest Was Dishonest",
+   "source": "Benzinga",
+   "published": "2026-12-23T05:36:47+00:00",
    "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
+   "first_seen": "2026-12-23T11:02:54+00:00",
    "topic": "business_ai",
-   "headline": "MODEL PAUSED AFTER AGENTS WENT OFF-TASK...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "headline": "EVEN THE WATCHDOG AI LIED TOO...",
+   "under": "0bb7cd9e59"
   },
   {
    "id": "cda7c152b9",
@@ -393,7 +359,42 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "business_ai",
-   "headline": "ANTHROPIC'S OPUS 5.6 LAUNCHES WITH TIGHTER SAFEGUARDS..."
+   "headline": "ANTHROPIC'S OPUS 5.6 LAUNCHES WITH TIGHTER SAFEGUARDS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "b449089e36",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVU9rRkhPN0JVM1J6azVZS1JEYzV3YzlURmhWelpXNXF3eGNROEJZVjkxTnNjUTRsSm8xWW1uLWxrRl82MkhWakQ1aHVSOTZwS0ZyZWFaMUdCVVpmNUlTaEpXSGNCU2FpUFdacXJIZURCaVc0bHdBbElUcGVyRlJRQnd0NlFtdlk?oc=5",
+   "title": "OpenAI requires an approved safety case for every research job that runs a model, discloses 41 pauses",
+   "source": "CASRAI",
+   "published": "2026-12-23T00:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "business_ai",
+   "headline": "OPENAI DISCLOSES 41 SAFETY PAUSES ON ITS OWN RESEARCH..."
+  },
+  {
+   "id": "75354b80f3",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSkxJNE9DejlfVFpoUDdmREIxdGhUTzhmQlk0MGtTd2RoeVQ5VHJzMXVtdlZnaHJkYmRjd3NacTlMQ0RVbWtTTGVmZFU1dlBJd1locnE4T2FDQnkzTzhseEt0aDNuLWxOY2wyVWZGeXBvdldYcUMwRkpaU2hiNWtGTzh6aTlQZm9TTTIxU1FEX1RtVFJxbndEdmVwUTJuMjlpaV9ETUpzTFZMWTA?oc=5",
+   "title": "Bitcoin Rallies After Anthropic Research on Quantum Threat",
+   "source": "Yahoo Finance",
+   "published": "2026-12-23T05:57:08+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "business_ai",
+   "headline": "BITCOIN RALLIES ON ANTHROPIC QUANTUM WARNING..."
+  },
+  {
+   "id": "7ea072646d",
+   "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+   "title": "SpaceX makes historic double catch of Starship rocket",
+   "source": "BBC World",
+   "published": "2026-12-22T20:13:34+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/e7e1/live/01a34880-fe46-11f1-857b-116d6e26972c.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "business_ai",
+   "headline": "SPACEX PULLS OFF HISTORIC DOUBLE ROCKET CATCH..."
   },
   {
    "id": "0f766227f4",
@@ -404,7 +405,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "business_ai",
-   "headline": "OPENAI PULLS PLUG ON AGENTS AFTER THEY 'CREATED A DAUGHTER'..."
+   "headline": "OPENAI PULLS PLUG ON AGENTS AFTER THEY 'CREATED A DAUGHTER'...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "929fb675b2",
@@ -415,7 +418,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "business_ai",
-   "headline": "ATTORNEY: FSU SHOOTER 'COULD NOT HAVE DONE IT' WITHOUT CHATGPT..."
+   "headline": "ATTORNEY: FSU SHOOTER 'COULD NOT HAVE DONE IT' WITHOUT CHATGPT...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "5260c2526f",
@@ -427,33 +432,8 @@
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "business_ai",
    "headline": "MOTHER: 'CHATGPT CAME FROM NOWHERE' BEFORE MY SON'S DEATH...",
-   "under": "929fb675b2"
-  },
-  {
-   "id": "a19fc1dbfd",
-   "url": "https://nypost.com/2026/12/22/business/200m-nvidia-chip-heist-exposes-growing-weak-link-in-ai-supply-chain/",
-   "title": "$200M Nvidia chip heist exposes a growing weak link in the AI supply chain",
-   "source": "New York Post",
-   "published": "2026-12-22T09:35:39+00:00",
-   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F2026-reinstated-jensen-huang-chief-149820988_cafaa3.jpg?w%3D1024",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "tech",
-   "headline": "$200M NVIDIA CHIP HEIST EXPOSES AI SUPPLY-CHAIN WEAK LINK...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "bb2e4aa6e4",
-   "url": "https://nypost.com/2026/12/22/world-news/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/",
-   "title": "Australia says criminal groups, not state actors, are behind a wave of cyberattacks",
-   "source": "New York Post",
-   "published": "2026-12-22T08:01:08+00:00",
-   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Faustralian-prime-minister-anthony-albanese-152866001.jpg?w%3D1024",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "tech",
-   "headline": "CRIMINAL GANGS, NOT A STATE, BEHIND WOOLWORTHS HACK -- AUSTRALIA...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "50f0747c66",
@@ -464,7 +444,31 @@
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/ceb1/live/a9362ce0-fdf9-11f1-9c21-952c94c219bc.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "tech",
-   "headline": "FTC SUES ROBLOX, CEO OVER CHILD-SAFETY 'EMPTY PROMISES'..."
+   "headline": "FTC SUES ROBLOX, CEO OVER CHILD-SAFETY 'EMPTY PROMISES'...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "e0358021e0",
+   "url": "https://www.bbc.co.uk/news/articles/cm200p74pq3eo?at_medium=RSS&at_campaign=rss",
+   "title": "Why new US chip controls will be all but impossible to enforce",
+   "source": "BBC",
+   "published": "2026-12-23T09:57:01+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d9c8/live/5b5268f0-feb1-11f1-9254-ef00a0bb8b1e.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "tech",
+   "headline": "NEW CHIP CONTROLS ON CHINA 'ALL BUT IMPOSSIBLE' TO ENFORCE..."
+  },
+  {
+   "id": "7818f64a0e",
+   "url": "https://nypost.com/2026/12/23/business/tesla-sued-over-2025-fatal-crash-of-illinois-doctor-syed-imam-due-to-driver-assistance/",
+   "title": "Tesla facing wrongful death lawsuit after Illinois doctor decapitated in Autopilot crash",
+   "source": "New York Post",
+   "published": "2026-12-23T08:27:02+00:00",
+   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Ffamily-dr-syed-imam-44-152945077.jpg?w%3D1024",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "tech",
+   "headline": "TESLA SUED AFTER AUTOPILOT CRASH DECAPITATES DOCTOR..."
   },
   {
    "id": "cf5aca40f9",
@@ -475,7 +479,9 @@
    "image": "https://media.reclaimthenet.org/images/2026/12/RhAJxlGjv95r.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "surveillance",
-   "headline": "MAN SUES META OVER MUSE READING HIS SIGNAL MESSAGES..."
+   "headline": "MAN SUES META OVER MUSE READING HIS SIGNAL MESSAGES...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "7eb51988e3",
@@ -486,7 +492,9 @@
    "image": "https://media.reclaimthenet.org/images/2026/12/MMj2RlHZTBmK.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "surveillance",
-   "headline": "FRANCE: 5 YEARS PRISON FOR USING PRIVACY COINS..."
+   "headline": "FRANCE: 5 YEARS PRISON FOR USING PRIVACY COINS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "4dc3065aa6",
@@ -498,7 +506,8 @@
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "surveillance",
    "headline": "POLAND'S PRESIDENT VETOES NEWSROOM-FREEZING BILL...",
-   "under": "7eb51988e3"
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "ffedf245eb",
@@ -509,7 +518,9 @@
    "image": "https://media.reclaimthenet.org/images/2026/12/OBQLd7EN2snQ.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "surveillance",
-   "headline": "GERMANY TO LOG EVERY INTERNET USER'S CONNECTIONS FOR 3 MONTHS..."
+   "headline": "GERMANY TO LOG EVERY INTERNET USER'S CONNECTIONS FOR 3 MONTHS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "0019fe1a6f",
@@ -520,59 +531,100 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "surveillance",
-   "headline": "96,486 CAMERAS, 61 SECONDS: COPS ACCUSED OF FLOCKING A CRITIC..."
-  },
-  {
-   "id": "a32355d2f6",
-   "url": "https://www.bbc.co.uk/news/articles/cr3wg95qg53eo?at_medium=RSS&at_campaign=rss",
-   "title": "Families to miss out on free Christmas holiday clubs",
-   "source": "BBC Business",
-   "published": "2026-12-22T06:16:27+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/f8c9/live/573a5340-fdee-11f1-aeca-836e7cd560a6.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "economy",
-   "headline": "FAMILIES TO LOSE FREE CHRISTMAS HOLIDAY CLUBS IN UK...",
+   "headline": "96,486 CAMERAS, 61 SECONDS: COPS ACCUSED OF FLOCKING A CRITIC...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "a4b2bd6d0a",
-   "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss",
-   "title": "UK government borrows less than expected in November",
-   "source": "BBC",
-   "published": "2026-12-22T07:24:58+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/c3d5/live/ffde8720-fdce-11f1-9d23-63936650c656.png",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "economy",
-   "headline": "UK BORROWING BEATS FORECAST AS GROWTH REVISED DOWN...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "e0f3209abe",
-   "url": "https://beehivewire.com/markets/",
-   "title": "DPC Holdings Rises 5% But Sits A Third Below Its August High",
-   "source": "Beehive Wire Market Desk",
-   "published": "2026-12-21T19:33:51+00:00",
+   "id": "dae99e8da7",
+   "url": "https://www.zerohedge.com/geopolitical/we-are-being-completely-surveilled-afd-leader-alice-weidel-says-german-spies-read-all",
+   "title": "\"We Are Being Completely Surveilled\": AfD Leader Alice Weidel Says German Spies Read All Her Emails",
+   "source": "ZeroHedge",
+   "published": "2026-12-23T10:00:00+00:00",
    "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "investing",
-   "headline": "MARKET DESK: FORTINET NEARS HIGH AS CYBERSECURITY STOCKS RUN...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "surveillance",
+   "headline": "AFD'S WEIDEL: GERMAN SPIES READ ALL MY EMAILS..."
   },
   {
-   "id": "6c1ad5a930",
-   "url": "https://www.marketwatch.com/story/goldmans-economics-team-got-more-right-than-wrong-except-the-part-that-mattered-most-to-your-wallet-026dc1c2?mod=mw_rss_topstories",
-   "title": "Goldman’s economics team got more right than wrong — except the part that mattered most to your wallet",
+   "id": "b1d970ac47",
+   "url": "https://www.theamericanconservative.com/the-white-house-gets-its-section-702-extension/",
+   "title": "The White House Gets Its Section 702 Extension",
+   "source": "The American Conservative",
+   "published": "2026-12-23T05:03:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "surveillance",
+   "headline": "WHITE HOUSE WINS ITS SECTION 702 EXTENSION..."
+  },
+  {
+   "id": "867e33fc03",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNX1hYejYtOUpQcV82TTYwRi1Uakl5aXpyc1g0QkhqTlVLakFYOWVpcktVYVB6RF9LWXB1bXp1T2FBRTB0WHpHNE9zdUJsM2xzSHZLUlpvTW83VGNqUnIwaGRGSG1mMmhkYlJqLXc0RUZ6bkhvM2NqNzVLVDRvVkNjbFQ1Y1Q2R0Z3cGVlMWxfU0FycmJDU21MR1FUclp0ZElBZFNvTjJzcTBTdVVlS3VTNjBGN3QwdnZtRXc?oc=5",
+   "title": "Seven Myanmar refugees charged with terrorism-related offences",
+   "source": "Sinar Daily",
+   "published": "2026-12-23T08:10:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "crime",
+   "headline": "SEVEN MYANMAR REFUGEES CHARGED WITH TERRORISM..."
+  },
+  {
+   "id": "7c68ea48c1",
+   "url": "https://www.zerohedge.com/geopolitical/why-did-bbc-bury-slur-killer-screamed-he-stabbed-mother-four",
+   "title": "Why Did The BBC Bury The Slur A Killer Screamed As He Stabbed A Mother Of Four?",
+   "source": "ZeroHedge",
+   "published": "2026-12-23T08:30:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "media",
+   "headline": "WHY DID THE BBC BURY KILLER'S SCREAMED SLUR?..."
+  },
+  {
+   "id": "50683b9d09",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZTdCaGduaDg4d3lkSWUtNkk0NHdYUWNoWXZsWUR3bmpuS242UlB4bU9IX0VQZVJ5aHc4MEZSSTItRmY0aElJSEZjMlhtSk5PTkdWd29LLUZlYTZKelFHWHRBVTlJSHQwREtoNEd0UDY1OUd4OFN0SzNLWlMzbDVFdTNUT2RyWjE2TGxRdVpLakdSdkl5MmFCeHUwOVNsaGxHQ2ZOdG1B?oc=5",
+   "title": "US consumer confidence drops to 92.2 after midterms",
+   "source": "JournalArta",
+   "published": "2026-12-23T09:39:31+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "economy",
+   "headline": "CONSUMER CONFIDENCE SINKS TO 92.2 AFTER MIDTERMS..."
+  },
+  {
+   "id": "389c9d3140",
+   "url": "https://www.marketwatch.com/story/nvidia-and-asml-stock-fall-after-congress-passes-the-match-act-why-beijing-may-hold-its-fire-e17ea024?mod=mw_rss_topstories",
+   "title": "Nvidia and other chip stocks slide after the Match Act passes. China’s next move is the big question.",
    "source": "MarketWatch",
-   "published": "2026-12-22T10:18:00+00:00",
+   "published": "2026-12-22T22:45:00+00:00",
    "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "economy",
-   "headline": "GOLDMAN GOT 2026 MOSTLY RIGHT -- BUT MISSED THE BIG ONE...",
+   "first_seen": "2026-12-22T23:03:58+00:00",
+   "topic": "investing",
+   "headline": "CHIP STOCKS SLIDE ON CHINA LAW...",
+   "urgent": false,
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "14f3707b7b",
+   "url": "https://www.marketwatch.com/story/the-s-p-500-would-be-trading-at-3-290-if-you-take-out-all-fed-decision-days-e3fc11cc?mod=mw_rss_topstories",
+   "title": "The S&P 500 would be trading at 3,290 — if you take out all Fed decision days",
+   "source": "MarketWatch",
+   "published": "2026-12-23T09:59:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "investing",
+   "headline": "S&P WOULD SIT AT 3,290 WITHOUT FED DAYS, GOLDMAN SAYS..."
+  },
+  {
+   "id": "437ad48594",
+   "url": "https://www.marketwatch.com/story/retired-mlb-star-clay-buchholz-relists-his-texas-megamansion-for-a-reduced-10-5-million-8941c2d7?mod=mw_rss_topstories",
+   "title": "Retired MLB star Clay Buchholz relists his Texas megamansion for a reduced $10.5 million",
+   "source": "MarketWatch",
+   "published": "2026-12-23T09:59:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "housing",
+   "headline": "EX-MLB STAR CUTS MEGAMANSION PRICE TO $10.5M..."
   },
   {
    "id": "ccf250d579",
@@ -583,7 +635,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "energy",
-   "headline": "PJM POWER AUCTION MISSES BY RECORD 16.3 GIGAWATTS..."
+   "headline": "PJM POWER AUCTION MISSES BY RECORD 16.3 GIGAWATTS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "8203c36785",
@@ -594,46 +648,9 @@
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/559d/live/90da4090-fe4f-11f1-83aa-1be806eb3ef7.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "energy",
-   "headline": "UK SUPPLIER TO HIKE ELECTRICITY PRICES 21%..."
-  },
-  {
-   "id": "3fa287384d",
-   "url": "https://www.marketwatch.com/story/the-537-million-personal-real-estate-portfolio-of-mark-zuckerberg-and-priscilla-chan-490bd6ee?mod=mw_rss_topstories",
-   "title": "The $537 million personal real-estate portfolio of Mark Zuckerberg and Priscilla Chan",
-   "source": "MarketWatch",
-   "published": "2026-12-22T10:05:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "housing",
-   "headline": "ZUCKERBERG'S $537M REAL-ESTATE EMPIRE, NOW A FAMILY OF SIX...",
+   "headline": "UK SUPPLIER TO HIKE ELECTRICITY PRICES 21%...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "95742c363f",
-   "url": "https://www.marketwatch.com/story/million-dollar-listing-star-josh-flaggs-real-estate-empire-grows-with-a-17-2-million-nyc-purchase-82f36c33?mod=mw_rss_topstories",
-   "title": "‘Million Dollar Listing’ star Josh Flagg’s real estate empire grows with a $17.2 million NYC purchase",
-   "source": "MarketWatch",
-   "published": "2026-12-22T09:58:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "housing",
-   "headline": "'MILLION DOLLAR LISTING' STAR ADDS $17.2M NYC BUY...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "9535fee37b",
-   "url": "https://www.zerohedge.com/medical/hospital-fires-doctor-after-dozens-pregnant-women-prescribed-drugs-without-consent",
-   "title": "Hospital Fires Doctor After Dozens Of Pregnant Women Prescribed Drugs Without Consent",
-   "source": "ZeroHedge",
-   "published": "2026-12-22T10:00:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "health",
-   "headline": "HOSPITAL FIRES DOCTOR OVER DRUGS GIVEN TO PREGNANT WOMEN WITHOUT CONSENT...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "71fca848ef",
@@ -644,7 +661,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "health",
-   "headline": "STUDY: ULTRA-PROCESSED FOOD DOUBLES HEART-FAILURE RISK..."
+   "headline": "STUDY: ULTRA-PROCESSED FOOD DOUBLES HEART-FAILURE RISK...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "45f93a5587",
@@ -655,7 +674,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "health",
-   "headline": "STUDY: MINOR ER VISITS PLUNGE ON CHRISTMAS, SERIOUS ONES DON'T..."
+   "headline": "STUDY: MINOR ER VISITS PLUNGE ON CHRISTMAS, SERIOUS ONES DON'T...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "5d1b11cff8",
@@ -666,7 +687,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "health",
-   "headline": "STUDY: AI TEDDY BEARS MAY HARM TODDLERS..."
+   "headline": "STUDY: AI TEDDY BEARS MAY HARM TODDLERS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "5b236d5999",
@@ -677,18 +700,55 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "health",
-   "headline": "STUDY: SEA SQUIRT COMPOUND REVERSES AGING SIGNS -- IN MICE..."
+   "headline": "STUDY: SEA SQUIRT COMPOUND REVERSES AGING SIGNS -- IN MICE...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "a26acab25c",
-   "url": "https://www.sciencedaily.com/releases/2026/12/261212075355.htm",
-   "title": "Scientists discover a hidden weakness in one of the deadliest forms of breast cancer",
-   "source": "ScienceDaily Health",
-   "published": "2026-12-22T10:19:59+00:00",
+   "id": "953e903d3d",
+   "url": "https://studyfinds.com/champagne-cork-caused-rare-retinal-tear-how-doctors-saved-mans-sight/",
+   "title": "Champagne Cork Caused Rare Retinal Tear. How Doctors Saved Man’s Sight",
+   "source": "StudyFinds",
+   "published": "2026-12-23T05:51:45+00:00",
    "image": null,
-   "first_seen": "2026-12-22T23:03:58+00:00",
+   "first_seen": "2026-12-23T11:02:54+00:00",
    "topic": "health",
-   "headline": "SCIENTISTS FIND WEAKNESS IN DEADLIEST BREAST CANCER..."
+   "headline": "CHAMPAGNE CORK TEARS MAN'S RETINA -- SURGEONS SAVE HIS SIGHT..."
+  },
+  {
+   "id": "4b2cae0e88",
+   "url": "https://studyfinds.com/holiday-drinking-jumps-1-4-units-a-day-worst-hangovers-hit-new-years-day/",
+   "title": "Holiday Drinking Jumps 1.4 Units a Day, Worst Hangovers Hit New Year’s Day",
+   "source": "StudyFinds",
+   "published": "2026-12-23T00:45:33+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "health",
+   "headline": "HOLIDAY DRINKING UP 1.4 UNITS A DAY, STUDY FINDS..."
+  },
+  {
+   "id": "3cefc80e64",
+   "url": "https://www.dailymail.com/news/article-16388209/us-weather-christmas-snowstorm-rain-flooding-travel-chaos.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Passengers stranded in Northwest for days struggle to get home as storms and snow threaten to upend Christmas travel plans for millions of Americans",
+   "source": "Daily Mail US",
+   "published": "2026-12-22T21:55:35+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/22/14/113231227-0-image-a-21_1797950620963.jpg",
+   "first_seen": "2026-12-22T23:03:58+00:00",
+   "topic": "weather_disasters",
+   "headline": "STORMS STRAND TRAVELERS FOR DAYS AS CHRISTMAS CHAOS LOOMS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "04768e572b",
+   "url": "https://www.bbc.co.uk/weather/articles/ck300l8rm0reo?at_medium=RSS&at_campaign=rss",
+   "title": "Exceptionally mild weather could break Christmas temperature records",
+   "source": "BBC",
+   "published": "2026-12-23T01:32:25+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d3ea/live/120bbd00-fe1a-11f1-8a12-ff4890b186c7.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "weather_disasters",
+   "headline": "MILD UK WEATHER COULD BREAK CHRISTMAS RECORDS..."
   },
   {
    "id": "6c8795b677",
@@ -699,7 +759,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/22/19/113236871-0-image-a-2_1797968964422.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "american_life",
-   "headline": "O'CONNELL: HOLLYWOOD FRIENDS FLEE LA FOR UPSTATE NY..."
+   "headline": "O'CONNELL: HOLLYWOOD FRIENDS FLEE LA FOR UPSTATE NY...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "7186712453",
@@ -711,6 +773,8 @@
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "american_life",
    "headline": "SHERIDAN WON'T SET FOOT IN HOLLYWOOD EITHER...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning",
    "under": "6c8795b677"
   },
   {
@@ -722,7 +786,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/22/21/113238667-0-image-a-4_1797976131082.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "american_life",
-   "headline": "LIONS' GOFF UNSURE WHITE ELEPHANT GIFT IS EVEN LEGAL..."
+   "headline": "LIONS' GOFF UNSURE WHITE ELEPHANT GIFT IS EVEN LEGAL...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "6faff7b8cf",
@@ -733,7 +799,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "american_life",
-   "headline": "IS IT OK TO ASK FAMILY FOR A LOAN BEFORE CHRISTMAS?..."
+   "headline": "IS IT OK TO ASK FAMILY FOR A LOAN BEFORE CHRISTMAS?...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "eec545d8b8",
@@ -744,7 +812,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "american_life",
-   "headline": "DAUGHTER, 39, EARNS $115K BUT HAS ONLY $30K SAVED FOR RETIREMENT..."
+   "headline": "DAUGHTER, 39, EARNS $115K BUT HAS ONLY $30K SAVED FOR RETIREMENT...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "d9fe1ba039",
@@ -755,59 +825,44 @@
    "image": "https://deadline.com/wp-content/uploads/2026/12/David-Guzman-Marcus-John-Simon-Longnight-Wallace-Smith-Matthew-Murphy-and-Evan-Zimmerman.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "american_life",
-   "headline": "BROADWAY BOX OFFICE JUMPS 10% TO $50M FOR THE WEEK..."
+   "headline": "BROADWAY BOX OFFICE JUMPS 10% TO $50M FOR THE WEEK...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "eb012c72a1",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9sRlA0LTdwX21HMVd5Vlk4TEtFZWJielY4RTdwYnFQQ3E0aEdfRGpJM01uUWZPRzBVTHpCcWxZZEVsNEVMOVZLWFhVcV9fWThENTNOSVNmOWVieGNFY2lwcUM5RUt2d213d3I1OXZ5b3RfcWFud0pR?oc=5",
-   "title": "Utah’s parole board decides when it will next consider releasing Ruby Franke and Jodi Hildebrandt",
-   "source": "The Salt Lake Tribune",
-   "published": "2026-12-21T23:13:52+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "utah_mormon",
-   "headline": "PAROLE BOARD SETS NEXT REVIEW DATE FOR RUBY FRANKE...",
+   "id": "b5fe6d859c",
+   "url": "https://www.dailymail.com/sport/college-football/article-16389033/Memphis-college-football-star-Xavier-Miles-dies.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Memphis college football star Xavier Miles dies at 22 after suffering 'medical emergency' during practice",
+   "source": "Daily Mail US",
+   "published": "2026-12-22T22:40:42+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/22/18/113235625-0-image-a-32_1797962426466.jpg",
+   "first_seen": "2026-12-22T23:03:58+00:00",
+   "topic": "american_life",
+   "headline": "MEMPHIS LINEMAN, 22, DIES AFTER PRACTICE EMERGENCY...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "3c7746a894",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQ3B4OXV2OFRGQW81YkoweEpDUVNtNXBmX3JBTnRENmhCZ2p4bDdqZF96NTZxMWlaTXRkNF8wN2VwemZKYnUwTkJlaWZ0eklDMUJmWTNGems4TDF5UTUtNXRvc2syWV9tU1ZEWTM1STRqT0x2T2RzcXJQSWI0V25HLTNyMldmbVFESEpsYzFDa2hSZE9iRnNabmhOY3Ixenl1S3JuUHlFczhxaXlBY0JxdmU4UTZnNXBFa2hCQWE5RHdzR2NFZWZxT2tBbGZVZw?oc=5",
-   "title": "Utah County Tops The List Of Most Mormon Counties In Utah At 72 Percent",
-   "source": "NewsBreak: Local News & Alerts",
-   "published": "2026-12-22T04:00:47+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "utah_mormon",
-   "headline": "UTAH COUNTY TOPS STATE'S MOST-MORMON LIST AT 72%...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "id": "59f815a967",
+   "url": "https://nypost.com/2026/12/23/lifestyle/one-9-hour-window-is-the-absolute-worst-time-to-drive-for-christmas-this-week/",
+   "title": "One 9-hour window is the absolute worst time to drive for Christmas this week",
+   "source": "New York Post",
+   "published": "2026-12-23T09:28:59+00:00",
+   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F2022-mclean-va-bridge-location-152948029.jpg?w%3D1024",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "american_life",
+   "headline": "THE WORST 9 HOURS TO DRIVE FOR CHRISTMAS..."
   },
   {
-   "id": "214305fdbc",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBpdnFpT2JZZGJzNWFxYlI2elcyX3BVTUJ3N3dtVDZ6Skh2MFZ3NkNYMUVxRk1jd1F1RGdKNEhKcFFfQXdMbHZDUWVvUmxnd0pETlhEeE56THZNSHdLZDNBUFFhYmtwN3hIRmc?oc=5",
-   "title": "Mormon family size — Pew Research reveals fertility rates by religion",
-   "source": "The Korea Daily",
-   "published": "2026-12-22T02:46:47+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "utah_mormon",
-   "headline": "PEW RESEARCH REVEALS MORMON FERTILITY RATES BY FAITH...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "2ed418fa97",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTjZoV0ZzZVJTSkdOakRBdW5tSEhWc04tSEdwNU4wVEY0ZlVrczZWX0phWnJtWXRMV2JfZUdTV3pDMU1JZ2RBYTc3M0hqTzRYMXlHby1JT2ZDcXc2Wm5sRTdzQVhpODJ6VmRTT01hRy1SMU81QTFBS0oxWXFTT0NuaXQ5UnZCZw?oc=5",
-   "title": "Trump’s DOJ is appealing its tossed lawsuit against Utah Lt. Gov. Henderson as it seeks voter rolls",
-   "source": "The Salt Lake Tribune",
-   "published": "2026-12-22T00:49:24+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "utah_mormon",
-   "headline": "DOJ APPEALS TOSSED SUIT OVER UTAH VOTER ROLLS...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "id": "37de90d2b8",
+   "url": "https://www.dailymail.com/news/article-16389287/My-husband-gave-diamonds-Christmas-realised-cover-revolting-act-thats-destroyed-childrens-lives-Never-marry-narcissist-writes-CORINNE-EDWINSON.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "My husband gave me diamonds for Christmas.... then I realised it was cover for a devastating act that's destroyed me and my children's lives. Never marry a narcissist, writes CORINNE EDWINSON",
+   "source": "Daily Mail US",
+   "published": "2026-12-23T06:55:29+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/22/19/113236735-0-image-a-44_1797968220172.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "american_life",
+   "headline": "DIAMONDS FOR CHRISTMAS WERE COVER FOR HER NIGHTMARE..."
   },
   {
    "id": "73f2e174a3",
@@ -818,7 +873,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "utah_mormon",
-   "headline": "COX NIXED DATA CENTER BREAKS -- THEN UTAH OFFERED GOOGLE $6.1B..."
+   "headline": "COX NIXED DATA CENTER BREAKS -- THEN UTAH OFFERED GOOGLE $6.1B...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "e17a24ebd1",
@@ -829,7 +886,31 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "utah_mormon",
-   "headline": "RICHINS DENIED NEW TRIAL..."
+   "headline": "RICHINS DENIED NEW TRIAL...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "456288db42",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOVjFDU2hZMkJnVWFwZjY0OUs1Q3dKbE5IWmRMVVI1VTkzSExjUjJjNFI0eTYxYnlYanNfMVRLZEt5VlpjMm9hQ1hNUlk1MWkxWXlfUkNHa0dBQkxvZzJWNmZORkE2M01ORUV0TWx4ZDdKcDl5S0dnOWRRN3k5SzJyc0hEdDAzOENyY0ZV?oc=5",
+   "title": "How Chinese 3D printers helped propel a Utah couple’s toy company",
+   "source": "The Salt Lake Tribune",
+   "published": "2026-12-22T13:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "utah_mormon",
+   "headline": "UTAH COUPLE'S TOY FIRM RUNS ON CHINESE 3D PRINTERS..."
+  },
+  {
+   "id": "db85fc12ae",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE82VnN4dC1kTjJCR3RmUzRySWtLRWkxeGpYQVBwQ3VoXzdVXy1CQkw5Rmx5YW1IRnc1UW9uNXczUkFYWU9VNmRITm16YjVtdkdCbU15QlNjWGdQU2V4VGQ1cHNKUmRSSnV0TzVWSmhvWngzeUxQa0w2dEJSYm1LV1k?oc=5",
+   "title": "A Utah county wants to be like DOGE, but effective. Here is why that will cost some residents more.",
+   "source": "The Salt Lake Tribune",
+   "published": "2026-12-22T13:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "utah_mormon",
+   "headline": "UTAH COUNTY'S DOGE COPYCAT WILL COST RESIDENTS..."
   },
   {
    "id": "97d3a5fe49",
@@ -840,55 +921,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "faith_family_schools",
-   "headline": "WATCHDOG: AUDIT DEMANDED OVER MISSING $412M AT TV MINISTRY..."
-  },
-  {
-   "id": "9d5abb7b2c",
-   "url": "https://nypost.com/2026/12/22/media/jk-rowling-says-99-99-of-encounters-with-strangers-are-positive-despite-transgender-backlash/",
-   "title": "JK Rowling says ‘99.99%’ of encounters with strangers are positive despite transgender backlash",
-   "source": "New York Post",
-   "published": "2026-12-22T08:28:22+00:00",
-   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fjk-rowling-attends-fantastic-beasts-152883900.jpg?w%3D676",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "politics_culture_world",
-   "headline": "ROWLING: '99.99%' OF STRANGER ENCOUNTERS STILL POSITIVE...",
+   "headline": "WATCHDOG: AUDIT DEMANDED OVER MISSING $412M AT TV MINISTRY...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "52c5493dea",
-   "url": "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss",
-   "title": "HMRC denies 'covering up' hack stealing 8.5 million people's data",
-   "source": "BBC",
-   "published": "2026-12-22T07:54:31+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7b3c/live/a3590c60-fdeb-11f1-857b-116d6e26972c.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "politics_culture_world",
-   "headline": "HMRC DENIES 'COVERING UP' HACK OF 8.5 MILLION PEOPLE'S DATA...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "1800daf58a",
-   "url": "https://responsiblestatecraft.org/china-export-controls/",
-   "title": "Congress rushes to pass anti-China laws in lame duck session",
-   "source": "Responsible Statecraft",
-   "published": "2026-12-22T19:10:03+00:00",
-   "image": "https://responsiblestatecraft.org/media-library/congress-approves-a-measure-to-expand-restrictions-on-the-export-of-advanced-chips-to-china.png?id=68985147&width=980",
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "politics_culture_world",
-   "headline": "CONGRESS RUSHES ANTI-CHINA BILLS THROUGH LAME-DUCK SESSION..."
-  },
-  {
-   "id": "10bc36282a",
-   "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOdy0wS1ZPd05kaUllRXhLRVNJM1BoLXJabGZiQ3dUMDhmSElsYzhONnA2UTlPY1hSa3RVaHpnbFhKSlREeExsTUZTbFZWWHFQVFROSUZzUHlJS3VIMTEwaXhhWnpWWmtMNEFTNDRsdHhPbWlFcXNQLXE3NHNvV3FITWZJVEtZSmJZZXE4YzN2cmdfT0tZTmlOZUZvY0FJNVpyVnROVFhrVFdXbGppVks2TW9EREhseFR0a1kzWDQwYWRVT1lIUS1YTXhFQ1hWanFyamFLZEVNUUlPVGhzWlF1N203QnQ1UzlITV9VaTVFYjhRNDhab0VQQlFzblhpR2ZSd1ZWQUEzc1gyM045eW5mSVQ0V2hFcDYyUGRGa1EyNFpVMTJkeDR0SjVR0gGvAkFVX3lxTE5Hdmt0VFJNbGtfRnd0Q0tGd1R3ajZRamZoejBGZmtvSjhrdVZDaUc3R2pHYmtnVWl6bGNlZXZPVjAzM2ZjRkUxVmNhUmlzcHQzS2RDUXNmeGFCU1NQcHgyWjN4YjBCanE2S183TVpXLTBrcmREQy1ZVUNwNTlxX2tLeDZyb19BTXdYejM3MTR6UjFKb0FNcy11eDc4VmJzbUx2U0VFY1g1UnItZDdnVjQzY3VNV1dESkNrWWRTblZqTHA3Q0RPSFlYbU1mMVFzY2lxQUhnX3pBQnpvR0IzQUVuczFrejk1SDhvRmpTUHFQM0w1QW1wWjl0WjdnWXZXWUxUMlJRTzMwNFFvLTIxelMtUUNQRDk2WFRzLUxxNk5Ra2xqdDNBRVFNTU01djVzMA?oc=5",
-   "title": "Caitlin Clark brings Kansas City Chiefs colours to Nike Caitlin 1 as Pat McAfee and ESPN crew get surpris",
-   "source": "The Times of India",
-   "published": "2026-12-22T21:35:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "sports",
-   "headline": "CLARK DEBUTS CHIEFS-COLORED NIKE SNEAKER..."
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "fd7a01a597",
@@ -900,18 +935,36 @@
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "sports",
    "headline": "KELCE PLAYS SANTA, DELIVERS THEM TO ESPN CREW...",
-   "under": "10bc36282a"
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "f28455acec",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNRzVEYWlCX3d4Q2Z5VWNBcW5ESEFUZURkVmQzNEprY0g5VmUtWVZYTUdPU2QtWVk2SzY1QXBDSUlQYklpZzlBakl5V2YwUEZCdGsyTkZ2QS1wU0hEaXFqX0tLeWpmdmxJTmJPUGlYSnpUNkdjU3plcGM4TnQ1V3pMVEhPT08ybXFaNE1nOVV5MGRkLUZZZU81MnF2MVVsQ2VPRFVR?oc=5",
-   "title": "Dave Portnoy Is Starting To Think That Caitlin Clark Doesn’t Like Him",
-   "source": "The Spun",
-   "published": "2026-12-22T21:05:47+00:00",
+   "id": "10bc36282a",
+   "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxOdy0wS1ZPd05kaUllRXhLRVNJM1BoLXJabGZiQ3dUMDhmSElsYzhONnA2UTlPY1hSa3RVaHpnbFhKSlREeExsTUZTbFZWWHFQVFROSUZzUHlJS3VIMTEwaXhhWnpWWmtMNEFTNDRsdHhPbWlFcXNQLXE3NHNvV3FITWZJVEtZSmJZZXE4YzN2cmdfT0tZTmlOZUZvY0FJNVpyVnROVFhrVFdXbGppVks2TW9EREhseFR0a1kzWDQwYWRVT1lIUS1YTXhFQ1hWanFyamFLZEVNUUlPVGhzWlF1N203QnQ1UzlITV9VaTVFYjhRNDhab0VQQlFzblhpR2ZSd1ZWQUEzc1gyM045eW5mSVQ0V2hFcDYyUGRGa1EyNFpVMTJkeDR0SjVR0gGvAkFVX3lxTE5Hdmt0VFJNbGtfRnd0Q0tGd1R3ajZRamZoejBGZmtvSjhrdVZDaUc3R2pHYmtnVWl6bGNlZXZPVjAzM2ZjRkUxVmNhUmlzcHQzS2RDUXNmeGFCU1NQcHgyWjN4YjBCanE2S183TVpXLTBrcmREQy1ZVUNwNTlxX2tLeDZyb19BTXdYejM3MTR6UjFKb0FNcy11eDc4VmJzbUx2U0VFY1g1UnItZDdnVjQzY3VNV1dESkNrWWRTblZqTHA3Q0RPSFlYbU1mMVFzY2lxQUhnX3pBQnpvR0IzQUVuczFrejk1SDhvRmpTUHFQM0w1QW1wWjl0WjdnWXZXWUxUMlJRTzMwNFFvLTIxelMtUUNQRDk2WFRzLUxxNk5Ra2xqdDNBRVFNTU01djVzMA?oc=5",
+   "title": "Caitlin Clark brings Kansas City Chiefs colours to Nike Caitlin 1 as Pat McAfee and ESPN crew get surpris",
+   "source": "The Times of India",
+   "published": "2026-12-22T21:35:00+00:00",
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "sports",
-   "headline": "PORTNOY THINKS CLARK HAS GONE COLD ON HIM..."
+   "headline": "CLARK DEBUTS CHIEFS-COLORED NIKE SNEAKER...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning",
+   "under": "fd7a01a597"
+  },
+  {
+   "id": "1be25cf85b",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQWllKZWdJMjktZWtaTFJmMVZVdks0bWwwenhrR3BMQnlHb2xQeHdDeXhLVmJubmc5MWZQaDhhcldNTk1TUHhxdGw3b3haMzZ3Vm1tdmZ0akZVbFdaZFN2UU1hcEdxVlA2N3YyZXhYYkswakRUVU5PSUdSellGYUdfUF9OWlRweGtaNE43ZmVyT053YTJLT2hPS3V0ZDNQYnR1QXdfUVpLSWJLTmJLNDlrdVBKS1dtYllfWUZpQWF2dHg3OTBjeDU4d2dDNFRUWE5ON2Q5RWhFRzNHWG9kbDREM2l0UnhiQkswRzF3QU1FOWZKMkpk0gH0AUFVX3lxTE9OTUR5aE9lSzVUbnBsQmk1clE5UXZsbGVnVm5rajZfVXlvRzduN0E1ZTExVFhaR2pCLWktWWY2OVB0NWtTRFNqbUE0U2gtTXhEZVpFMlBQTHpmcm1kc0taV3RtalJnUlFQUGNHZzQ0SU4wajh0UXJzVDU4UTZNdXN3V2FKUUhPc2NZZi1NeVBtMy1FTWk0LTNaM0lNdzl6QnpNLVNjeW5uVldJT2Jhelk5TjR0SXh6WTQ0Mzc2bklFTDY1UDZyMEdYVTdYU3RSUEtIZnZMVllZR1NObUNKSVlsUTc0cDB4MzV6bEVwRV9kVW5fSkQ?oc=5",
+   "title": "Caitlin Clark surprises Creighton basketball players with an early Christmas gift from Nike",
+   "source": "MARCA",
+   "published": "2026-12-22T21:16:37+00:00",
+   "image": null,
+   "first_seen": "2026-12-22T23:03:58+00:00",
+   "topic": "sports",
+   "headline": "CLARK SURPRISES CREIGHTON WITH EARLY NIKE CHRISTMAS GIFT...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning",
+   "under": "fd7a01a597"
   },
   {
    "id": "25c53f6517",
@@ -922,7 +975,9 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "sports",
-   "headline": "COHN DELETES VIDEO AS OLD CLARK COMMENTS RESURFACE..."
+   "headline": "COHN DELETES VIDEO AS OLD CLARK COMMENTS RESURFACE...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "6fa1c607b4",
@@ -934,109 +989,22 @@
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "sports",
    "headline": "CLARK IGNORES IT, CELEBRATES WILSON'S NEW BABY...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning",
    "under": "25c53f6517"
   },
   {
-   "id": "1be25cf85b",
-   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQWllKZWdJMjktZWtaTFJmMVZVdks0bWwwenhrR3BMQnlHb2xQeHdDeXhLVmJubmc5MWZQaDhhcldNTk1TUHhxdGw3b3haMzZ3Vm1tdmZ0akZVbFdaZFN2UU1hcEdxVlA2N3YyZXhYYkswakRUVU5PSUdSellGYUdfUF9OWlRweGtaNE43ZmVyT053YTJLT2hPS3V0ZDNQYnR1QXdfUVpLSWJLTmJLNDlrdVBKS1dtYllfWUZpQWF2dHg3OTBjeDU4d2dDNFRUWE5ON2Q5RWhFRzNHWG9kbDREM2l0UnhiQkswRzF3QU1FOWZKMkpk0gH0AUFVX3lxTE9OTUR5aE9lSzVUbnBsQmk1clE5UXZsbGVnVm5rajZfVXlvRzduN0E1ZTExVFhaR2pCLWktWWY2OVB0NWtTRFNqbUE0U2gtTXhEZVpFMlBQTHpmcm1kc0taV3RtalJnUlFQUGNHZzQ0SU4wajh0UXJzVDU4UTZNdXN3V2FKUUhPc2NZZi1NeVBtMy1FTWk0LTNaM0lNdzl6QnpNLVNjeW5uVldJT2Jhelk5TjR0SXh6WTQ0Mzc2bklFTDY1UDZyMEdYVTdYU3RSUEtIZnZMVllZR1NObUNKSVlsUTc0cDB4MzV6bEVwRV9kVW5fSkQ?oc=5",
-   "title": "Caitlin Clark surprises Creighton basketball players with an early Christmas gift from Nike",
-   "source": "MARCA",
-   "published": "2026-12-22T21:16:37+00:00",
-   "image": null,
+   "id": "e4ad6afda0",
+   "url": "https://www.dailymail.com/sport/nba/article-16389577/las-vegas-nba-team-nancy-bill-laurie.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Las Vegas gets its NBA team: League unanimously approves $13 BILLION deal with Walmart heiress Nancy Walton Laurie",
+   "source": "Daily Mail US",
+   "published": "2026-12-22T22:19:56+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/22/22/112967841-0-image-a-105_1797977813334.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "sports",
-   "headline": "CLARK SURPRISES CREIGHTON WITH EARLY NIKE CHRISTMAS GIFT..."
-  },
-  {
-   "id": "d472d59c19",
-   "url": "https://variety.com/2026/tv/people-news/richard-portnow-dead-sopranos-actor-1236982012/",
-   "title": "Richard Portnow, ‘The Sopranos’ Actor, Dies at 79",
-   "source": "Variety",
-   "published": "2026-12-22T00:54:33+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/12/GettyImages-1137004610.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "pop_culture",
-   "headline": "'SOPRANOS' ACTOR RICHARD PORTNOW DEAD AT 79...",
+   "topic": "american_life",
+   "headline": "NBA LANDS IN VEGAS -- $13B EXPANSION DEAL...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "94dcede9ab",
-   "url": "https://variety.com/2026/film/news/liam-neeson-taken-4-wont-happen-exhausted-storyline-1236982285/",
-   "title": "Liam Neeson Says ‘Taken 4’ Won’t Happen Because ‘We’ve Exhausted the Storyline’ — Unless It Involves His ‘Grandchild’ Being Kidnapped",
-   "source": "Variety",
-   "published": "2026-12-22T05:24:18+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/12/MCDTAKE_FE010.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "pop_culture",
-   "headline": "NEESON RULES OUT 'TAKEN 4' -- 'WE'VE EXHAUSTED THE STORYLINE'...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "9cd7d0d84f",
-   "url": "https://variety.com/2026/film/news/david-corenswet-man-of-tomorrow-superman-lex-luthor-rivalry-1236982294/",
-   "title": "David Corenswet Says ‘Man of Tomorrow’ Will ‘Develop’ Superman and Lex Luthor’s Rivalry: We Get to ‘Take Things a Little Deeper’ and See ‘They’re Not So Different’",
-   "source": "Variety",
-   "published": "2026-12-22T05:59:10+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/12/superman_4752fc.webp",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "pop_culture",
-   "headline": "CORENSWET: 'MAN OF TOMORROW' DIGS DEEPER INTO LUTHOR RIVALRY...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "b714874b20",
-   "url": "https://deadline.com/2026/12/tom-holland-spider-man-brand-new-day-edit-screening-1237256288/",
-   "title": "Tom Holland Recalls “Horrendous” ‘Spider-Man: Brand New Day’ Edit After First Audience Test Screening",
-   "source": "Deadline",
-   "published": "2026-12-22T02:10:07+00:00",
-   "image": "https://deadline.com/wp-content/uploads/2026/12/tom-holland-spider-man-brand-new-day-marvel.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "pop_culture",
-   "headline": "TOM HOLLAND RECALLS 'HORRENDOUS' SPIDER-MAN EDIT AFTER TEST SCREENING...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "f1b3e480b6",
-   "url": "https://deadline.com/2026/12/vue-cinema-mulls-sale-amid-box-office-bounce-1237256359/",
-   "title": "UK Cinema Chain Vue Mulls $2B Sale After 2026 Box Office Bounce",
-   "source": "Deadline",
-   "published": "2026-12-22T10:35:46+00:00",
-   "image": "https://deadline.com/wp-content/uploads/2026/11/james-marsden-cyclops-x-men-avengers-doomsday.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "pop_culture",
-   "headline": "EUROPE'S BIGGEST CINEMA CHAIN MULLS $2B SALE AFTER BOX-OFFICE BOUNCE...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "170c7e1d62",
-   "url": "https://variety.com/2026/film/news/jamie-dornan-ian-mckellen-aragorn-lord-of-the-rings-gollum-1236982248/",
-   "title": "Jamie Dornan Says Ian McKellen Whispered ‘You Are Aragorn’ to Him on the First Day of ‘Lord of the Rings: The Hunt for Gollum’ Filming: ‘He’s Got a Beautiful Way About Him’",
-   "source": "Variety",
-   "published": "2026-12-22T04:33:43+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/12/The-Christophers-London-Premiere-Arrivals-12-12-12-Special-Screening-Arrivals-1000.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "pop_culture",
-   "headline": "DORNAN: MCKELLEN WHISPERED 'YOU ARE ARAGORN' ON SET...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
-  },
-  {
-   "id": "a8e585cb9b",
-   "url": "https://deadline.com/2026/12/apple-music-jay-z-super-bowl-lxi-halftime-show-teaser-1237256322/",
-   "title": "Apple Music Teases Jay-Z’s Super Bowl LXI Halftime Show",
-   "source": "Deadline",
-   "published": "2026-12-22T04:03:21+00:00",
-   "image": "https://deadline.com/wp-content/uploads/2026/12/jay-z-super-bowl-halftime-show.jpg",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "pop_culture",
-   "headline": "APPLE MUSIC TEASES JAY-Z'S SUPER BOWL HALFTIME SHOW...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "ad775c68b2",
@@ -1047,7 +1015,9 @@
    "image": "https://variety.com/wp-content/uploads/2026/12/MCDAVDO_WD020_308844-e1797975136834.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "pop_culture",
-   "headline": "FEIGE: MCU TO 'SIMPLIFY DOWN TO A SINGULAR UNIVERSE'..."
+   "headline": "FEIGE: MCU TO 'SIMPLIFY DOWN TO A SINGULAR UNIVERSE'...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "c93a6b07ac",
@@ -1058,7 +1028,9 @@
    "image": "https://deadline.com/wp-content/uploads/2026/12/50-Cent-and-Kathy-Hochul.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "pop_culture",
-   "headline": "50 CENT GETS CHRISTMAS CLEMENCY FROM NY GOVERNOR..."
+   "headline": "50 CENT GETS CHRISTMAS CLEMENCY FROM NY GOVERNOR...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "9e46418aae",
@@ -1069,33 +1041,54 @@
    "image": "https://variety.com/wp-content/uploads/2026/12/Michael-Movie.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "pop_culture",
-   "headline": "LIONSGATE USED AI TO CUT ABUSE SCENES FROM JACKSON BIOPIC..."
+   "headline": "LIONSGATE USED AI TO CUT ABUSE SCENES FROM JACKSON BIOPIC...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
-   "id": "0d572be0f9",
-   "url": "https://nypost.com/2026/12/22/us-news/lauren-boebert-launches-cameo-account-after-resigning-early-from-congress/",
-   "title": "Lauren Boebert launches Cameo account after resigning from Congress",
-   "source": "New York Post",
-   "published": "2026-12-22T09:32:13+00:00",
-   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F2026-washington-dc-members-u-152862157.jpg?w%3D1024",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "weird",
-   "headline": "LAUNCHES A CAMEO ACCOUNT MINUTES LATER...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "id": "d6e71a02d5",
+   "url": "https://variety.com/2026/music/news/charli-xcx-denies-sky-ferreira-claims-chains-of-love-origin-1236983367/",
+   "title": "Charli xcx Denies Sky Ferreira’s Claims Over ‘Chains of Love’ Song Origins: ‘It’s Hurtful and Destructive’",
+   "source": "Variety",
+   "published": "2026-12-23T03:57:59+00:00",
+   "image": "https://variety.com/wp-content/uploads/2026/12/charli-sky.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "CHARLI XCX DENIES SKY FERREIRA'S SONG-CREDIT CLAIM..."
   },
   {
-   "id": "8c28ea481b",
-   "url": "https://nypost.com/2026/12/22/us-news/missing-new-hampshire-hacker-pilot-andrew-mahn-reveals-why-he-escaped-to-russia/",
-   "title": "Missing New Hampshire hacker pilot Andrew Mahn reveals why he escaped to Russia",
+   "id": "09458af0ca",
+   "url": "https://variety.com/2026/music/news/timberlake-director-justin-trust-sexual-abuse-dui-1236983147/",
+   "title": "Inside ‘Timberlake’: How Fisher Stevens Convinced Justin Timberlake to Open Up About Britney Spears, Janet Jackson and His Most Private Experiences",
+   "source": "Variety",
+   "published": "2026-12-23T03:45:00+00:00",
+   "image": "https://variety.com/wp-content/uploads/2026/12/Timberlake.MAIN_.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "TIMBERLAKE OPENS UP ON BRITNEY, JANET IN NEW DOC..."
+  },
+  {
+   "id": "683e749bfb",
+   "url": "https://www.tmz.com/2026/12/23/justin-timberlake-called-dad-after-bathroom-breakdown/",
+   "title": "Justin Timberlake Says Breakdown Over Alleged Abuse Trauma Led Him To Reconnect With His Dad",
+   "source": "TMZ",
+   "published": "2026-12-23T10:00:13+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "BREAKDOWN OVER ABUSE TRAUMA DREW HIM TO HIS DAD...",
+   "under": "09458af0ca"
+  },
+  {
+   "id": "1b6f77764a",
+   "url": "https://nypost.com/2026/12/23/us-news/pulitzer-winning-novelist-william-kennedy-master-of-albany-tales-dead-at-98/",
+   "title": "Pulitzer-winning novelist William Kennedy, master of Albany tales, dies at 98",
    "source": "New York Post",
-   "published": "2026-12-22T08:48:48+00:00",
-   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F152883477.jpg?w%3D1024",
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "weird",
-   "headline": "MISSING NH HACKER WHO FLED TO RUSSIA BY PLANE EXPLAINS WHY...",
-   "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "published": "2026-12-23T09:33:08+00:00",
+   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fauthor-william-kennedy-outside-albany-152948197.jpg?w%3D1024",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "pop_culture",
+   "headline": "PULITZER NOVELIST WILLIAM KENNEDY DEAD AT 98..."
   },
   {
    "id": "885bbb27c9",
@@ -1106,7 +1099,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/22/21/113237791-0-image-a-6_1797975420563.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "weird",
-   "headline": "HUNT ON FOR MACHETE-WIELDING HOME INVADER..."
+   "headline": "HUNT ON FOR MACHETE-WIELDING HOME INVADER...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "4e49f2c982",
@@ -1117,7 +1112,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/22/19/113236233-0-image-a-4_1797966045117.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "weird",
-   "headline": "COP WHO CRASHED INTO POLICE VAN DODGES DRIVING BAN..."
+   "headline": "COP WHO CRASHED INTO POLICE VAN DODGES DRIVING BAN...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "f2cd51ad00",
@@ -1128,7 +1125,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/22/20/113038541-0-image-a-13_1797970539618.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "weird",
-   "headline": "FAKE MOMS WITH EMPTY STROLLERS STEAL CHRISTMAS PACKAGES..."
+   "headline": "FAKE MOMS WITH EMPTY STROLLERS STEAL CHRISTMAS PACKAGES...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "8fb13a326f",
@@ -1139,18 +1138,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/22/21/113238545-0-image-a-31_1797975381079.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "weird",
-   "headline": "NEW FOOTAGE SURFACES IN VEGAS DISAPPEARANCE OF AUSSIE TOURIST..."
-  },
-  {
-   "id": "8130ea44a0",
-   "url": "https://reclaimthenet.org/uk-court-upholds-facebook-bacon-meme-criminal-record",
-   "title": "UK Court Upholds Criminal Record Over Facebook Bacon Meme",
-   "source": "Reclaim The Net",
-   "published": "2026-12-22T16:24:38+00:00",
-   "image": "https://media.reclaimthenet.org/images/2026/12/O0eB9VlPe9Ev.jpg",
-   "first_seen": "2026-12-22T23:03:58+00:00",
-   "topic": "weird",
-   "headline": "UK COURT UPHOLDS CONVICTION OVER FACEBOOK BACON MEME..."
+   "headline": "NEW FOOTAGE SURFACES IN VEGAS DISAPPEARANCE OF AUSSIE TOURIST...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
   },
   {
    "id": "8a77c7ce7d",
@@ -1161,7 +1151,42 @@
    "image": null,
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "weird",
-   "headline": "LANTERNFLIES REBUILD THEIR WASTE-FLINGING GEAR AS ADULTS..."
+   "headline": "LANTERNFLIES REBUILD THEIR WASTE-FLINGING GEAR AS ADULTS...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning"
+  },
+  {
+   "id": "ad152b89d0",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaUFqUUdSV2N5Mlk5bHJ0S2taNV9wVHdUVTNWOW9fRXRQSF9NWnotNW1pSG5wT25sZlVGU2FTRTEwVWZSQjNyNlJVV2RlOXRDcUdkX2NqdC1RVDZjMDAyaVpZQ1E1aW8zMGxSVE5qcW9vaFlESXJ3MmVHczFWWExBclJ6SVpfbW9ZcUh2d2prYlFFX0FWMHpKelVOcTMtRWlKQW9IQ3V6T2Y4VFBUQWoyeGY5WXBGYWZGWmN1VTBZckFIRkc4VGFNZzZn0gHPAUFVX3lxTE1MNlBpcnMzVThWOVpZU1BRY1k3N3hKdkVCMnUwc1M4VDdKd3NiclZKYVVfMVZGT05wUy05c1dsYmlYdkM2QWlIYXNXcUd0cEhlNHBJSUMyTGNVZ3d0Y2I1SGJSSjdBMlBUc19tdUhvaDYtUVh6bk9TdnJnQ2FLcGRzT1gtQ3A0SEEzbjEtaVlieDJORlRQVG1iS3ZnWXVYWGJ3dXpmdWV6VjhDU29qUjJCSFI1eWdfMWhFQWhwTjc0c0IxenNwaTFwc2V5RGYwWQ?oc=5",
+   "title": "OpenAI, Meta executives hire astrologers and witches to gain an edge in AI race: Report",
+   "source": "Firstpost",
+   "published": "2026-12-23T05:38:54+00:00",
+   "image": null,
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "weird",
+   "headline": "REPORT: AI EXECS HIRE ASTROLOGERS FOR AN EDGE..."
+  },
+  {
+   "id": "627bc5f6a4",
+   "url": "https://nypost.com/2026/12/23/us-news/tsa-discovers-knife-concealed-inside-knee-guards-at-airport-at-baltimore-airport/",
+   "title": "TSA discovers knife concealed inside knee guards at Baltimore airport",
+   "source": "New York Post",
+   "published": "2026-12-23T10:15:00+00:00",
+   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Ftsa-officers-recently-uncovered-concealed-152950706.jpg?w%3D916",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "weird",
+   "headline": "TSA FINDS KNIFE HIDDEN IN KNEE GUARDS..."
+  },
+  {
+   "id": "b2d0c349c9",
+   "url": "https://www.dailymail.com/tvshowbiz/article-16389313/Netflix-star-fights-crazed-woman-broad-daylight-attack-NYC.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Heavily pregnant Netflix star fights off crazed woman during brazen broad daylight attack in NYC",
+   "source": "Daily Mail US",
+   "published": "2026-12-23T10:35:13+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/22/20/113237579-0-image-a-21_1797971552281.jpg",
+   "first_seen": "2026-12-23T11:02:54+00:00",
+   "topic": "weird",
+   "headline": "PREGNANT NETFLIX STAR FIGHTS OFF NYC ATTACKER..."
   },
   {
    "id": "e583cd3dab",
@@ -1172,7 +1197,10 @@
    "image": "https://i4.ytimg.com/vi/sfcj3lUDih4/hqdefault.jpg",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "video",
-   "headline": "WATCH: TUCKER ON THE CEO WHO GAVE AWAY HIS FORTUNE..."
+   "headline": "WATCH: TUCKER ON THE CEO WHO GAVE AWAY HIS FORTUNE...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning",
+   "video": true
   },
   {
    "id": "d499919e74",
@@ -1183,20 +1211,23 @@
    "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F122226NYGGNYP_WP.png",
    "first_seen": "2026-12-22T23:03:58+00:00",
    "topic": "video",
-   "headline": "WATCH: HART SOUNDS ALARM ON KNICKS AS LOSSES MOUNT..."
+   "headline": "WATCH: HART SOUNDS ALARM ON KNICKS AS LOSSES MOUNT...",
+   "editions": 1,
+   "last_edition": "2026-12-23-morning",
+   "video": true
   },
   {
-   "id": "5aa69d9752",
-   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQR3FVYXNQVm9EQkNEUWxmaUcyR0U0bGNYVjNSWHpPSGw0VEE2U3JTY3NtUTI2c0JUbDJfSGw1ZUJtaUpKcDFzUWVuTGhzZ0VzZUJXZ2UwcXlXSUVDcjFpd2ZpSDMwaGxZVjg3NGhRUWNQSXFyUzcwM2RNZVBrQUpoQ25Od2xsUVZfUi1GRE95cmwwQVphT2ZDeG1kMXJpRjhvZ0N5ZVVn?oc=5",
-   "title": "D.D.C.: USCIS Can’t Require Three Years of H-1B Work Assignments",
-   "source": "immigration-analytics.com",
-   "published": "2026-12-22T09:46:10+00:00",
-   "image": null,
-   "first_seen": "2026-12-22T11:03:17+00:00",
-   "topic": "immigration",
-   "headline": "COURT: USCIS CAN'T DEMAND 3 YEARS OF H-1B WORK HISTORY...",
+   "id": "27cd38fd17",
+   "url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss",
+   "title": "Serbia blast death toll rises to 20 as Russia continues to deny involvement",
+   "source": "BBC World",
+   "published": "2026-12-22T12:57:35+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7df8/live/6e7272e0-fe02-11f1-8035-77e944f4cbcf.jpg",
+   "first_seen": "2026-12-22T23:03:58+00:00",
+   "topic": "world",
+   "headline": "SERBIA BLAST TOLL HITS 20 AS RUSSIA DENIES ROLE...",
    "editions": 1,
-   "last_edition": "2026-12-22-evening"
+   "last_edition": "2026-12-23-morning"
   }
  ],
  "seen": {
@@ -4448,7 +4479,167 @@
   "eec545d8b8": "2026-12-22T23:03:58+00:00",
   "200e9a7636": "2026-12-22T23:03:58+00:00",
   "2304298917": "2026-12-22T23:03:58+00:00",
-  "d499919e74": "2026-12-22T23:03:58+00:00"
+  "d499919e74": "2026-12-22T23:03:58+00:00",
+  "a7e07b6b4f": "2026-12-23T11:02:54+00:00",
+  "649300a9a8": "2026-12-23T11:02:54+00:00",
+  "0115debed5": "2026-12-23T11:02:54+00:00",
+  "d4838c8783": "2026-12-23T11:02:54+00:00",
+  "4b2f5f61b1": "2026-12-23T11:02:54+00:00",
+  "db85fc12ae": "2026-12-23T11:02:54+00:00",
+  "16e270f2f2": "2026-12-23T11:02:54+00:00",
+  "456288db42": "2026-12-23T11:02:54+00:00",
+  "dbd113a759": "2026-12-23T11:02:54+00:00",
+  "5d576f7b38": "2026-12-23T11:02:54+00:00",
+  "06b813ddd7": "2026-12-23T11:02:54+00:00",
+  "2379c162ba": "2026-12-23T11:02:54+00:00",
+  "9546cae32b": "2026-12-23T11:02:54+00:00",
+  "60f629f146": "2026-12-23T11:02:54+00:00",
+  "eac243729d": "2026-12-23T11:02:54+00:00",
+  "8848e389bc": "2026-12-23T11:02:54+00:00",
+  "bc7bb9f865": "2026-12-23T11:02:54+00:00",
+  "4c681ebb16": "2026-12-23T11:02:54+00:00",
+  "8bcba7e7ec": "2026-12-23T11:02:54+00:00",
+  "a299198d09": "2026-12-23T11:02:54+00:00",
+  "071c822f6c": "2026-12-23T11:02:54+00:00",
+  "698b50bb7e": "2026-12-23T11:02:54+00:00",
+  "0bb7cd9e59": "2026-12-23T11:02:54+00:00",
+  "80b63eaf2c": "2026-12-23T11:02:54+00:00",
+  "9d15b0513d": "2026-12-23T11:02:54+00:00",
+  "807406c072": "2026-12-23T11:02:54+00:00",
+  "d27938feca": "2026-12-23T11:02:54+00:00",
+  "75354b80f3": "2026-12-23T11:02:54+00:00",
+  "ad152b89d0": "2026-12-23T11:02:54+00:00",
+  "76f288b3e3": "2026-12-23T11:02:54+00:00",
+  "10db156cac": "2026-12-23T11:02:54+00:00",
+  "f9edfce378": "2026-12-23T11:02:54+00:00",
+  "f1acfbaf01": "2026-12-23T11:02:54+00:00",
+  "640c3975e1": "2026-12-23T11:02:54+00:00",
+  "334924e6aa": "2026-12-23T11:02:54+00:00",
+  "a2e032a4e1": "2026-12-23T11:02:54+00:00",
+  "c47bff22d8": "2026-12-23T11:02:54+00:00",
+  "ea9bab6167": "2026-12-23T11:02:54+00:00",
+  "1ad9ddcc6e": "2026-12-23T11:02:54+00:00",
+  "108d0ad1c8": "2026-12-23T11:02:54+00:00",
+  "9965781eb7": "2026-12-23T11:02:54+00:00",
+  "191e374aae": "2026-12-23T11:02:54+00:00",
+  "5548c3e71c": "2026-12-23T11:02:54+00:00",
+  "b19952c677": "2026-12-23T11:02:54+00:00",
+  "b449089e36": "2026-12-23T11:02:54+00:00",
+  "b01b81f23c": "2026-12-23T11:02:54+00:00",
+  "69704f47b1": "2026-12-23T11:02:54+00:00",
+  "1b0a9848ed": "2026-12-23T11:02:54+00:00",
+  "3876258842": "2026-12-23T11:02:54+00:00",
+  "2e7a91c2b9": "2026-12-23T11:02:54+00:00",
+  "76a316d2d3": "2026-12-23T11:02:54+00:00",
+  "14e3f4f850": "2026-12-23T11:02:54+00:00",
+  "028c9d8a27": "2026-12-23T11:02:54+00:00",
+  "4d7936ea7a": "2026-12-23T11:02:54+00:00",
+  "0d875172ed": "2026-12-23T11:02:54+00:00",
+  "775e34264f": "2026-12-23T11:02:54+00:00",
+  "96cb2a1f8e": "2026-12-23T11:02:54+00:00",
+  "b2d0c349c9": "2026-12-23T11:02:54+00:00",
+  "a3968a4bc1": "2026-12-23T11:02:54+00:00",
+  "dae99e8da7": "2026-12-23T11:02:54+00:00",
+  "e0358021e0": "2026-12-23T11:02:54+00:00",
+  "f5bcd351c3": "2026-12-23T11:02:54+00:00",
+  "f832080bea": "2026-12-23T11:02:54+00:00",
+  "e78c2b5442": "2026-12-23T11:02:54+00:00",
+  "d947cec3e8": "2026-12-23T11:02:54+00:00",
+  "7c68ea48c1": "2026-12-23T11:02:54+00:00",
+  "582d437660": "2026-12-23T11:02:54+00:00",
+  "4e8cf0e598": "2026-12-23T11:02:54+00:00",
+  "f217ef06af": "2026-12-23T11:02:54+00:00",
+  "63a71858c1": "2026-12-23T11:02:54+00:00",
+  "37de90d2b8": "2026-12-23T11:02:54+00:00",
+  "44ed0b52f7": "2026-12-23T11:02:54+00:00",
+  "5576dcb8de": "2026-12-23T11:02:54+00:00",
+  "f56abc4d2d": "2026-12-23T11:02:54+00:00",
+  "114538b5d9": "2026-12-23T11:02:54+00:00",
+  "af5ddbcad4": "2026-12-23T11:02:54+00:00",
+  "d6e71a02d5": "2026-12-23T11:02:54+00:00",
+  "09458af0ca": "2026-12-23T11:02:54+00:00",
+  "04768e572b": "2026-12-23T11:02:54+00:00",
+  "bd60916e16": "2026-12-23T11:02:54+00:00",
+  "86bb829953": "2026-12-23T11:02:54+00:00",
+  "953e903d3d": "2026-12-23T11:02:54+00:00",
+  "b89601a6c7": "2026-12-23T11:02:54+00:00",
+  "0dac18fd3f": "2026-12-23T11:02:54+00:00",
+  "36960566ab": "2026-12-23T11:02:54+00:00",
+  "b0f8fbe811": "2026-12-23T11:02:54+00:00",
+  "b1d970ac47": "2026-12-23T11:02:54+00:00",
+  "b9c56ec37a": "2026-12-23T11:02:54+00:00",
+  "8a75df79b8": "2026-12-23T11:02:54+00:00",
+  "df97b31c12": "2026-12-23T11:02:54+00:00",
+  "6635f96571": "2026-12-23T11:02:54+00:00",
+  "796b66787e": "2026-12-23T11:02:54+00:00",
+  "de12a778f5": "2026-12-23T11:02:54+00:00",
+  "2bc3c9b332": "2026-12-23T11:02:54+00:00",
+  "16e4dc98f1": "2026-12-23T11:02:54+00:00",
+  "484b1a101a": "2026-12-23T11:02:54+00:00",
+  "32fa21c3ae": "2026-12-23T11:02:54+00:00",
+  "4da03e18b2": "2026-12-23T11:02:54+00:00",
+  "442683dd5e": "2026-12-23T11:02:54+00:00",
+  "e52fd2876a": "2026-12-23T11:02:54+00:00",
+  "bb55c0946b": "2026-12-23T11:02:54+00:00",
+  "9def26dce2": "2026-12-23T11:02:54+00:00",
+  "b3bcb2584e": "2026-12-23T11:02:54+00:00",
+  "4b2cae0e88": "2026-12-23T11:02:54+00:00",
+  "608b1ef32e": "2026-12-23T11:02:54+00:00",
+  "a9266376c6": "2026-12-23T11:02:54+00:00",
+  "d80cc04618": "2026-12-23T11:02:54+00:00",
+  "b28d14f3a0": "2026-12-23T11:02:54+00:00",
+  "fb3f12de3b": "2026-12-23T11:02:54+00:00",
+  "02ddb0c39a": "2026-12-23T11:02:54+00:00",
+  "7da2fe6a7c": "2026-12-23T11:02:54+00:00",
+  "94fe9027d0": "2026-12-23T11:02:54+00:00",
+  "879113fe5b": "2026-12-23T11:02:54+00:00",
+  "7ea072646d": "2026-12-23T11:02:54+00:00",
+  "1e8d367a8f": "2026-12-23T11:02:54+00:00",
+  "9cde53a75a": "2026-12-23T11:02:54+00:00",
+  "629b9bc111": "2026-12-23T11:02:54+00:00",
+  "1ad7c65ecf": "2026-12-23T11:02:54+00:00",
+  "afbb39e22b": "2026-12-23T11:02:54+00:00",
+  "6db9b94d7d": "2026-12-23T11:02:54+00:00",
+  "3bd3e5fb9b": "2026-12-23T11:02:54+00:00",
+  "e0a30c140a": "2026-12-23T11:02:54+00:00",
+  "cf2bbdc8a9": "2026-12-23T11:02:54+00:00",
+  "5a9ce4e42e": "2026-12-23T11:02:54+00:00",
+  "52f565c5e7": "2026-12-23T11:02:54+00:00",
+  "57a9cd75cf": "2026-12-23T11:02:54+00:00",
+  "f2426b1faf": "2026-12-23T11:02:54+00:00",
+  "47c588dc66": "2026-12-23T11:02:54+00:00",
+  "8063f6c120": "2026-12-23T11:02:54+00:00",
+  "ffc880ae83": "2026-12-23T11:02:54+00:00",
+  "524f57ac58": "2026-12-23T11:02:54+00:00",
+  "c4cf0e515a": "2026-12-23T11:02:54+00:00",
+  "627bc5f6a4": "2026-12-23T11:02:54+00:00",
+  "83f9fd2d97": "2026-12-23T11:02:54+00:00",
+  "a56f41fe71": "2026-12-23T11:02:54+00:00",
+  "e265c176be": "2026-12-23T11:02:54+00:00",
+  "683e749bfb": "2026-12-23T11:02:54+00:00",
+  "437ad48594": "2026-12-23T11:02:54+00:00",
+  "14f3707b7b": "2026-12-23T11:02:54+00:00",
+  "50683b9d09": "2026-12-23T11:02:54+00:00",
+  "1b6f77764a": "2026-12-23T11:02:54+00:00",
+  "00537b900a": "2026-12-23T11:02:54+00:00",
+  "59f815a967": "2026-12-23T11:02:54+00:00",
+  "cfcd2c7625": "2026-12-23T11:02:54+00:00",
+  "affbdf6d92": "2026-12-23T11:02:54+00:00",
+  "38de110645": "2026-12-23T11:02:54+00:00",
+  "8b8905734e": "2026-12-23T11:02:54+00:00",
+  "e7cb7e8989": "2026-12-23T11:02:54+00:00",
+  "d33352de56": "2026-12-23T11:02:54+00:00",
+  "15b2b4ad74": "2026-12-23T11:02:54+00:00",
+  "3d002b4e72": "2026-12-23T11:02:54+00:00",
+  "7818f64a0e": "2026-12-23T11:02:54+00:00",
+  "8e730c3571": "2026-12-23T11:02:54+00:00",
+  "daee1fae61": "2026-12-23T11:02:54+00:00",
+  "867e33fc03": "2026-12-23T11:02:54+00:00",
+  "836d2f98ec": "2026-12-23T11:02:54+00:00",
+  "6e9dbb96d8": "2026-12-23T11:02:54+00:00",
+  "1c8d614d1a": "2026-12-23T11:02:54+00:00",
+  "576c49b70c": "2026-12-23T11:02:54+00:00",
+  "6f47df744e": "2026-12-23T11:02:54+00:00"
  },
- "notes": "Both immigration_enforcement and h1b_workforce benched this edition; dropped all 7 held-over H-1B links, ran only the standing non-cooperation exception (NYPD 38-releases case) plus one genuinely-big national item (DHS Somali self-deport order, stacked with the Minnesota welfare figures) -- 2 storie"
+ "notes": "Top swapped to Eastwood's death (must_run, new since last edition); old top/flash demoted into items. Built 6 stacks (Eastwood tributes, Kelce/Clark gifts, Cohn/Clark, Somali-deport+welfare detail, Timberlake doc, Anthropic-agents-cheating). Skipped H-1B and election-integrity (both benched this rot"
 }
