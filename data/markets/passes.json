@@ -11819,5 +11819,24 @@
 "day": 58,
 "pass": 2,
 "no": "58.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-23",
+"at": "2026-12-23T14:51:24+00:00",
+"href": "movers/2026-12-23-0751.html",
+"syms": [
+"DIS",
+"MSTR",
+"SPCX"
+],
+"heads": [
+"DIS +2.7% on 1.7x volume, new 52-week high"
+],
+"extra": "1 qualifiers",
+"live": true,
+"day": 58,
+"pass": 3,
+"no": "58.3"
 }
 ]
