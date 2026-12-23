@@ -11875,5 +11875,39 @@
 "day": 58,
 "pass": 5,
 "no": "58.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-23",
+"at": "2026-12-23T19:13:11+00:00",
+"href": "movers/2026-12-23-1213.html",
+"syms": [],
+"heads": [],
+"extra": "0 qualifiers",
+"live": true,
+"day": 58,
+"pass": 6,
+"no": "58.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-23",
+"at": "2026-12-23T19:17:00+00:00",
+"href": "2026-12-23.html#pass-midday",
+"syms": [
+"LYNX",
+"ITG",
+"BRVE"
+],
+"heads": [
+"Lyntris Falls 4.7% In Light Trade After Armed Drone Order Rally",
+"ITG Slips 4.4% After Month-Long Rebound On 49% Revenue Growth",
+"Braveheart Bio Drops 11.6% As Heart Drug Rally Gives Back Ground"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 58,
+"pass": 7,
+"no": "58.7"
 }
 ]
