@@ -11959,5 +11959,39 @@
 "day": 58,
 "pass": 10,
 "no": "58.10"
+},
+{
+"kind": "premarket",
+"date": "2026-12-24",
+"at": "2026-12-24T13:53:41+00:00",
+"href": "2026-12-24.html#premarket",
+"syms": [],
+"heads": [],
+"extra": "0 movers",
+"live": false,
+"day": 59,
+"pass": 1,
+"no": "59.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-24",
+"at": "2026-12-24T13:56:21+00:00",
+"href": "2026-12-24.html#pass-premarket",
+"syms": [
+"GE",
+"LHX",
+"CEG"
+],
+"heads": [
+"GE Aerospace Climbs 2.3% As Ohio Engine Expansion Looms",
+"L3Harris Holds Its Ground After $6 Billion Military Communications Contract",
+"Constellation Energy Extends Weeklong Run As Grid Shortfall Warnings Mount"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 59,
+"pass": 2,
+"no": "59.2"
 }
 ]
