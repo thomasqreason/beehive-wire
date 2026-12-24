@@ -12014,5 +12014,41 @@
 "day": 59,
 "pass": 3,
 "no": "59.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-24",
+"at": "2026-12-24T15:51:27+00:00",
+"href": "movers/2026-12-24-0851.html",
+"syms": [
+"MSTR"
+],
+"heads": [],
+"extra": "0 qualifiers",
+"live": true,
+"day": 59,
+"pass": 4,
+"no": "59.4"
+},
+{
+"kind": "open",
+"date": "2026-12-24",
+"at": "2026-12-24T15:55:14+00:00",
+"href": "2026-12-24.html#pass-open",
+"syms": [
+"ATTO",
+"SHOP",
+"V"
+],
+"heads": [
+"Attovia Therapeutics Jumps 5% As Itch-Relief Drug Maker Eyes Phase 2",
+"Shopify Hits New High Even As Cathie Wood's ARK Sells $10 Million",
+"Visa Climbs To New High As Canadian E-Commerce Growth Outpaces U.S."
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 59,
+"pass": 5,
+"no": "59.5"
 }
 ]
