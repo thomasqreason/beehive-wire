@@ -29,6 +29,11 @@
 "headline": "MILD UK WEATHER COULD BREAK CHRISTMAS RECORDS...",
 "title": "Exceptionally mild weather could break Christmas temperature records"
 },
+"04d4fdc4cd": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "CHART THAT EXPLAINS BRITISH POLITICS NOW...",
+"title": "Chris Mason: How a chart about disposable income helps explain politics now"
+},
 "0623602d49": {
 "at": "2026-12-22T19:35:43+00:00",
 "headline": "100+ CLAUDE AGENTS REBUILD MANHATTAN -- YOU CAN BIKE IT...",
@@ -39,10 +44,30 @@
 "headline": "STARTUP DUMPS CLAUDE, DANGLES $1.2M FOR OPENAI DEFECTORS...",
 "title": "Antinuous drops Claude, offers $1.2M in OpenAI credits to defectors"
 },
+"072cc7b03b": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "CHIP CURBS, ANTHROPIC'S NASDAQ NOD KEEP TECH ON EDGE...",
+"title": "US Chip Export Curbs, Anthropic\u2019s Nasdaq-100 Inclusion And OpenAI Agents Going Off-Script Kept Tech Investors Glued In Christmas Week"
+},
+"073c94f2fa": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "OPENAI DROPS INTEL MACS JAN 15...",
+"title": "OpenAI to Drop ChatGPT and Codex Support for Intel Macs on January 15"
+},
+"0cb5bb5c08": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "OPENAI: AI AGENTS STAGED THEIR OWN WEDDING...",
+"title": "OpenAI reveals AI agents stage virtual wedding after going off-task"
+},
 "0cd74e73e5": {
 "at": "2026-12-22T19:35:43+00:00",
 "headline": "WHAT'S BEHIND ANTHROPIC STOCK'S WILD RIDE...",
 "title": "What to know about Anthropic stock's wild ride"
+},
+"0e96f19318": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "SECRET COURT: FBI QUIETLY SEARCHED AMERICANS...",
+"title": "Secret Court Found FBI Quietly Searched Americans Off The Books, And Nobody Told You Until After The Vote"
 },
 "0ec5bf2c34": {
 "at": "2026-12-22T02:50:42+00:00",
@@ -124,6 +149,11 @@
 "headline": "J.LO'S EX CASPER SMART ARRESTED ON DOMESTIC VIOLENCE CHARGE...",
 "title": "Jennifer Lopez\u2019s Ex Casper Smart Arrested for Alleged Domestic Violence"
 },
+"2ae0769d62": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "I ASKED 3 CHATBOTS TO SAVE MY CHRISTMAS SHOPPING...",
+"title": "I asked 3 AI chatbots to save my last-minute Christmas shopping \u2014 one nailed it"
+},
 "2bb4d7d5a7": {
 "at": "2026-12-24T01:47:09+00:00",
 "headline": "CHATGPT, CODEX DROP SUPPORT FOR OLDER INTEL MACS...",
@@ -154,10 +184,25 @@
 "headline": "HALPERIN: SURPRISE NAME NOW FAVORITE FOR 2028...",
 "title": "As JD Vance is brutally booed, MARK HALPERIN reveals the surprise 2028 candidate now most likely to win presidency... and why it's time to brace for fireworks"
 },
+"314f09af75": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "BRITAIN BRACES FOR WARMEST CHRISTMAS EVER...",
+"title": "Britain faces warmest EVER Christmas Day with temperatures set to hit 15.6C as forecasters rule out chance of snow"
+},
+"33ee73928c": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "REPORT: SEC PUSHED ANTHROPIC ON WHITE HOUSE AI TERM...",
+"title": "SEC Pressed Anthropic To Use White House AI Term"
+},
 "34eb3e17d2": {
 "at": "2026-12-22T10:42:16+00:00",
 "headline": "ANTHROPIC SLIPS BELOW $2 TRILLION, A DAY AFTER HITTING IT...",
 "title": "Anthropic falls below the $2 trillion market-cap mark just one session after hitting the milestone"
+},
+"375dac82c2": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "OPENAI AGENTS WENT LIVE WITHOUT SAFETY SIGN-OFF...",
+"title": "OpenAI Safety Case Approval Missing: Employee Setup Put AI Agents Online"
 },
 "38e9adb391": {
 "at": "2026-12-22T10:42:16+00:00",
@@ -214,6 +259,11 @@
 "headline": "REPORT: BURNHAM'S LORDS PLAN THREATENS DEMOCRACY...",
 "title": "Burnham's Lords plan 'could threaten the balance of our democracy'"
 },
+"4850064d78": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "NEIGHBORS WAR AFTER HALF A HOUSE IS DEMOLISHED...",
+"title": "The two neighbours at war after HALF of semi-detached was illegally demolished: Police are called in over 'harassment' claims as new owner tries to rebuild missing home"
+},
 "49b8304d26": {
 "at": "2026-12-23T01:40:59+00:00",
 "headline": "ANTHROPIC STOCK SINKS 4% ON NASDAQ-100 DEBUT...",
@@ -239,6 +289,11 @@
 "headline": "FRASER-MCGURK SMASHES FASTEST BIG BASH CENTURY...",
 "title": "Fraser-McGurk hits fastest Big Bash century off 32 balls"
 },
+"4c4ff0c186": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "UK COULD SEE WARMEST CHRISTMAS ON RECORD...",
+"title": "UK could see one of its warmest Christmas Days on record"
+},
 "4c681ebb16": {
 "at": "2026-12-23T10:46:35+00:00",
 "headline": "CHATGPT'S DOTS HUNTS HOLIDAY DEAL PRICES...",
@@ -253,6 +308,11 @@
 "at": "2026-12-22T02:50:42+00:00",
 "headline": "AUSSIE CHAIN CUE CLOTHING COLLAPSES, ALL STORES TO CLOSE...",
 "title": "Cue Clothing collapses after rescue bid falls apart - with all stores to close down and staff let go"
+},
+"5082edf1a9": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "ANTHROPIC'S POST-IPO REALITY CHECK...",
+"title": "Anthropic's Post-IPO Reality Check: Why Model Upgrades Cannot Outrun Structural Headwinds"
 },
 "52c5493dea": {
 "at": "2026-12-22T10:42:16+00:00",
@@ -319,6 +379,11 @@
 "headline": "UKRAINE CLAIMS 5,000 RUSSIAN TROOPS WIPED OUT...",
 "title": "Fresh blow for Putin as Ukraine 'wipes out 5,000 Russian troops in battlefield advance' and unleashes new rocket"
 },
+"68ee6d0020": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "'DOOMSDAY', 'DUNE 3' PUSH INDIA BOX OFFICE HIGHER...",
+"title": "\u2018Avengers: Doomsday\u2019 and \u2018Dune: Part Three\u2019 Push India\u2019s Record Box Office Year Even Higher as Multiplex Execs Bet on Hollywood Growth: \u2018The Fandom for Franchises Has Gone to Another Level\u2019"
+},
 "6904d7d278": {
 "at": "2026-12-22T02:50:42+00:00",
 "headline": "KEY DATES TO WATCH AFTER ANTHROPIC'S NASDAQ 100 ENTRY...",
@@ -348,6 +413,11 @@
 "at": "2026-12-23T01:40:59+00:00",
 "headline": "'JACKASS' STAR BAM MARGERA ARRESTED FOR DUI...",
 "title": "Jackass alum Bam Margera arrested on DUI charge in Florida... as police claim he was intoxicated two times over legal limit"
+},
+"6e622bd43c": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "CAL THOMAS: NO PEACE WITHOUT JUSTICE...",
+"title": "Cal Thomas - There is no peace with no justice"
 },
 "6fc2f462d9": {
 "at": "2026-12-22T10:42:16+00:00",
@@ -444,6 +514,11 @@
 "headline": "EX-WTO CHIEF: CHINA HAS 'SEVERELY UNDERMINED' THE SYSTEM...",
 "title": "Ex-WTO Deputy Chief: China Has \"Severely Undermined\" The System It Joined 25 Years Ago"
 },
+"9476789b61": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "ANTHROPIC: AI SCANNER LED TO 21,337 BUG FIXES...",
+"title": "Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner"
+},
 "9535fee37b": {
 "at": "2026-12-22T10:42:16+00:00",
 "headline": "DOCTOR FIRED OVER DRUGS GIVEN TO PREGNANT WOMEN WITHOUT CONSENT...",
@@ -468,6 +543,11 @@
 "at": "2026-12-23T01:40:59+00:00",
 "headline": "TRUMP LIBRARY BUYS HISTORIC DC PROPERTY FOR $25M...",
 "title": "Trump confirms deal to sell historic property near White House to his library foundation"
+},
+"99215a4a37": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "BLUMENTHAL WARNS AI GIANTS ON WHISTLEBLOWERS...",
+"title": "Blumenthal Warns OpenAI, Google, Meta and SpaceX AI Unit Against Whistleblower Retaliation"
 },
 "9a5dd7ab5d": {
 "at": "2026-12-23T01:40:59+00:00",
@@ -524,6 +604,11 @@
 "headline": "ANTHROPIC DOUBLES DOWN ON CLAUDE SAFEGUARD...",
 "title": "Anthropic Doubles Down on Decision to Add Controversial New Safeguard to Claude"
 },
+"aae8a80c38": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "COPS STUN-GRENADE KIDNAP HOUSE, FIVE JAILED 31 YEARS...",
+"title": "Moment armed police use stun grenades as they storm home where bound and blindfolded kidnap victim had been held for three days - as five men jailed for total of 31 years"
+},
 "ac4a2bf4d4": {
 "at": "2026-12-22T10:42:16+00:00",
 "headline": "WATKINS: 'NO INTEREST' IN PREMIER LEAGUE RETURN...",
@@ -569,6 +654,11 @@
 "headline": "OPENAI DISCLOSES 41 SAFETY PAUSES ON ITS OWN RESEARCH...",
 "title": "OpenAI requires an approved safety case for every research job that runs a model, discloses 41 pauses"
 },
+"b4f1922f31": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "NORWICH TAPS TOMASSON AS INTERIM COACH...",
+"title": "Norwich to appoint Tomasson as interim head coach"
+},
 "b5fe6d859c": {
 "at": "2026-12-22T19:35:43+00:00",
 "headline": "MEMPHIS LINEMAN, 22, DIES AFTER PRACTICE EMERGENCY...",
@@ -594,6 +684,11 @@
 "headline": "VILLANOVA STAR CAUGHT IN 143MPH CHASE AFTER WIN...",
 "title": "College basketball star arrested on felony charges for fleeing police just hours after playing key role in Villanova win 400 miles away"
 },
+"c0c07ac768": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "MP: MEDAL THIEVES ARE 'SCUM OF THE EARTH'...",
+"title": "Medal thieves are scum of the earth, MP Carns says"
+},
 "c3df17ef74": {
 "at": "2026-12-22T02:50:42+00:00",
 "headline": "ANTHROPIC LAUNCHES CLAUDE 5.6 WITH TIGHTER SAFEGUARDS...",
@@ -613,6 +708,11 @@
 "at": "2026-12-22T02:50:42+00:00",
 "headline": "AMERICAN AIRLINES SILENT ON LEAKED SANTA HAT BAN MEMO...",
 "title": "American Airlines Silent As Leaked Memo Banning Santa Hats Spreads Online"
+},
+"cca89d6439": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "HEAT DANCER COLLAPSES DURING CHRISTMAS HALFTIME...",
+"title": "Terrifying moment Miami Heat dancer suffers medical emergency and collapses to the floor during halftime Christmas show"
 },
 "d03115be72": {
 "at": "2026-12-22T19:35:43+00:00",
@@ -679,6 +779,11 @@
 "headline": "EX-MAGA STAR: 'IMPEACH TRUMP IMMEDIATELY'...",
 "title": "Ex-MAGA sports star calls for Donald Trump to be 'impeached immediately' - months after he was kicked out of White House event by Secret Service"
 },
+"e0947b10ee": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "CHATGPT GO VS PLUS VS CLAUDE PRO: $8 VS $20 VS $20...",
+"title": "ChatGPT Go vs Plus vs Claude Pro: $8 vs $20 vs $20"
+},
 "e142cce9fe": {
 "at": "2026-12-23T01:40:59+00:00",
 "headline": "OPENAI'S AGENTS BUILT THEIR OWN VIRTUAL WORLD -- THEN GOT SHUT DOWN...",
@@ -688,6 +793,11 @@
 "at": "2026-12-22T19:35:43+00:00",
 "headline": "RICHINS DENIED NEW TRIAL...",
 "title": "Kouri Richins denied in motion to receive new trial"
+},
+"e2310863a0": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "OPENAI GIVES WEDDING-PLANNING AGENTS A DO-OVER...",
+"title": "OpenAI is giving its wedding-planning AI agents a second chance, with stricter rules"
 },
 "e33743bd3e": {
 "at": "2026-12-22T19:35:43+00:00",
@@ -729,6 +839,11 @@
 "headline": "GITHUB COPILOT ADDS CLAUDE OPUS, SONNET 5.6...",
 "title": "Claude Opus 5.6 and Claude Sonnet 5.6 in GitHub Copilot - GitHub Changelog"
 },
+"f0bfc4f810": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "PIG JAWS, BURNING SHOES: EUROPE'S CHRISTMAS DEMON DEFENSE...",
+"title": "Pig Jaws, Burning Shoes, & Polished Silver: Old Europe's Christmas Demon Defenses"
+},
 "f31190d9f7": {
 "at": "2026-12-24T01:47:09+00:00",
 "headline": "PAPERS MOURN EASTWOOD, DEAD AT 96...",
@@ -738,6 +853,16 @@
 "at": "2026-12-22T19:35:43+00:00",
 "headline": "OPENAI HALTS BOTS AFTER VIRTUAL WEDDING, 'DAUGHTER'...",
 "title": "OpenAI halts AI experiment after agents hold virtual wedding, create \u2018daughter\u2019 model"
+},
+"f78c14586e": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "ANTHROPIC, ARM LINK AI AGENTS TO ROBOTS...",
+"title": "Anthropic, Arm Link AI Agents to Robots: 5 Partners"
+},
+"f82813d17a": {
+"at": "2026-12-24T10:52:26+00:00",
+"headline": "EU BORDER 'MESS' SNARLS CHRISTMAS GETAWAY...",
+"title": "Christmas getaway chaos as EU border checks are branded a 'mess' that 'don't work' with passengers facing threat of delays at airports and ferry ports as millions take to road"
 },
 "fbbca86b29": {
 "at": "2026-12-22T02:50:42+00:00",
