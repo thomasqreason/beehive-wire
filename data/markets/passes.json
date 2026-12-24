@@ -11993,5 +11993,26 @@
 "day": 59,
 "pass": 2,
 "no": "59.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-24",
+"at": "2026-12-24T14:51:41+00:00",
+"href": "movers/2026-12-24-0751.html",
+"syms": [
+"GNRC",
+"SHOP",
+"MSTR",
+"CRCL"
+],
+"heads": [
+"GNRC +5.2% on 1.6x volume, still in buy range after breakout",
+"SHOP +2.9% on 1.6x volume, breakout past buy point"
+],
+"extra": "2 qualifiers",
+"live": true,
+"day": 59,
+"pass": 3,
+"no": "59.3"
 }
 ]
