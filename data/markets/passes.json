@@ -12097,5 +12097,42 @@
 "day": 59,
 "pass": 8,
 "no": "59.8"
+},
+{
+"kind": "movers",
+"date": "2026-12-24",
+"at": "2026-12-24T23:17:00+00:00",
+"href": "movers/2026-12-24-1617.html",
+"syms": [],
+"heads": [],
+"extra": "0 qualifiers",
+"live": false,
+"day": 59,
+"pass": 9,
+"no": "59.9"
+},
+{
+"kind": "edition",
+"date": "2026-12-24",
+"at": "2026-12-24T23:23:36+00:00",
+"href": "2026-12-24.html",
+"syms": [
+"V",
+"TKO",
+"MA",
+"TMO"
+],
+"heads": [
+"Visa Hits New High; Canadian E-Commerce Growth Outpaces U.S.",
+"TKO Group Climbs To New High Amid Formula One Takeover Talk",
+"Mastercard Gains 1.8% To New High Alongside Visa On Christmas Eve",
+"Thermo Fisher Hits New High With Index Addition, Bioproduction In Focus",
+"Company of the Day: Rubrik Hits New High After Wedbush Names It A 2027 Top Pick"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 59,
+"pass": 10,
+"no": "59.10"
 }
 ]
