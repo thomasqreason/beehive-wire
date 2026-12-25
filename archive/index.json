@@ -2242,5 +2242,16 @@
   "iso": "2026-12-24T16:13:46-07:00",
   "top": "WINTER STORM KNOCKS OUT POWER TO 250,000 BEFORE CHRISTMAS...",
   "count": 100
+ },
+ {
+  "no": 205,
+  "file": "2026-12-25-morning.html",
+  "date": "2026-12-25",
+  "slot": "morning",
+  "edition": "Morning Edition",
+  "time": "4:15 a.m.",
+  "iso": "2026-12-25T04:15:12-07:00",
+  "top": "TRUMP TO SIGN CHINA CHIP CURBS...",
+  "count": 98
  }
 ]

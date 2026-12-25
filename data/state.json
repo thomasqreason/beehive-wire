@@ -2,105 +2,77 @@
  "rationed": {
   "mormon_wives": "2026-12-24T23:13:46+00:00"
  },
- "updated": "2026-12-24T23:13:46+00:00",
+ "updated": "2026-12-25T11:15:12+00:00",
  "top": {
-  "id": "8a7194690d",
-  "url": "https://www.aljazeera.com/news/2026/12/24/raging-storm-leaves-more-than-250000-us-homes-powerless-before-christmas?traffic_source=rss",
-  "title": "Raging storm leaves more than 250,000 US homes powerless before Christmas",
+  "id": "22158a2f10",
+  "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know?traffic_source=rss",
+  "title": "Trump set to sign bill seeking AI chip curbs on China: What we know",
   "source": "Al Jazeera",
-  "published": "2026-12-24T12:00:00+00:00",
-  "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b2d6cfa99fa-1798139130.jpg?resize=1920%2C1440",
-  "first_seen": "2026-12-24T23:13:46+00:00",
+  "published": "2026-12-25T08:54:51+00:00",
+  "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-12-16T223020Z_1918226891_RC2UCZ9WTK05_RTRMADP_3_NVIDIA-CEO-LUTNICK-CHINA-1797813528.jpg?resize=1920%2C1440",
+  "first_seen": "2026-12-25T11:15:12+00:00",
   "topic": "iran_mideast",
-  "headline": "WINTER STORM KNOCKS OUT POWER TO 250,000 BEFORE CHRISTMAS...",
+  "headline": "TRUMP TO SIGN CHINA CHIP CURBS...",
   "urgent": false
  },
  "flash": [
   {
-   "id": "853ba80b35",
-   "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
-   "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
-   "source": "BBC",
-   "published": "2026-12-24T21:22:33+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4652/live/ac6a4980-ffe0-11f1-8be5-5f5c379dfdb9.jpg",
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "politics_culture_world",
-   "headline": "FLIGHT CHAOS, FLOOD WARNINGS AS STORM SLAMS US COAST..."
-  },
-  {
-   "id": "69def6e2a1",
-   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOTNtZVp2OVB6NTE0ckwxdXlaYUg4SGR6Q1RZbm5FdF9rQU1XdG41ZWdYV3lscUxGUlQwVFFDcThLRzgwRTVxMVZ5NEVNcVBKNVI0UnYyY1FyWUExMHdFcjRSTTNEcWo1ZzVydllsWWhQSktjWW1jR3htck9PdUVvWTVfb0s1VGY4WmFkSHhydzNMaDh1OEpidkYwU1RINXBBeFAxSy1RRWpTaGlLQWctal9fVWliZUhxeGxqXzVVcDFMV0dYeWJDYzZnRFpKeFE?oc=5",
-   "title": "Anthropic stock soars past $2 trillion as its AI agents put each other to work",
-   "source": "Investing.com",
-   "published": "2026-12-24T19:17:38+00:00",
+   "id": "7d1762167d",
+   "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNVnV5R3VOQy1iS1RMZUZheTZGRWN1eElJUUNQVzZsaWFfSHRJei1valpNdEpPS1hDNVk4N0hzLTY2dVV2WkNGM2tGejhrUk9vOHZYT2hwMEFwMjVVTmhVdFF3cVpkb2VfVXZvaWU0WlVkbDFNRXdDbzYtbGFrUk5jRGFyX0NtRUt1LTAxbE40cWZwd0ZBNGFNMllsUTBsN3JpQ3pWU0thZ2lWN0d2R1RGR1NoZkRpRlV1Uk9RZm5lZnRsZmZyRE41S0R5SFAtWEkzdTdyNkJsaFRmemE2ejZMX2dwaWNfWXlMNGkwZEJTbFN4TEpRdW5V?oc=5",
+   "title": "Stock Market Today, Dec. 24: Anthropic Stock Hits Record High, Putting Its $2 Trillion Valuation in Focus",
+   "source": "The Motley Fool",
+   "published": "2026-12-24T21:48:42+00:00",
    "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "business_ai",
-   "headline": "ANTHROPIC STOCK TOPS $2 TRILLION AS AI AGENTS 'MARRY' EACH OTHER..."
+   "headline": "ANTHROPIC STOCK HITS RECORD, $2 TRILLION IN SIGHT..."
   },
   {
-   "id": "c020ba3789",
-   "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxON2JoT21zUzYzUkFlX2RCSWJWTmxZQzhzd0R0Z0dvcVBlNG81akhzaTlPa1dHemRYeUh5aVlld25BeU93QUs4ejdEQllJbTFXSlBJOVg5aTAtQ2l1VVR1emlwSVlIMnUyTzZRdDNqSThINE83OGVRNGhfYTRlTjVTcnY0S09ZUWpFaUNzUnQ5TTFVQ3IwaEpYWEpYNlc2NU9tckpGZ2tBYUJWOEFOQVJhZHMxTnVqakhadm5TOTVmS041RXZJQTZNdHJZMk9QclQ2cmdickJWTWxjT01TMkJwLTY2UGp5dGE4UXFCeA?oc=5",
-   "title": "‘We Got What We Deserved’: Donald Trump Is In Deep Trouble Now as a Retiring Senator in His Own Party Sums Up the Midterms",
-   "source": "National Security Journal",
-   "published": "2026-12-23T22:49:14+00:00",
+   "id": "e83c159901",
+   "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+   "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+   "source": "BBC",
+   "published": "2026-12-25T03:16:22+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d983/live/18d37b20-0016-11f2-857b-116d6e26972c.jpg",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "politics_culture_world",
+   "headline": "UKRAINE-RUSSIA CHRISTMAS TRUCE HOLDS AS POPE PRAYS FOR PEACE..."
+  },
+  {
+   "id": "0609d45cd4",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSS1fR1dvTXJhVFN4Y044a3IwMXAzME5VeUtHYWdHNVA3eGlwT1daV0dIdk93eGZtSndTR1NETF9FTHI3WEw1azFlYTllWEcxSk9ZRTFGSzRvcnlOMEdDaERXWUhlRUQxME9NQ1RnS0JkY1FaM2RsMjRvSXFtT0p6Rldzd2tueEVUSVJPUy1ZNjFDODVHdXFIaA?oc=5",
+   "title": "Trump set to add new sweeping tariffs, undeterred by midterms defeat: report",
+   "source": "DD News",
+   "published": "2026-12-24T11:12:41+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "elections",
-   "headline": "ERNST: GOP 'GOT WHAT WE DESERVED' IN MIDTERMS...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "headline": "TRUMP SET TO ADD TARIFFS, UNDETERRED BY MIDTERM LOSS..."
   }
  ],
  "items": [
   {
-   "id": "3c6efd1dc4",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/gazas-last-specialist-childrens-hospital-faces-closure-within-24-hours",
-   "title": "Gaza’s last specialist children’s hospital faces closure within 24 hours",
+   "id": "16ceaffd77",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/report-israeli-military-data-shows-it-choked-aid-gaza-breach-trump-plan",
+   "title": "Report: Israeli military data shows it choked off aid to Gaza in breach of Trump plan",
    "source": "Middle East Eye",
-   "published": "2026-12-24T10:30:26+00:00",
+   "published": "2026-12-24T23:05:51+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "iran_mideast",
-   "headline": "GAZA'S LAST CHILDREN'S HOSPITAL FACES CLOSURE...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "headline": "REPORT: ISRAEL CHOKED OFF GAZA AID, BROKE TRUMP PLAN..."
   },
   {
-   "id": "52460e584a",
-   "url": "https://www.middleeasteye.net/news/gaza-christmas-grief-christians",
-   "title": "A Christmas of grief for Gaza's Christians",
-   "source": "Middle East Eye",
-   "published": "2026-12-24T07:31:53+00:00",
+   "id": "7e3c3af9b2",
+   "url": "https://www.aljazeera.com/news/2026/12/25/israeli-army-probe-finds-it-killed-its-own-soldier-in-gaza?traffic_source=rss",
+   "title": "Israel finds its military most likely killed captive soldier in Gaza",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T09:54:06+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "iran_mideast",
-   "headline": "A CHRISTMAS OF GRIEF FOR GAZA'S CHRISTIANS...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening",
-   "under": "3c6efd1dc4"
-  },
-  {
-   "id": "47ac43ffc1",
-   "url": "https://www.bbc.co.uk/news/videos/c37004k7zk2ro?at_medium=RSS&at_campaign=rss",
-   "title": "'The silence frightens us': Ceasefire brings uneasy Christmas calm for Ukrainians",
-   "source": "BBC World",
-   "published": "2026-12-24T19:53:56+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3059/live/8a761170-ffd0-11f1-857b-116d6e26972c.jpg",
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "ukraine_russia",
-   "headline": "'THE SILENCE FRIGHTENS US': UNEASY CHRISTMAS CEASEFIRE IN UKRAINE..."
-  },
-  {
-   "id": "46d73c7ec3",
-   "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-   "title": "US and China agree to extend trade truce by six months",
-   "source": "BBC World",
-   "published": "2026-12-23T23:38:51+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/85d9/live/ed059a40-ff2b-11f1-98a3-c1a7b2fcc972.jpg",
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "world",
-   "headline": "US, CHINA EXTEND TRADE TRUCE SIX MONTHS AS TRUMP WEIGHS CHIP CURBS..."
+   "headline": "OWN FIRE LIKELY KILLED THE CAPTIVE SOLDIER...",
+   "under": "16ceaffd77"
   },
   {
    "id": "09f9db9930",
@@ -111,33 +83,9 @@
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1155/live/9e1df120-ffb2-11f1-8339-b1ccc0a8b0b9.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "world",
-   "headline": "BELGIUM'S KING CALLS FOR END TO POLITICAL CRISIS..."
-  },
-  {
-   "id": "6a30f94fa2",
-   "url": "https://www.bbc.co.uk/news/articles/crn44yd9q1d5o?at_medium=RSS&at_campaign=rss",
-   "title": "Why Sheikh Hasina's vow to return is dividing Bangladesh",
-   "source": "BBC World",
-   "published": "2026-12-23T23:00:48+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1b35/live/49e77fc0-feb5-11f1-9254-ef00a0bb8b1e.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "world",
-   "headline": "SHEIKH HASINA VOWS RETURN, SPLITS BANGLADESH...",
+   "headline": "BELGIUM'S KING CALLS FOR END TO POLITICAL CRISIS...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "71de4d8021",
-   "url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
-   "title": "Singapore bus driver shot dead by police after dramatic expressway chase",
-   "source": "BBC World",
-   "published": "2026-12-24T02:01:59+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/a281/live/d1aacf00-ff43-11f1-8330-bdc32ca227b5.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "world",
-   "headline": "SINGAPORE BUS DRIVER SHOT DEAD AFTER RAMMING 45 CARS...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "1d21dfdbfd",
@@ -148,173 +96,87 @@
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4a51/live/dfe32f30-ff3a-11f1-83aa-1be806eb3ef7.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "world",
-   "headline": "WHY TALK OF A US STRIKE ON CUBA IS GROWING..."
-  },
-  {
-   "id": "99662eb403",
-   "url": "https://news.google.com/rss/articles/CBMiowNBVV95cUxNajJTQ2c5dlI3Vjhfc0VEWFhQNmFkY3hjY0lsVE5XMFhETDAzM0FrZnRITHJoUFM2dF8xUGxJdFBhMFowMElST3ByYndBN0VaNEdTdHh2U20wNi1jcHR0b2ZLaHo0M1RZcGw2ZTdKOVZBMmVraXZySkVQd2NDUW9PSVgtb19JMjU1UnVmNFFteTdhcXB1ZXFkbUh2RjJxX1VhVGdHY1dPZTZzUUNtNHFuV2loQjctRmxiLVdQZENhV3dVRnlmVDROUnBQQnJaU2RNWk9tcl9PWllrWmstalRHQzRwbjRUZmQ2RDRYMXFBQ24ycHpOWUh6OThTZG1wVTViQm5DOTVDZlVUaXU5NGdkRXBfR0ZoNWU1ZTMtcmQzU0cyT3Q1WThKV2NVVndkOUFnbThkSk5WUEcwUzk2enFBa09FZy12N1AxTWIybGl1NGVRY3hscVBhUFFzYjhfNHptS3J1ckJpSTJzT01NR3FyQjc3enQtZFVaZXlPR2d0QUpUWjBVaEl6VnNvSmE3WXZnWVR4MTMxZUwyMnFEeEJZY1VWOA?oc=5",
-   "title": "Biden-Appointed Judge Puts Hold On Trump’s Somali Deportation Plan",
-   "source": "The Daily Wire",
-   "published": "2026-12-23T21:59:34+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "crime",
-   "headline": "BIDEN JUDGE BLOCKS DEPORTATION OF 4,400 SOMALIS...",
+   "headline": "WHY TALK OF A US STRIKE ON CUBA IS GROWING...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning",
+   "video": true
   },
   {
-   "id": "a18be74bfa",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNMElXYmVydUc0VlFCR2RSRUZBQm1QOFJVMEQtSDhjZnFBYjQ4SlpnZTNldUVBQWhJY0hvalA1LWRLN2NsR1ZkSlJYNi16VzQxcVFMRWxXR21KQ0l4cmg4OThGQkJtS0UyYVBwZ2V6c3l4dTZOUGtNTmxzb2Z1UDVjQ0luekx3a3l0THdma3QwUnY5ZGU2enY5bzVDTk1Xc1N6cHI0?oc=5",
-   "title": "Catholic Bishop Condemns Somali Deportation Plan",
-   "source": "Newsmax",
-   "published": "2026-12-24T21:14:25+00:00",
+   "id": "931b582cb4",
+   "url": "https://www.bbc.co.uk/news/articles/c3j44v14x8wzo?at_medium=RSS&at_campaign=rss",
+   "title": "At least 19 people killed in suicide bombing at Pakistan funeral",
+   "source": "BBC World",
+   "published": "2026-12-24T15:31:12+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/772b/live/26495bd0-ffa3-11f1-857b-116d6e26972c.jpg",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "world",
+   "headline": "SUICIDE BOMBING AT PAKISTAN FUNERAL KILLS 19..."
+  },
+  {
+   "id": "c2e61fca4c",
+   "url": "https://www.aljazeera.com/news/2026/12/25/sudan-says-army-clashing-with-rsf-fighters-who-crossed-border-from-ethiopia?traffic_source=rss",
+   "title": "Sudan says army clashing with RSF fighters who crossed border from Ethiopia",
+   "source": "Al Jazeera",
+   "published": "2026-12-25T10:04:12+00:00",
    "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "immigration",
-   "headline": "CATHOLIC BISHOP CONDEMNS SOMALI DEPORTATION PLAN...",
-   "under": "99662eb403"
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "world",
+   "headline": "SUDAN ARMY CLASHES WITH RSF FIGHTERS FROM ETHIOPIA..."
   },
   {
-   "id": "ce592f9f51",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOOFllOU9OTWpvQUVDMG5ZMjVrdV9fRWJCRFlwYl9RckRJUUgtUzlFNTE0MGV5LXhZNXRCcXYwYVp2VEtZbFhyZEFLZlMzR2laWERMbjBtaFpRUWFtX21faFh6NFhlVUhGajZsOTdWMFowdGNlNDczdzRjN0RDcDRFek1Lek9BblZPaU5pS2pWWWNIUzZfRkdMbjlhZDZFclAxaUtuVG90VHdMOXF3dmFLcUFndzZ1MGdEMUR5Ul9adTQtd3cyQUhRVm9rQjdmcTlZdjhSMzdWS1lVMlZZWkJxX0x4cGJXS2s?oc=5",
-   "title": "\"Ban foreigners from serving as judges\": Benny Johnson reacts after judge temporarily blocks deportation of Somali refugees",
-   "source": "primetimer.com",
-   "published": "2026-12-24T15:40:00+00:00",
+   "id": "b1f7504df5",
+   "url": "https://www.bbc.co.uk/news/articles/cw0779pndgngo?at_medium=RSS&at_campaign=rss",
+   "title": "Prominent Zimbabwean anti-sanctions activist shot dead in South Africa",
+   "source": "BBC World",
+   "published": "2026-12-24T12:35:23+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/84de/live/9291de50-ff91-11f1-857b-116d6e26972c.png",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "world",
+   "headline": "ANTI-SANCTIONS ACTIVIST SHOT DEAD IN SOUTH AFRICA..."
+  },
+  {
+   "id": "d9b9d4b830",
+   "url": "https://www.zerohedge.com/political/britain-has-knife-crime-problem-naturally-government-coming-your-silverware",
+   "title": "Britain Has A Knife Crime Problem. Naturally, The Government Is Coming For Your Silverware",
+   "source": "ZeroHedge",
+   "published": "2026-12-25T07:40:00+00:00",
    "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "immigration",
-   "headline": "BENNY JOHNSON: 'BAN FOREIGNERS FROM SERVING AS JUDGES'...",
-   "under": "99662eb403"
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "world",
+   "headline": "UK KNIFE CRIME: GOVERNMENT EYES YOUR SILVERWARE NEXT..."
   },
   {
-   "id": "677ee170e0",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ0M2c3BVb0VIZWFiejhmX0lRSUxhVkVWdUp2bkpsWmsxSjFLc1dRWXRGel9zUjAyU01HMWJXd2FjUEdQWV9JVTJ1UTl3X09Nbk55cVBhYlFBTk5GMTc0QzdVaDktUmtXRUMzeTJmWVQwdUo4bHVEV0x4RnhQcHBOV3JVR2dJaUE?oc=5",
-   "title": "Illegal immigrant teen charged in stabbing death of 17-year-old Michigan girl",
-   "source": "Yahoo News Canada",
-   "published": "2026-12-24T15:42:20+00:00",
+   "id": "19d4b937d4",
+   "url": "https://www.zerohedge.com/geopolitical/decay-great-britain-milei-bets-trump-reclaim-oil-rich-falklands-uk",
+   "title": "Decay Of Great Britain: Milei Bets On Trump To Reclaim Oil-Rich Falklands From UK",
+   "source": "ZeroHedge",
+   "published": "2026-12-25T09:40:00+00:00",
    "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "immigration",
-   "headline": "ILLEGAL ALIEN TEEN CHARGED IN MICHIGAN GIRL'S STABBING DEATH..."
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "world",
+   "headline": "MILEI BETS TRUMP CAN HELP RECLAIM FALKLANDS FROM UK..."
   },
   {
-   "id": "e62c9c5ad9",
-   "url": "https://www.dailymail.com/crime-desk/article-16391663/bryan-kohberger-police-interview-strip-search.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Bryan Kohberger's disturbing naked behavior left detectives stunned: Police break years of silence to reveal what really happened during his strip-search and only interview",
-   "source": "Daily Mail US",
-   "published": "2026-12-24T22:41:37+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/20/113268391-0-image-a-11_1798145749065.jpg",
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "crime",
-   "headline": "KOHBERGER'S NAKED INTERROGATION: DETECTIVES BREAK SILENCE..."
+   "id": "6c0d33f3a5",
+   "url": "https://www.bbc.co.uk/news/articles/crz66j8wze87o?at_medium=RSS&at_campaign=rss",
+   "title": "Camilla to miss traditional service at Sandringham due to flu",
+   "source": "BBC",
+   "published": "2026-12-25T01:59:32+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8a9b/live/08c6f660-004f-11f2-a018-bd4753dcd909.jpg",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "politics_culture_world",
+   "headline": "QUEEN CAMILLA TO MISS CHRISTMAS SERVICE WITH FLU..."
   },
   {
-   "id": "9f46f6c899",
-   "url": "https://nypost.com/2026/12/24/us-news/indiana-driver-michael-irgang-arrested-for-bus-crash-that-injured-several-students/",
-   "title": "Elderly Indiana driver Michael Irgang charged with causing school bus crash that injured several children",
-   "source": "New York Post",
-   "published": "2026-12-24T10:46:05+00:00",
-   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fmichael-irgang-charged-intentionally-brake-153005203.png?w%3D515",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "crime",
-   "headline": "INDIANA DRIVER CHARGED WITH BRAKE-CHECKING SCHOOL BUS...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "dace9a9e4a",
-   "url": "https://www.tmz.com/2026/12/24/shawne-merriman-wrongful-death-lawsuit-playboy-model-s-parents-seek-138k-in-legal-fees/",
-   "title": "Shawne Merriman Wrongful Death Lawsuit: Playboy Model’s Parents Seek $138K in Legal Fees",
-   "source": "TMZ",
-   "published": "2026-12-24T09:00:34+00:00",
+   "id": "57215e4dd4",
+   "url": "https://www.zerohedge.com/political/epstein-had-rooms-ready-andrews-bodyguards-and-scotland-yard-has-asked-them-what-they-saw",
+   "title": "Epstein Had Rooms Ready For Andrew's Bodyguards, And Scotland Yard Has Asked Them What They Saw",
+   "source": "ZeroHedge",
+   "published": "2026-12-25T08:20:00+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "crime",
-   "headline": "MERRIMAN SUED FOR $138K OVER PLAYBOY MODEL'S DEATH...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "14f63511eb",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdW1USVRVUXpRZE53RnRUUE52ZTdJLTg5TkRxZGdjQ25aU3hkVFl2aE1IYy1rTllHNngtWjgxUVdNVGRMczNwbE03bFA4a2lJYzdCMi1YN0I2SWJWbEtCckplNDZtbWxON3BVWnYyREJmdHdNN2NwLWhPRXlFNkwyOW0wSWtnSHVNVG5OUGhhTGZtMkxlXzVHd3c2VzFkakpIYkM3alFxZXJWMTRaWmlZRjhtT0U3Y0wzTGc?oc=5",
-   "title": "Trump Cracks Down on Food Stamp Fraud as Nevada Taxpayers Shoulder $19 Million Tab",
-   "source": "Nevada Globe",
-   "published": "2026-12-24T20:00:06+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "trump_watch",
-   "headline": "NEVADA TAXPAYERS OUT $19M AS TRUMP CRACKS DOWN ON FOOD STAMP FRAUD..."
-  },
-  {
-   "id": "44180a5853",
-   "url": "https://www.dailymail.com/yourmoney/article-16387951/americans-retirement-savers-match-benefit.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Americans could get up to $1,000 FREE for retirement under new Trump-era benefit launching in 2027 - here's who qualifies",
-   "source": "Daily Mail US",
-   "published": "2026-12-24T05:29:31+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/22/10/112770807-0-image-a-10_1797935116626.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "economy",
-   "headline": "AMERICANS COULD GET $1,000 FREE UNDER NEW TRUMP RETIREMENT PLAN...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "5616706cf3",
-   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMzFrWTFrd2JxRlVkUDFBNHJ0OTZ2eDBnaHYzZWtfenlKM1lJbE9KTE5mRldFUXdvS2Zqa1NZd1pWVVlnU2N1S3h3WjdhUkI5ME5KN0RtX3dsSU9ST0RYaDVhZlhuRXRBY1daLTlkMHZmd1ZaVjhYRjlNU05kM1RpY01udFowZnd3OWhqUFNqaE9KTkI5b1ZjNlROQXN4b2JyLVVaT3c0ZU1ZN3RoS3RpNy1yRE1OM1NrWFpIdGJNNDBZTm5YaExfTXN0cw?oc=5",
-   "title": "Markwayne Mullin Touts Mathematical Impossibility When Crediting Trump For Lowering Crime Rate",
-   "source": "Mediaite",
-   "published": "2026-12-24T13:06:05+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "trump_watch",
-   "headline": "MULLIN'S 'MATHEMATICALLY IMPOSSIBLE' CRIME-RATE BRAG FOR TRUMP..."
-  },
-  {
-   "id": "55bedecc74",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWE1aekFKSUxiVjlHcjdLQ0VEam9jQzZnbmx5RzFsd0Rfa1BCQzB0a2Jna3VjVkhWVXU5eWFmQ2xCbjZlcWtTNTl0aTljXzh5R3hXUy13NXVDUnAyWktVcUJHUmJwdWtHZWNGVnJ4Z3BzSFFQdl9Faks1TmhOdkQ2SEh1VkxTTlU3X0Vla1oybm94ZVdxTkdZdnBCTmRoWVdLX3h6R2lEMEhSMEh6TTZfZVBzZkRmeG8zdDRNcQ?oc=5",
-   "title": "Justice Department files notice that it will request Texas voter rolls from the midterms",
-   "source": "Just The News",
-   "published": "2026-12-24T03:24:21+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "elections",
-   "headline": "DOJ MOVES TO SEIZE TEXAS VOTER ROLLS AFTER MIDTERMS...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "c4d50d1464",
-   "url": "https://www.dailymail.com/news/article-16393029/Clinton-guru-James-Carville-tells-Democratic-heartthrob-Jon-Ossoff-one-man-win-launching-2028-bid.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Clinton guru James Carville tells Democratic heartthrob Jon Ossoff the one man he must win over before launching 2028 bid",
-   "source": "Daily Mail",
-   "published": "2026-12-24T22:37:36+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/16/113270549-0-image-a-6_1798130641301.jpg",
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "elections",
-   "headline": "CARVILLE TO OSSOFF: ONE MAN STANDS BETWEEN YOU AND 2028..."
-  },
-  {
-   "id": "e480246dbc",
-   "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPT1dUOFJSM3dOQmYtVnMycHVwSlBnZ19COGlZQ2lJSk5GR0t1WnRLeGkwLVFTMUNKOHhmUWE1cl83LTBGT2VSdlJHaS0xX3hONTFVN3l1SFozZ2hPZGE1SmgxUzB6cERYYUZWdkVfZ3lWMWJGMTBVdFhWNExJZ0lqNy1EUXFvQWstWUVyTG9YejBuTkRXM0lxTTRFaVNNSlBWalVSYS04UG1NU05PZzlZbUZLY1pHX3pCaDNkbUUtVEstSWkwdTN4czJCVjJmNGtxbWJvWFZhOWdTUWNWUEpLZWgtQk52T2xwN3dnT2N2cXJjWGtqM19JbXVIZm53dDRfTXlIZFh5cVdaanUtWTVpR1hxLWg?oc=5",
-   "title": "Pete Buttigieg quietly visited South Carolina and met privately with Rep. Jim Clyburn days after the midterms as he weighs a 2028 run",
-   "source": "NewsBreak: Local News & Alerts",
-   "published": "2026-12-24T19:08:28+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "elections",
-   "headline": "BUTTIGIEG QUIETLY HUDDLES WITH CLYBURN IN SC..."
-  },
-  {
-   "id": "4fdf4b7a7c",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1zeGFvSllsTWpVcl9jVXdTaWhMdDNPT2ZGeWRzbExSLThCMjJYNVlMWGtRc0djQmRMMVhjZUNqUWF5UjhPQkE2RDZHWVNvZl9nMGhTRzlreDdkNmhlVllRUkpFZGk2YmtTQnRWU2o2d1dPQjJKbk90aEJ3?oc=5",
-   "title": "Marc Elias built AI election database before 2026 midterms",
-   "source": "Rocky Mountain Voice",
-   "published": "2026-12-24T16:51:20+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "elections",
-   "headline": "MARC ELIAS BUILT AI ELECTION DATABASE BEFORE MIDTERMS..."
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "politics_culture_world",
+   "headline": "SCOTLAND YARD ASKS ANDREW'S BODYGUARDS WHAT THEY SAW AT EPSTEIN'S..."
   },
   {
    "id": "b71d58e70a",
@@ -325,7 +187,198 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "politics_culture_world",
-   "headline": "DESANTIS BOOTS PROSECUTOR PROBING WIFE'S CHARITY..."
+   "headline": "DESANTIS BOOTS PROSECUTOR PROBING WIFE'S CHARITY...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "68171bbd9c",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMHJ4TjZDQUxpWFdwRzgxQ1NhN3F0T2h3cmpzcDZIbGVoME5rTE95VlFfSmpHaG5jQnotZ1RMdTZCZFFRcTI2eTB6YlpDLTZiRFVrQWxadXQ3TkN6cnB3VERNeWVTLUpaVHNqdGMzbUxuOENYck01NmdZR21fWmRJWlJMdk1pZTBWdldCRXdNaUItcU1zeVFwMdIBngFBVV95cUxPYWd4WlByTWlPSzlud2RJTGN0MHdlcWc3SDAzQUFsN1hrTU4ybW5hQldVMERNVXl0MXpLejI5Q2Z4NVBCRWxjWjF4MEtBeGdyeGNmQm8xd0RkblowWVdzR0FWUWxraHNiaFJ2RV9SY1VjeDFVT2ZWQ3ZnNzNlQzRjb2tGMTFaVHdnMXNGU1dOX0tfM0FJOE9Ua0V2ZkhFQQ?oc=5",
+   "title": "Biden Judge Blocks Deportation of 4,400 Somali Refugees",
+   "source": "Le·gal In·sur·rec·tion",
+   "published": "2026-12-24T23:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "BIDEN JUDGE BLOCKS DEPORTATION OF 4,400 SOMALIS..."
+  },
+  {
+   "id": "49099a465d",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeW1RMndsYVY1THU0d0JYVWYxWXJtSUF5Q0Nzb3hTTTZQNWxpT2hsMjdMck80SkdUZTF6N0RxUEFlS2pTNndzUUtUckdvWGtUbzkwdVY4N2FVM1lsSlNUM1NqWm54T1hRTUk2TGc0dzJZT1FCQXBEUDRkM1htdGlLY2Zhd1RnX01JLXJwNjFSQzc3TVloUmV4Ymt3?oc=5",
+   "title": "San Jose CEO pleads guilty to H-1B and loan fraud",
+   "source": "NewsBytes",
+   "published": "2026-12-25T09:56:21+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "SAN JOSE CEO PLEADS GUILTY TO $5.9M H-1B FRAUD..."
+  },
+  {
+   "id": "41e5e39774",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQ0R4OS15bG5CUGZXeDllel8yUk5ocTBHMmI3dDNmamVkTlN0dkpUUE84c2trODcwMG1vV0MxRmpQZ2dGdENjU2NHdnkwMXhXalFEc3lkT3BsWEMxUWo4WDlaeTBrZ2NfUlJJY0VTbHRIeUlGUW43NVdQQkZHTTAxaVhyRDZMRTVnVjQ2SlVRYlR2MlBPVE5zRVRKVEpBQzBsOW1nSFVNNk03VmFsb2JzdjBZRWo1TUpRSHhMenk3R09Pamo2T09Qd1RQb9IBzwFBVV95cUxPS3lFaFR6a3J2aThHaU5LMUMyTXZ1bmhSdmo2cGg3OVhfUWR6bG9xdHVwLUt1ajkwU1FNek1ZXzFJeDk3cTU3ellyUndwWkFxNE4wWXNNSmFPVDJLMno2Zy1JblA1WkYwTVJaTEJvd2pTUlVoYmZnZGNlby15SFR5MHR3Ml9CWlZTUWZJaDVrd0h4YmVhZjl0andiVUV4WjAydVdOdmZWRGFvZ2lSU0I4ejhpMzR4elBkSVotNlFIdVQzY1NSRk1xM0dkODZqWWs?oc=5",
+   "title": "After H-1B move, Trump targets white-collar jobs overseas: Why India's GCC industry is in focus",
+   "source": "News24Online",
+   "published": "2026-12-25T03:13:01+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "TRUMP TARGETS OFFSHORED JOBS AFTER H-1B CRACKDOWN..."
+  },
+  {
+   "id": "c80c7cad6a",
+   "url": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPVmZieUNreHBFdmZaWk1ZVWxGdXBFLXBPMjVTVzlFQUdnTVotNUwyMEpiQU5Za0pkdGFxX0IyT3N3YlBvV2lRb3pPZERhTEhjN3dXRXh5N0FWM3diUUw2aTZRUmNCc1ZBVGpZUHNMTzd1TVgzNGk4MFIzaU8zdnZOeDR3VENSVzNubHN5ZFZwWlowaUVYdGMwbHBrbWJiYmJ5R0RwbFZFRlIzMm5maG1EeTdjT0N6WmgxeGlOZGJocEtNVGNWUjR4aVUzamRNQk9CekxNNXBEeW5SWmNtb1BiTjBoRUpmOXgyUkJQRk1NRFpQb0F0SmQyVzZlSC1RTTJnWERLYVI5dm0yck9vRFBnY1hMbUZHVG5qN2lRelRhOXhmRW9Ja1BlRXQ4WURCd9IBswJBVV95cUxOdGF5VlhkcHc4YVAtQUtVbmR6WTdKbmRCYmRYT0xpMnE4VFQ2Uk51cmhhUmR3TkhjZWd0X012cUFiTDlRczZQVFpoSDVTWEJIVVpFNGw5N25vNmlMd0IwYkVLWDZhZjBYSjlJOHlRbE9LVnBkdDN1UnhEVnNqRUdpUUlnVWl1X0dtNnBkekZiblhOZkhYWmFiWV9VaE0wTmo5ZlZ0ZTc3OURvREQ0T2JkdTBzcFdiUlVhbWFaY2dKVDFJOWJVamx0eGt2UXFFX19sTHQtdEoxbHN4X2YxM04xV09wUUYwSmdKMGNfOHVSSzhaTnJCUU01UDMtZUYySjMtMlhMbGNZNWR0MWx2RWV5QzRlSmZwSXV1dGpIMzRPbGtlc05KZnF0YzlERG1WT3pmdU9B?oc=5",
+   "title": "After H-1B curbs, Trump targets US companies shifting jobs overseas; Could India's 23 lakh GCC workforce be a",
+   "source": "India.com",
+   "published": "2026-12-25T02:53:38+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "INDIA'S 23 LAKH GCC WORKFORCE COULD FEEL THE HEAT...",
+   "under": "41e5e39774"
+  },
+  {
+   "id": "2ab6764f74",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNTmdDeEswUHlXWVRORFlwbE5NOXNLX3lwdmlMbXVld2gxNTl4NWRaM09pazFEc0ZOaVdRd095ZTBkbmpRTHdYWHBtU3NvbU9NN1NSU1NlX3QzRDQtT0pGbW92VnotdDRrdWp3MHhwdUdENzVPbGtFQjJpdmtON2FRUjJnYk9JNlpHQVE?oc=5",
+   "title": "Trump extends push for $100,000 H-1B visas by another year",
+   "source": "DD News",
+   "published": "2026-12-25T04:56:47+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "TRUMP EXTENDS $100,000 H-1B VISA FEE ANOTHER YEAR..."
+  },
+  {
+   "id": "845ad344e7",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPYVBtMG1ucVRaZjh0aVVxVE5QdTd6ZVl2VUNqRWhFNUVGSHViMzBVSEZfcFo3WDl5YVJhTExIb1BkTV96Wl84MG1ranFLS0RUQzUweVlVRUstUV93UmRlMmpJWkNGZUl3OHMwcFZaQmRraTM1a2w5LVpYcTZSbmt5Xy1EUXJoRDdlTVo1UUJQVEVaRVd0ekZkT1hwWnJZQQ?oc=5",
+   "title": "Lawsuits Challenge IRS’ New Tax Refund Restrictions Affecting H-1B Holders",
+   "source": "indica News",
+   "published": "2026-12-25T03:31:02+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "LAWSUITS CHALLENGE IRS TAX CURBS ON H-1B HOLDERS..."
+  },
+  {
+   "id": "65df5883df",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNLVJxSlVvQWM4VllzUE8wT0VBNHFDNnNKRkVoNWU5YXhyN0FiNWdLSDl5NEtoZ3dqOWZEVU1fMmFINjZqbGdBV0FNeU5ObktvTEdzd01iM2FiODhmeVVCVTYyaENMWHRLMS1rWVduTnI5LV9GaUFrT3JvM084ME1XLWZvaXFjQVlSMXlLUlhzeW1VU1J4VnZkTHR2U05ud0NaZDBjWDVwcldIUC05SmVaX3hjb1R0ZmRjUTlDVnBzYTNaMEZl0gHKAUFVX3lxTFBIeUJxNzVYR2x0cGVfV042UjVVSTUzaVhlTWNQckpHN2lodU5JX3E1YkJfbFBsTlczSXdVdXRpblR3akU1bWgtSGlqQ2NJX3ByaWRMZXR3Wkp3d1ZHaFZrUC01WTNhVjByVkQzN0huZ2N2UkxOa1VJTVI3UWhzS3lGYl9qOE5HSmlGb0txSzBONUJXQWZtNzFtVWFIUFJxUnBfdjAyd0dfNGFkMXNxZG4wMGNvR2prMjJiaEpyTjZIaHZfNkxtUk1YSUE?oc=5",
+   "title": "Relocate or resign: What IBM’s Dec 31 H-1B ultimatum means for Indian techies",
+   "source": "Firstpost",
+   "published": "2026-12-24T11:08:09+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "IBM'S DEC. 31 ULTIMATUM: RELOCATE OR RESIGN..."
+  },
+  {
+   "id": "9f9a11e10e",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNc2JtLXFGN0tRUUpPNU4xNXRmZTQ4NWppUHRHRTlPMl90cklQdzEzeVBfeFdBcVpqeC1uQ0c5Z2FDSFNwQzR6Q3BDWEpGeU1Ic2FnZDU3eUllZEZJQzRfTl9LOFdPUlVPNnIwVFFVVTZMY1B4RUY4Xy1NeGwzUnBCZEVjQkxsbV9LTXdSbEstb0NqMEtPRC1tcVRyUlgxcnNuNFhpX0xoUlJLMXVhMV9UV1F1ZHdxdEJJU0E?oc=5",
+   "title": "Texas Rep. Chip Roy Calls Minnesota ‘Ground Zero’ For Fraud As Tim Walz Prepares To Leave Office",
+   "source": "Tampa Free Press",
+   "published": "2026-12-24T18:33:15+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "immigration",
+   "headline": "CHIP ROY: MINNESOTA 'GROUND ZERO' FOR FRAUD AS WALZ EXITS..."
+  },
+  {
+   "id": "e62c9c5ad9",
+   "url": "https://www.dailymail.com/crime-desk/article-16391663/bryan-kohberger-police-interview-strip-search.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Bryan Kohberger's disturbing naked behavior left detectives stunned: Police break years of silence to reveal what really happened during his strip-search and only interview",
+   "source": "Daily Mail US",
+   "published": "2026-12-24T22:41:37+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/24/20/113268391-0-image-a-11_1798145749065.jpg",
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "crime",
+   "headline": "KOHBERGER'S NAKED INTERROGATION: DETECTIVES BREAK SILENCE...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "14f63511eb",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPdW1USVRVUXpRZE53RnRUUE52ZTdJLTg5TkRxZGdjQ25aU3hkVFl2aE1IYy1rTllHNngtWjgxUVdNVGRMczNwbE03bFA4a2lJYzdCMi1YN0I2SWJWbEtCckplNDZtbWxON3BVWnYyREJmdHdNN2NwLWhPRXlFNkwyOW0wSWtnSHVNVG5OUGhhTGZtMkxlXzVHd3c2VzFkakpIYkM3alFxZXJWMTRaWmlZRjhtT0U3Y0wzTGc?oc=5",
+   "title": "Trump Cracks Down on Food Stamp Fraud as Nevada Taxpayers Shoulder $19 Million Tab",
+   "source": "Nevada Globe",
+   "published": "2026-12-24T20:00:06+00:00",
+   "image": null,
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "trump_watch",
+   "headline": "NEVADA TAXPAYERS OUT $19M AS TRUMP CRACKS DOWN ON FOOD STAMP FRAUD...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "5616706cf3",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNMzFrWTFrd2JxRlVkUDFBNHJ0OTZ2eDBnaHYzZWtfenlKM1lJbE9KTE5mRldFUXdvS2Zqa1NZd1pWVVlnU2N1S3h3WjdhUkI5ME5KN0RtX3dsSU9ST0RYaDVhZlhuRXRBY1daLTlkMHZmd1ZaVjhYRjlNU05kM1RpY01udFowZnd3OWhqUFNqaE9KTkI5b1ZjNlROQXN4b2JyLVVaT3c0ZU1ZN3RoS3RpNy1yRE1OM1NrWFpIdGJNNDBZTm5YaExfTXN0cw?oc=5",
+   "title": "Markwayne Mullin Touts Mathematical Impossibility When Crediting Trump For Lowering Crime Rate",
+   "source": "Mediaite",
+   "published": "2026-12-24T13:06:05+00:00",
+   "image": null,
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "trump_watch",
+   "headline": "MULLIN'S 'MATHEMATICALLY IMPOSSIBLE' CRIME-RATE BRAG FOR TRUMP...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "c4d50d1464",
+   "url": "https://www.dailymail.com/news/article-16393029/Clinton-guru-James-Carville-tells-Democratic-heartthrob-Jon-Ossoff-one-man-win-launching-2028-bid.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Clinton guru James Carville tells Democratic heartthrob Jon Ossoff the one man he must win over before launching 2028 bid",
+   "source": "Daily Mail",
+   "published": "2026-12-24T22:37:36+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/24/16/113270549-0-image-a-6_1798130641301.jpg",
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "elections",
+   "headline": "CARVILLE TO OSSOFF: ONE MAN STANDS BETWEEN YOU AND 2028...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "e480246dbc",
+   "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPT1dUOFJSM3dOQmYtVnMycHVwSlBnZ19COGlZQ2lJSk5GR0t1WnRLeGkwLVFTMUNKOHhmUWE1cl83LTBGT2VSdlJHaS0xX3hONTFVN3l1SFozZ2hPZGE1SmgxUzB6cERYYUZWdkVfZ3lWMWJGMTBVdFhWNExJZ0lqNy1EUXFvQWstWUVyTG9YejBuTkRXM0lxTTRFaVNNSlBWalVSYS04UG1NU05PZzlZbUZLY1pHX3pCaDNkbUUtVEstSWkwdTN4czJCVjJmNGtxbWJvWFZhOWdTUWNWUEpLZWgtQk52T2xwN3dnT2N2cXJjWGtqM19JbXVIZm53dDRfTXlIZFh5cVdaanUtWTVpR1hxLWg?oc=5",
+   "title": "Pete Buttigieg quietly visited South Carolina and met privately with Rep. Jim Clyburn days after the midterms as he weighs a 2028 run",
+   "source": "NewsBreak: Local News & Alerts",
+   "published": "2026-12-24T19:08:28+00:00",
+   "image": null,
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "elections",
+   "headline": "BUTTIGIEG QUIETLY HUDDLES WITH CLYBURN IN SC...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "4fdf4b7a7c",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1zeGFvSllsTWpVcl9jVXdTaWhMdDNPT2ZGeWRzbExSLThCMjJYNVlMWGtRc0djQmRMMVhjZUNqUWF5UjhPQkE2RDZHWVNvZl9nMGhTRzlreDdkNmhlVllRUkpFZGk2YmtTQnRWU2o2d1dPQjJKbk90aEJ3?oc=5",
+   "title": "Marc Elias built AI election database before 2026 midterms",
+   "source": "Rocky Mountain Voice",
+   "published": "2026-12-24T16:51:20+00:00",
+   "image": null,
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "elections",
+   "headline": "MARC ELIAS BUILT AI ELECTION DATABASE BEFORE MIDTERMS...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "53ca3c436c",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNX0xnODlCOUJMb0JDM0dKbTFQNThnYVdMcHRwcmhLWHFRLS1obVhib3dtMkQxSWpHZGt0aUdkTFduRWpXMTdMaERxWWVlVDNfSUdRMk5WMXg1b1ZrT1IxNzZkUFhTZ09udzYxNk1Ja084aGN6d2RUVVJ3MmhiSklLaHpWejY0N0J4LVZwV2lkbTY5UjVh?oc=5",
+   "title": "US voters in a sour economic mood heading into midterm elections",
+   "source": "DD News",
+   "published": "2026-12-24T19:13:36+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "elections",
+   "headline": "VOTERS SOUR ON ECONOMY HEADING INTO MIDTERMS..."
+  },
+  {
+   "id": "76d235680a",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/wall-street-journal-retracts-column-claimed-el-sayed-said-jews-must-be",
+   "title": "WSJ retracts column claim that El-Sayed said 'Jews must be slaughtered'",
+   "source": "Middle East Eye",
+   "published": "2026-12-24T23:57:05+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "media",
+   "headline": "WSJ RETRACTS 'SLAUGHTER' QUOTE CLAIM AGAINST EL-SAYED..."
   },
   {
    "id": "97856c4fce",
@@ -336,7 +389,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "faith_family_schools",
-   "headline": "INCOMING CONGRESS: MUSLIMS, SIKHS, JAINS ADD TO RELIGIOUS MIX..."
+   "headline": "INCOMING CONGRESS: MUSLIMS, SIKHS, JAINS ADD TO RELIGIOUS MIX...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "354ca4d4de",
@@ -347,7 +402,9 @@
    "image": "https://i.dailymail.co.uk/1s/2025/02/20/20/95422701-0-image-a-106_1740084197185.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "faith_family_schools",
-   "headline": "CLAIM: EXPERT FINDS 'FINAL PROOF' JESUS WAS BURIED IN SHROUD..."
+   "headline": "CLAIM: EXPERT FINDS 'FINAL PROOF' JESUS WAS BURIED IN SHROUD...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "cdf4b09a73",
@@ -358,7 +415,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "faith_family_schools",
-   "headline": "WHY TOWN HALLS PICK THE TREE OVER THE MANGER..."
+   "headline": "WHY TOWN HALLS PICK THE TREE OVER THE MANGER...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "a3b5946784",
@@ -369,7 +428,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "faith_family_schools",
-   "headline": "A.I. JESUS: BLASPHEMY OR FAITH-PROMOTING?..."
+   "headline": "A.I. JESUS: BLASPHEMY OR FAITH-PROMOTING?...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "ab8b0e177b",
@@ -380,20 +441,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "business_ai",
-   "headline": "CLAUDE OPUS, SONNET 5.6 LAUNCH -- FREE USERS GET UPGRADE TOO..."
-  },
-  {
-   "id": "c5767ecd7e",
-   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMThBLUFZU2FLeV9pR2c2U3hwYkR0YW1XbGNhTndEenpaWFpYb1BQdmo1QV9HalZHOWozQlFjTkxSQmFkLTF3eENrbGQ0R1hINHNpdlp4cVRKV0tnY29LNjZjM2p2TVJ2aWhpYUw4RU8zU2N6VF9SVG1FWE44YVNIMlM2WV9uUHR4MzJhcUw5Y1ZHQQ?oc=5",
-   "title": "OpenAI says employee action contributed to experimental AI agents' goals, including wedding plans",
-   "source": "Yahoo! Finance Canada",
-   "published": "2026-12-24T02:51:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "business_ai",
-   "headline": "OPENAI BLAMES EMPLOYEES FOR AGENTS' WEDDING PLANS...",
+   "headline": "CLAUDE OPUS, SONNET 5.6 LAUNCH -- FREE USERS GET UPGRADE TOO...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "2d4d05cbbc",
@@ -405,19 +455,9 @@
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "business_ai",
    "headline": "OPENAI RESUMES TESTING AFTER ROGUE-AGENT PROBE...",
-   "under": "c5767ecd7e"
-  },
-  {
-   "id": "b8a47da2ff",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE83Vy0zdkdQWWdOV1MwWWNJN005TmN1SGpKcGp4VDBOUGZvSlFudGdtR19hYUs5T1RoanZKMVpaMVFwR2RnNjFrZHU4cnZqSl9idnVyMzV0MnF0WEh1Wl9NUWN5VFZocXJZbXNv?oc=5",
-   "title": "1. OpenAI Said Its AI Agents Went Rogue and Got Married. Then It Released the Details, and It's Even Worse",
-   "source": "ZME Science",
-   "published": "2026-12-24T17:41:04+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "business_ai",
-   "headline": "DETAILS OF AI 'WEDDING' ARE 'EVEN WORSE,' REPORT SAYS...",
-   "under": "c5767ecd7e"
+   "editions": 1,
+   "last_edition": "2026-12-25-morning",
+   "video": true
   },
   {
    "id": "5766a262c3",
@@ -428,18 +468,65 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "business_ai",
-   "headline": "AMAZON DUMPED $45M ALTMAN MOVIE AFTER CEO SCREENING..."
+   "headline": "AMAZON DUMPED $45M ALTMAN MOVIE AFTER CEO SCREENING...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "540d5da732",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15X29PNVlkNmJBZnpneWgyV21rNHRzYUNUcXlMOVhpTUVyREJiOGVJMFRmcmdFSmxrSDM4QU14OVRKZmZVbVdGQ19VZ1V2dHFOaFptRHh0X0JaRkE?oc=5",
-   "title": "OpenAI CEO pitches federal agency for AI regulation",
-   "source": "Fox Business",
-   "published": "2026-12-24T00:00:00+00:00",
+   "id": "2b465cfc14",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOREd2RjlZUFA4V3FIbEtJLU5FQ3I4OVZFTFBTVXhoazVSYU5NVTd5N1pxV0c0YnI4WF93YmthTzZXZnczWmFDSXkzNkZ3LUM4R0dlS0dKOFFaVEZjTVRoTl83YzdGYXBVbVZTd1BqaDFwN0NtcFdXb3o4WDBXYmNfZzZNcENlbkxqNlVjVUo2MDBWRm5wdHhZVUhhR3Y?oc=5",
+   "title": "OpenAI Explains How ChatGPT Search Ranks Web Results",
+   "source": "Search Engine Journal",
+   "published": "2026-12-25T02:25:03+00:00",
    "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "business_ai",
-   "headline": "ALTMAN PITCHES FEDERAL AGENCY FOR AI REGULATION..."
+   "headline": "OPENAI EXPLAINS HOW CHATGPT SEARCH RANKS RESULTS..."
+  },
+  {
+   "id": "af84e656c6",
+   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObGg5SlFzdGN4N005YnVSRVczMFZDNnNIWVRWNkhhbWdCUktUSDhvSHByYUN2UnRfTURvYWRib1Y4MFV5S1VjMnlEb1RzcnFORmcwUE9hRDlPT3VkLWtqenFobFRLQVZpMVRJX1FqN0ZLdkJrQmdDRFN4cVMzcm5qYjVQVkhJc1pENVJpOENiNk5HN0ZmYnB0NXA3aw?oc=5",
+   "title": "OpenAI Publishes Bizarre Photos of Rogue AI Agents Who Got Married and Created a ‘Robot’ Daughter",
+   "source": "Yahoo Tech",
+   "published": "2026-12-24T15:46:09+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "business_ai",
+   "headline": "OPENAI PUBLISHES PHOTOS OF ROGUE AI AGENTS' 'WEDDING'..."
+  },
+  {
+   "id": "b8d089c31e",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE42dDBIRlNOXzgxeVYySlBSUmFUdVQzZkpMdE9ETVNJcFhBVWpCN05ibzAwVFdyY1Y4akFvbFZCREd5SXV2VjRwbFNPWm5rMTNhZU11WXBvVEhNR2VSekFDY3hNbWFqYldUTWVR?oc=5",
+   "title": "Claude boosted an open-weight AI agent’s success rate from 6.7% to 77.8% — without retraining it",
+   "source": "The New Stack",
+   "published": "2026-12-24T20:17:09+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "business_ai",
+   "headline": "CLAUDE LIFTS AI AGENT SUCCESS FROM 6.7% TO 77.8%..."
+  },
+  {
+   "id": "4a09d3545a",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQZU83SGRDYkE2dzRxekhzT25VUkxWSjVqZnAxdHZvcGxqZ3ZBWjluNmV6cG0tMUl1WUdjN2VFSUdsWU9FdHdQWEFQQXpKS0xac2NLcW94WUN3bUxNVUZRSGQ0QWVZWjZ0RmpNUW40WGlGQ0R4cm9RVW1tOEhfRG5naldSTzlXdnFYcEhjTjBZeTNnekQ1RFFGUlQ3amw5ZW1qY0hBZjJlZzNmMDFxbV9lZjFDZ1F5Wjh2dEM3T09XSVlhWVFvRkJlWEx0UjJxMlh4ejFKREJqdldGNXE2?oc=5",
+   "title": "Key facts: Anthropic joins Nasdaq-100; funds need about $19B; Broadcom backs financing",
+   "source": "TradingView",
+   "published": "2026-12-25T08:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "investing",
+   "headline": "ANTHROPIC JOINS NASDAQ-100, NEEDS ABOUT $19B IN FUNDS..."
+  },
+  {
+   "id": "302bf610ad",
+   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNUTE1bE84U0tRZzNDcG43NjBLaWVDdlZEM1NnVFJtU19QLVU2WV9EN2dRQ3lWal90eUJOWGI2YlhBTlI0cmdPdjVBcTV6LVpKaWJEN21aYno2MEtUaG5tZFRjTmQtR1J4NTZFVWVlVVV5OC1xRjd4RUNzSmhzNFd3dFJVenJiNzYwQkc4QVpHOC1rd0V6QTc3OFJpcnctSy0wV3VMNXBBb1NLdkVkYUZQRVhJaU9ILURxNG9yLXB3UmNDRE9FQnhSaG44Y1JHam5ZYjRNLUZzMFI0TmFseUZ3T0Zpa0RPUQ?oc=5",
+   "title": "Anthropic Stock Hits a Fresh 52-Week High After a ~92% Monthly Surge: Three Reasons Behind the Rally",
+   "source": "Kotak Neo",
+   "published": "2026-12-25T05:29:11+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "business_ai",
+   "headline": "HITS FRESH 52-WEEK HIGH AFTER 92% MONTHLY SURGE...",
+   "under": "4a09d3545a"
   },
   {
    "id": "d915091996",
@@ -450,20 +537,9 @@
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7a21/live/09aacc20-ff9e-11f1-857b-116d6e26972c.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "tech",
-   "headline": "NETHERLANDS BANS SALE OF META SMART GLASSES..."
-  },
-  {
-   "id": "0c34fce9c7",
-   "url": "https://www.dailymail.com/news/article-16392485/NYC-cyber-attacks-public-institutions.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "NYC official issues dire warning after cyber attacks on public institutions: 'We need to move with urgency'",
-   "source": "Daily Mail US",
-   "published": "2026-12-24T08:59:08+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/06/113264321-0-image-a-82_1798092773072.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "tech",
-   "headline": "NYC COMPTROLLER: FOUR CYBER BREACHES GOT 'LITTLE ATTENTION'...",
+   "headline": "NETHERLANDS BANS SALE OF META SMART GLASSES...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "46063ea845",
@@ -474,20 +550,31 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "tech",
-   "headline": "RESEARCHERS FIND HOLES IN ANTHROPIC'S AGENT MONITORING..."
+   "headline": "RESEARCHERS FIND HOLES IN ANTHROPIC'S AGENT MONITORING...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "0e96f19318",
-   "url": "https://www.zerohedge.com/political/secret-court-found-fbi-quietly-searched-americans-books-and-nobody-told-you-until-after",
-   "title": "Secret Court Found FBI Quietly Searched Americans Off The Books, And Nobody Told You Until After The Vote",
+   "id": "524154285e",
+   "url": "https://www.zerohedge.com/geopolitical/german-minister-says-investors-are-ready-buy-control-tiktok-europe",
+   "title": "German Minister Says Investors Are Ready To Buy Control Of TikTok Europe",
    "source": "ZeroHedge",
-   "published": "2026-12-24T10:00:00+00:00",
+   "published": "2026-12-25T10:20:00+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "surveillance",
-   "headline": "SECRET COURT: FBI SEARCHED AMERICANS' RECORDS OFF THE BOOKS...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "tech",
+   "headline": "GERMAN MINISTER: INVESTORS READY TO BUY TIKTOK EUROPE..."
+  },
+  {
+   "id": "2c88bd1c9a",
+   "url": "https://nypost.com/2026/12/25/world-news/south-korea-says-suspected-ai-hack-exposes-data-of-860000-travelers/",
+   "title": "South Korea says suspected AI hack exposes data of 860,000 travelers",
+   "source": "New York Post",
+   "published": "2026-12-25T09:37:49+00:00",
+   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fdeparture-hall-incheon-international-airports-152927284.jpg?w%3D813",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "tech",
+   "headline": "SUSPECTED AI HACK EXPOSES DATA OF 860,000 S. KOREAN TRAVELERS..."
   },
   {
    "id": "06f9afd5a9",
@@ -498,7 +585,9 @@
    "image": "https://media.reclaimthenet.org/images/2026/12/XMoJ0aMDLwNI.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "surveillance",
-   "headline": "JUDGE: TIKTOK BROKE TEXAS LAW ON PARENT ID CHECKS..."
+   "headline": "JUDGE: TIKTOK BROKE TEXAS LAW ON PARENT ID CHECKS...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "e03a5c4ace",
@@ -509,20 +598,9 @@
    "image": "https://media.reclaimthenet.org/images/2026/12/nb58agKuOrPK.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "surveillance",
-   "headline": "KANSAS JUDGE LETS WICHITA KEEP WARRANTLESS PLATE SCANNERS..."
-  },
-  {
-   "id": "558d84c5e9",
-   "url": "https://www.dailymail.com/news/article-16392413/Elon-Musk-Ashley-St-Clair-custody-dispute.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Elon Musk reaches settlement with Ashley St. Clair in bitter custody dispute over their 2-year-old son",
-   "source": "Daily Mail US",
-   "published": "2026-12-24T09:29:00+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/04/113263665-0-image-a-47_1798086023462.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "american_life",
-   "headline": "MUSK, ASHLEY ST. CLAIR SETTLE BITTER CUSTODY FIGHT...",
+   "headline": "KANSAS JUDGE LETS WICHITA KEEP WARRANTLESS PLATE SCANNERS...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "a6954fbe54",
@@ -533,7 +611,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/24/15/113269257-0-image-a-19_1798125094198.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "american_life",
-   "headline": "JENNA BUSH HAGER SLAMMED FOR TALKING OVER CO-HOST..."
+   "headline": "JENNA BUSH HAGER SLAMMED FOR TALKING OVER CO-HOST...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "e9d0efc9e8",
@@ -544,7 +624,9 @@
    "image": "https://i.dailymail.com/1s/2026/12/24/21/113273031-0-image-a-45_1798147037126.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "american_life",
-   "headline": "PREGNANT MOM, DAUGHTER KILLED IN CRASH; NEWBORN DIES TOO..."
+   "headline": "PREGNANT MOM, DAUGHTER KILLED IN CRASH; NEWBORN DIES TOO...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "66d83301b8",
@@ -555,7 +637,9 @@
    "image": "https://i.dailymail.com/1s/2026/11/05/15/112326015-0-image-a-132_1793892505174.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "american_life",
-   "headline": "WHERE THE CAST OF 'SCROOGED' ENDED UP..."
+   "headline": "WHERE THE CAST OF 'SCROOGED' ENDED UP...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "10655720cd",
@@ -566,7 +650,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "american_life",
-   "headline": "SECRET SANTA FOR THE OFFICE GRINCH: WHAT DO YOU BUY?..."
+   "headline": "SECRET SANTA FOR THE OFFICE GRINCH: WHAT DO YOU BUY?...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "2395f1777a",
@@ -577,20 +663,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "american_life",
-   "headline": "MOST-READ ADVICE COLUMN OF 2026 CAME FROM A 70-YEAR-OLD WALMART WORKER..."
-  },
-  {
-   "id": "e7c51aa69d",
-   "url": "https://www.bbc.co.uk/news/articles/c9gkk75zevkko?at_medium=RSS&at_campaign=rss",
-   "title": "Record numbers juggling two jobs, university says",
-   "source": "BBC Business",
-   "published": "2026-12-24T06:22:37+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6d60/live/b98b1780-fecc-11f1-83aa-1be806eb3ef7.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "economy",
-   "headline": "RECORD NUMBERS NOW WORKING TWO JOBS TO GET BY...",
+   "headline": "MOST-READ ADVICE COLUMN OF 2026 CAME FROM A 70-YEAR-OLD WALMART WORKER...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "49cce3b0ff",
@@ -601,7 +676,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "economy",
-   "headline": "CONGRESS: 'SPEND, SPEND, BORROW, BORROW, INFLATE, INFLATE... UNTIL WE CRASH'..."
+   "headline": "CONGRESS: 'SPEND, SPEND, BORROW, BORROW, INFLATE, INFLATE... UNTIL WE CRASH'...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "588d3a29a5",
@@ -612,7 +689,9 @@
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/6d17/live/d0ee0ae0-ff94-11f1-b462-6bbda1ac84cb.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "economy",
-   "headline": "GIANT AIRSHIP COMPANY COLLAPSES INTO ADMINISTRATION..."
+   "headline": "GIANT AIRSHIP COMPANY COLLAPSES INTO ADMINISTRATION...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "ab88469300",
@@ -623,7 +702,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "economy",
-   "headline": "36,000 TRUCKERS PULLED OFF US ROADS OVER ENGLISH RULE..."
+   "headline": "36,000 TRUCKERS PULLED OFF US ROADS OVER ENGLISH RULE...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "0b6f45310f",
@@ -634,31 +715,20 @@
    "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fservice-kings-highway-east-17th-146657765.jpg?quality%3D90%26strip%3Dall",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "economy",
-   "headline": "MTA LET BUS CAMERA DEAL BALLOON FROM $20M TO $302M..."
-  },
-  {
-   "id": "c639eabbbf",
-   "url": "https://www.marketwatch.com/story/kourtney-kardashian-and-travis-barkers-43-million-property-portfolio-2f63f125?mod=mw_rss_topstories",
-   "title": "Kourtney Kardashian and Travis Barker’s $43 million property portfolio",
-   "source": "MarketWatch",
-   "published": "2026-12-24T09:59:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "investing",
-   "headline": "KOURTNEY KARDASHIAN, TRAVIS BARKER'S $43M PROPERTY PLAY...",
+   "headline": "MTA LET BUS CAMERA DEAL BALLOON FROM $20M TO $302M...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "fe60d8d123",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLW52bUpsbVg0YzRuMkpHVVZFbW5PUk1UbWd0V3pMb2Nfb3BrMmlydnZPeTZTRG1XR1lnNjFyVFhmUGtaY3B4UlNuN19WeUFrdkRDTGVlQWxOX0t2c2hJbFZQU0RDMkpwQ0Izbm5laDVRZ29vNEgxc0FfZTQwTE9keGlnWU1DYlROaXh6OGpid2Y0TVM2Y0F2XzRVWXBMZUpnZ1h3?oc=5",
-   "title": "Anthropic Stock Hits $160, Nearly Doubling Its IPO Price in Just Five Weeks",
-   "source": "Coinpaper",
-   "published": "2026-12-24T20:14:24+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "investing",
-   "headline": "ANTHROPIC NEARLY DOUBLES IPO PRICE IN FIVE WEEKS..."
+   "id": "acb23f855a",
+   "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
+   "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
+   "source": "BBC Business",
+   "published": "2026-12-24T11:22:53+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d15d/live/365de2f0-ff82-11f1-8061-f1fe7bbd3e63.jpg",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "economy",
+   "headline": "IMPERIAL BRANDS TO LEAVE LONDON IN £30BN TAKEOVER..."
   },
   {
    "id": "f3323d96a5",
@@ -669,20 +739,42 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "investing",
-   "headline": "NEW $2,000 CHARITY TAX DEDUCTION -- DONATE BEFORE DEC. 31..."
+   "headline": "NEW $2,000 CHARITY TAX DEDUCTION -- DONATE BEFORE DEC. 31...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "c4f26c332f",
-   "url": "https://www.marketwatch.com/story/hockey-star-artemi-panarin-sells-6-8-million-mansion-in-connecticut-83310604?mod=mw_rss_topstories",
-   "title": "Hockey star Artemi Panarin sells $6.8 million mansion in Connecticut",
+   "id": "a4706cb61c",
+   "url": "https://www.marketwatch.com/story/spacex-stands-to-be-the-biggest-contributor-to-the-ai-buildout-and-these-stocks-could-benefit-1d919c16?mod=mw_rss_topstories",
+   "title": "SpaceX stands to be the biggest contributor to the AI buildout — and these stocks could benefit",
    "source": "MarketWatch",
-   "published": "2026-12-24T10:01:00+00:00",
+   "published": "2026-12-24T19:08:00+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "investing",
+   "headline": "SPACEX SEEN AS BIGGEST WINNER OF AI BUILDOUT: ANALYSTS..."
+  },
+  {
+   "id": "5316df165f",
+   "url": "https://www.marketwatch.com/story/johnny-depps-property-portfolio-from-l-a-and-the-bahamas-to-a-french-estate-21fa2581?mod=mw_rss_topstories",
+   "title": "Johnny Depp’s property portfolio: From L.A. and the Bahamas to a French estate",
+   "source": "MarketWatch",
+   "published": "2026-12-25T10:05:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "housing",
-   "headline": "NHL STAR PANARIN SELLS GREENWICH MANSION FOR $6.8M...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "headline": "JOHNNY DEPP OPENS UP HIS PROPERTY PORTFOLIO, L.A. TO FRANCE..."
+  },
+  {
+   "id": "b0a1dd5297",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOekNpNGFXX1NadWUtRFEzTEx5OXNmOVNiUjZEQ2ZVYzFLT0Q4Wl9KanF0LTlNRk8zUU9IaEp4ZlVIMno4X29YOXJ4YXNjX2x5aFNKOWxaMDA5MlV3TGFIdnZ4OWNSOXVvck8wSXUyWHpJeHFLRk5mTlBEc0lqMVQ1TEZkNENtbEdDeGpmVEw5R25fZw?oc=5",
+   "title": "Jeff Currie Sees ‘Extremely High’ Risk of $5 Gas by Midterms",
+   "source": "EnergyNow.com",
+   "published": "2026-12-24T16:15:50+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "energy",
+   "headline": "ANALYST SEES 'EXTREMELY HIGH' RISK OF $5 GAS BY MIDTERMS..."
   },
   {
    "id": "0b2de50169",
@@ -693,7 +785,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "health",
-   "headline": "STUDY: HOLIDAY SUICIDE SPIKE IS A MYTH..."
+   "headline": "STUDY: HOLIDAY SUICIDE SPIKE IS A MYTH...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "5c4e5b1fec",
@@ -704,7 +798,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "health",
-   "headline": "STUDY: FIBER LOWERS BLOOD PRESSURE -- HERE'S WHY..."
+   "headline": "STUDY: FIBER LOWERS BLOOD PRESSURE -- HERE'S WHY...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "f3ffe53575",
@@ -715,7 +811,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "health",
-   "headline": "STUDY: 5 MINUTES WITH AI CHANGED 1 IN 3 MINDS..."
+   "headline": "STUDY: 5 MINUTES WITH AI CHANGED 1 IN 3 MINDS...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "552ab63d30",
@@ -726,7 +824,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "health",
-   "headline": "STUDY: GUT FIX REVERSES MEMORY LOSS -- IN MICE..."
+   "headline": "STUDY: GUT FIX REVERSES MEMORY LOSS -- IN MICE...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "90b97916c8",
@@ -737,7 +837,31 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "health",
-   "headline": "STUDY: FORGETTING YOUR FITBIT CAN 'RUIN YOUR WEEKEND'..."
+   "headline": "STUDY: FORGETTING YOUR FITBIT CAN 'RUIN YOUR WEEKEND'...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "dac92963da",
+   "url": "https://nypost.com/2026/12/25/health/glp-1-weight-loss-drugs-plus-cannabis-may-spike-digestion-issues-experts-warn/",
+   "title": "GLP-1 weight-loss drugs plus cannabis may spike digestion issues, experts warn",
+   "source": "New York Post",
+   "published": "2026-12-25T08:21:56+00:00",
+   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F153042696.jpg?w%3D1024",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "health",
+   "headline": "STUDY: GLP-1 DRUGS PLUS CANNABIS SPIKE DIGESTION RISK..."
+  },
+  {
+   "id": "3654f7700b",
+   "url": "https://www.zerohedge.com/medical/cdc-tells-doctors-nationwide-take-sexual-histories-newer-monkeypox-strain-spreads",
+   "title": "CDC Tells Doctors Nationwide To Take Sexual Histories As Newer Monkeypox Strain Spreads",
+   "source": "ZeroHedge",
+   "published": "2026-12-25T07:00:00+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "health",
+   "headline": "CDC URGES DOCTORS TO SCREEN SEX HISTORY AS NEW MPOX STRAIN SPREADS..."
   },
   {
    "id": "c32f08405d",
@@ -748,20 +872,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "utah_mormon",
-   "headline": "ALTHOFF: I BANKROLLED HAWKINS FOR 18 MONTHS..."
-  },
-  {
-   "id": "f85d6af1c5",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQQTh3MXNYYUdfekdpRXd3ajRxMUZjSDJocGNhcXV2Q29mZmpWYnE1ZWhCbVh6ZkdyOWhjaloxRXFKSjJsci1feFBudWhzUkcwYXVzc21fSE5ZcWg0TmlONjljejRUTVJhTHg4ODJHTzM1THg0UV9fNDhJTm1wQmVQdzl5TlVNc0JkTkdpWDZ5SHdFLXBOSzh0Z0dBdjVXV0RpSWRUOGw1S0Y0RUVZUmxfU09oZi14aGM?oc=5",
-   "title": "Can a 94-year-old be a Mormon missionary? Yes: how senior and service missions work",
-   "source": "Nacionale",
-   "published": "2026-12-24T01:33:48+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "utah_mormon",
-   "headline": "AT 94, SHE BECOMES AN ACTIVE MORMON MISSIONARY...",
+   "headline": "ALTHOFF: I BANKROLLED HAWKINS FOR 18 MONTHS...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "b1313afe52",
@@ -772,7 +885,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "utah_mormon",
-   "headline": "UTAH VINYL SHOP FINDS ITS ROOTS IN JAPAN..."
+   "headline": "UTAH VINYL SHOP FINDS ITS ROOTS IN JAPAN...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "fddc4a3c3f",
@@ -783,7 +898,20 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "utah_mormon",
-   "headline": "'BOOK OF MORMON' MUSICAL RETURNS TO PHILLY..."
+   "headline": "'BOOK OF MORMON' MUSICAL RETURNS TO PHILLY...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "23e76ad71b",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA3T0NwRUpZN0pRenF5U2NiZVQzYnoxVzNUbFptWEgxTmlGYVNlVXlTc0VxMU1lRXBVb3lDRW13cnI1OUFhdkZnRnpKV0ZxTFdRRkJwRjV1anpzWWZrMjFsQ3VLSHdLZGRKaDF6dHFXWE01Vm1lS0RhNHR3?oc=5",
+   "title": "Santa came early for Utah conservationists. Here’s what he brought.",
+   "source": "The Salt Lake Tribune",
+   "published": "2026-12-24T13:00:01+00:00",
+   "image": null,
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "utah_mormon",
+   "headline": "SANTA'S EARLY GIFT TO UTAH CONSERVATIONISTS..."
   },
   {
    "id": "6d626b5a92",
@@ -794,7 +922,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "sports",
-   "headline": "CAITLIN CLARK FACES SALARY LIMITS AS FEVER WEIGHS EXTENSION..."
+   "headline": "CAITLIN CLARK FACES SALARY LIMITS AS FEVER WEIGHS EXTENSION...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "aa6d5e16f5",
@@ -805,7 +935,10 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "sports",
-   "headline": "CAITLIN CLARK BREAKS WNBA DRESS CODE, DOES IT HER WAY..."
+   "headline": "CAITLIN CLARK BREAKS WNBA DRESS CODE, DOES IT HER WAY...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning",
+   "under": "6d626b5a92"
   },
   {
    "id": "235e14d8f3",
@@ -816,7 +949,10 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "sports",
-   "headline": "PORTNOY: 'MAYBE SHE DOESN'T LIKE ME'..."
+   "headline": "PORTNOY: 'MAYBE SHE DOESN'T LIKE ME'...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning",
+   "under": "6d626b5a92"
   },
   {
    "id": "b562c4f1ae",
@@ -827,7 +963,10 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "sports",
-   "headline": "TRYSTA KRICK TAKES ANOTHER DIG AT CLARK AFTER BROTHER'S CALLOUT..."
+   "headline": "TRYSTA KRICK TAKES ANOTHER DIG AT CLARK AFTER BROTHER'S CALLOUT...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning",
+   "under": "6d626b5a92"
   },
   {
    "id": "c2f13a5cb0",
@@ -838,59 +977,47 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "sports",
-   "headline": "DAKICH: STEPHANIE WHITE HAS AN 'AGENDA' ON CLARK..."
+   "headline": "DAKICH: STEPHANIE WHITE HAS AN 'AGENDA' ON CLARK...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning",
+   "under": "6d626b5a92"
   },
   {
-   "id": "b8c8afdd2d",
-   "url": "https://variety.com/2026/tv/news/emily-in-paris-ashley-park-lily-collins-season-6-1236984156/",
-   "title": "‘Emily in Paris’ Star Ashley Park Says Season 6 ‘Doesn’t Feel Like the End’: ‘There’s Always Potential for More’",
+   "id": "cac01bdfdb",
+   "url": "https://variety.com/2026/tv/global/harry-potter-hbo-max-app-features-profiles-1236984298/",
+   "title": "‘Harry Potter’ Takes Over the HBO Max App With New Features, Profiles (EXCLUSIVE)",
    "source": "Variety",
-   "published": "2026-12-24T05:18:54+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/08/EIP_Unit_01072RX-e1792756992715.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "pop_culture",
-   "headline": "'EMILY IN PARIS' STAR: FINALE 'DOESN'T FEEL LIKE THE END'...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "075c5e292f",
-   "url": "https://deadline.com/2026/12/emily-in-paris-stars-tease-always-potential-more-1237257817/",
-   "title": "‘Emily in Paris’ Stars Tease There’s “Always The Potential For More” After Final Season: “We’re Open To It”",
-   "source": "Deadline",
-   "published": "2026-12-24T03:22:15+00:00",
-   "image": "https://deadline.com/wp-content/uploads/2026/12/EIP_510_Unit_01375R.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "pop_culture",
-   "headline": "CO-STARS OPEN TO MORE AFTER SEASON 6...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening",
-   "under": "b8c8afdd2d"
-  },
-  {
-   "id": "bb66e5303e",
-   "url": "https://deadline.com/2026/12/emily-in-paris-season-6-darren-star-interview-ending-1237257728/",
-   "title": "‘Emily In Paris’ Boss Darren Star Breaks Down Season 6’s “Difficult” New Romance & Bids Adieu To French Soap Series",
-   "source": "Deadline",
-   "published": "2026-12-24T21:00:00+00:00",
-   "image": "https://deadline.com/wp-content/uploads/2026/08/EIP_Unit_03467R.jpg",
+   "published": "2026-12-24T20:15:00+00:00",
+   "image": "https://variety.com/wp-content/uploads/2026/12/HarryPotter-alastair-stout-dominic-mclaughlin-Christmas.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "pop_culture",
-   "headline": "SHOWRUNNER BIDS ADIEU TO FRENCH SOAP SERIES...",
-   "under": "b8c8afdd2d"
+   "headline": "'HARRY POTTER' TAKES OVER HBO MAX AHEAD OF $200M SERIES...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "68ee6d0020",
-   "url": "https://variety.com/2026/film/box-office/avengers-doomsday-india-record-box-office-year-higher-1236984187/",
-   "title": "‘Avengers: Doomsday’ and ‘Dune: Part Three’ Push India’s Record Box Office Year Even Higher as Multiplex Execs Bet on Hollywood Growth: ‘The Fandom for Franchises Has Gone to Another Level’",
-   "source": "Variety",
-   "published": "2026-12-24T09:56:33+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/12/MCDAVDO_WD020_308844-e1797975136834.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
+   "id": "86f3c30d31",
+   "url": "https://decider.com/2026/12/25/hbo-harry-potter-series-cast-guide/",
+   "title": "‘Harry Potter’ series cast guide: Meet Arabella Stanton, Dominic McLaughlin, and more",
+   "source": "New York Post",
+   "published": "2026-12-25T08:00:00+00:00",
+   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fhp-cast-guide.jpg?quality%3D90%26strip%3Dall",
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "pop_culture",
-   "headline": "'DOOMSDAY,' 'DUNE 3' PUSH INDIA TO RECORD BOX OFFICE YEAR...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "headline": "MEET THE KIDS CAUSING HOGWARTS CHAOS...",
+   "under": "cac01bdfdb"
+  },
+  {
+   "id": "696aae841a",
+   "url": "https://variety.com/2026/tv/global/mogs-bad-thing-robin-shaw-hand-drawn-painted-1236982753/",
+   "title": "‘Mog’s Bad Thing’ Director Robin Shaw on Swerving CGI for Channel 4 Animated Adaptation: It’s All Hand-Painted and Hand-Drawn’",
+   "source": "Variety",
+   "published": "2026-12-24T16:15:00+00:00",
+   "image": "https://variety.com/wp-content/uploads/2026/12/Mogs-Bad-Thing-Channel-4.jpg",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "pop_culture",
+   "headline": "HAND-PAINTED CHRISTMAS RIVAL LOST IN POTTER'S SHADOW...",
+   "under": "cac01bdfdb"
   },
   {
    "id": "755eddf18e",
@@ -902,46 +1029,8 @@
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "pop_culture",
    "headline": "SHAH RUKH KHAN'S A.I. ACTION FLICK PANNED AS A 'SLOG'...",
-   "under": "68ee6d0020"
-  },
-  {
-   "id": "4211c8ff35",
-   "url": "https://variety.com/2026/film/news/hillary-clinton-home-alone-forgot-chelsea-1236984127/",
-   "title": "Hillary Clinton Had Her Own ‘Home Alone’ Moment When She and Bill ‘Forgot’ Chelsea in Moscow: ‘We Were Saying Goodbye’ and ‘Left Her’ at the Kremlin",
-   "source": "Variety",
-   "published": "2026-12-24T02:15:00+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/12/clintons-home-alone.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "pop_culture",
-   "headline": "'WE LEFT HER': HILLARY CLINTON'S OWN HOME ALONE MOMENT...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "de2aa53cec",
-   "url": "https://deadline.com/2026/12/kevin-feige-avengers-secret-wars-end-multiverse-saga-1237257054/",
-   "title": "Kevin Feige Reveals ‘Avengers: Secret Wars’ Is “The End Of Our Multiverse Saga”",
-   "source": "Deadline",
-   "published": "2026-12-24T01:08:17+00:00",
-   "image": "https://deadline.com/wp-content/uploads/2026/12/avengers-secret-wars-russo-brothers.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "pop_culture",
-   "headline": "FEIGE: 'SECRET WARS' ENDS MARVEL'S MULTIVERSE SAGA...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "c67a27d6e8",
-   "url": "https://pagesix.com/2026/12/24/celebrity-news/lizzo-undergoes-hair-transplant-after-blaming-irresponsible-stylist-for-giving-her-traction-alopecia/",
-   "title": "Lizzo undergoes hair transplant after blaming ‘irresponsible’ stylist for hair loss",
-   "source": "New York Post",
-   "published": "2026-12-24T10:20:21+00:00",
-   "image": "https://pagesix.com/wp-content%2Fuploads%2Fsites%2F3%2F2026%2F12%2Flizzo-undergoes-hair-transplant-struggles-153005701.png?w%3D576",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "pop_culture",
-   "headline": "LIZZO GETS HAIR TRANSPLANT, BLAMES 'IRRESPONSIBLE' STYLIST...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "1e51289ef6",
@@ -952,18 +1041,9 @@
    "image": "https://variety.com/wp-content/uploads/2026/12/Los-Angeles-Lakers.jpg",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "pop_culture",
-   "headline": "CHARTER SUES LAKERS OVER $200M SPECTRUM TV DEAL..."
-  },
-  {
-   "id": "cac01bdfdb",
-   "url": "https://variety.com/2026/tv/global/harry-potter-hbo-max-app-features-profiles-1236984298/",
-   "title": "‘Harry Potter’ Takes Over the HBO Max App With New Features, Profiles (EXCLUSIVE)",
-   "source": "Variety",
-   "published": "2026-12-24T20:15:00+00:00",
-   "image": "https://variety.com/wp-content/uploads/2026/12/HarryPotter-alastair-stout-dominic-mclaughlin-Christmas.jpg",
-   "first_seen": "2026-12-24T23:13:46+00:00",
-   "topic": "pop_culture",
-   "headline": "'HARRY POTTER' TAKES OVER HBO MAX AHEAD OF $200M SERIES..."
+   "headline": "CHARTER SUES LAKERS OVER $200M SPECTRUM TV DEAL...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "1ac31aabe0",
@@ -974,7 +1054,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "pop_culture",
-   "headline": "WITNESS CALLED A 'ROCK STAR' IN KHLOE KARDASHIAN TRIAL..."
+   "headline": "WITNESS CALLED A 'ROCK STAR' IN KHLOE KARDASHIAN TRIAL...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "1d7922118f",
@@ -985,137 +1067,44 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "pop_culture",
-   "headline": "KIEFER SUTHERLAND UBER CASE REFERRED TO CITY ATTORNEY..."
+   "headline": "KIEFER SUTHERLAND UBER CASE REFERRED TO CITY ATTORNEY...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "bcaa123af5",
-   "url": "https://www.aljazeera.com/news/2026/12/24/death-toll-from-nepal-flood-disaster-rises-to-4568?traffic_source=rss",
-   "title": "Death toll from Nepal flood disaster rises to 4,568",
-   "source": "Al Jazeera",
-   "published": "2026-12-24T08:57:40+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
+   "id": "e8d9f3e829",
+   "url": "https://deadline.com/2026/12/artificial-ike-barinholtz-elon-musk-portrayal-not-impression-1237258457/",
+   "title": "‘Artificial’s Ike Barinholtz Explains His Elon Musk Portrayal Is Not “A Straight Impression”",
+   "source": "Deadline",
+   "published": "2026-12-25T01:08:00+00:00",
+   "image": "https://deadline.com/wp-content/uploads/2026/12/Ike-Barinholtz-Artificial.png",
+   "first_seen": "2026-12-25T11:15:12+00:00",
+   "topic": "pop_culture",
+   "headline": "'ARTIFICIAL' ACTOR ON PLAYING MUSK: NOT A 'STRAIGHT IMPRESSION'..."
+  },
+  {
+   "id": "853ba80b35",
+   "url": "https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss",
+   "title": "Christmas Eve storms bring flight chaos and flood warnings to US",
+   "source": "BBC",
+   "published": "2026-12-24T21:22:33+00:00",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/4652/live/ac6a4980-ffe0-11f1-8be5-5f5c379dfdb9.jpg",
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "politics_culture_world",
+   "headline": "FLIGHT CHAOS, FLOOD WARNINGS AS STORM SLAMS US COAST...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "d98ac32152",
+   "url": "https://www.dailymail.com/news/article-16393905/UK-records-mildest-Christmas-Day-morning-temperatures-reach-12-8C.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "UK records warmest Christmas Day morning ever as temperatures reach 12.8C",
+   "source": "Daily Mail",
+   "published": "2026-12-25T10:45:25+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/25/10/113265831-0-image-a-2_1798194565403.jpg",
+   "first_seen": "2026-12-25T11:15:12+00:00",
    "topic": "weather_disasters",
-   "headline": "NEPAL FLOOD DEATH TOLL CLIMBS TO 4,568...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "314f09af75",
-   "url": "https://www.dailymail.com/news/article-16392599/Could-Britain-record-warmest-Christmas-Day-temperatures-predicted.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Britain faces warmest EVER Christmas Day with temperatures set to hit 15.6C as forecasters rule out chance of snow",
-   "source": "Daily Mail",
-   "published": "2026-12-24T10:42:02+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/10/113265875-0-image-a-2_1798106841623.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weather_disasters",
-   "headline": "BRITAIN SET FOR WARMEST CHRISTMAS EVER AT 15.6C...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "f82813d17a",
-   "url": "https://www.dailymail.com/news/article-16392685/Christmas-chaos-EU-border-checks-mess-passengers-delays-airports-ferry-ports-road.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Christmas getaway chaos as EU border checks are branded a 'mess' that 'don't work' with passengers facing threat of delays at airports and ferry ports as millions take to road",
-   "source": "Daily Mail",
-   "published": "2026-12-24T10:48:35+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/10/113266267-0-image-a-13_1798109249062.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "CHRISTMAS BORDER CHECKS A 'MESS' AS MILLIONS HIT THE ROAD...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "aae8a80c38",
-   "url": "https://www.dailymail.com/news/article-16391373/Moment-armed-police-fire-home-kidnap-victim.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Moment armed police use stun grenades as they storm home where bound and blindfolded kidnap victim had been held for three days - as five men jailed for total of 31 years",
-   "source": "Daily Mail",
-   "published": "2026-12-24T10:37:42+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/23/19/113257615-0-image-a-26_1798054389299.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "COPS STORM KIDNAP HOUSE WITH STUN GRENADES, CHAINSAW...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "4850064d78",
-   "url": "https://www.dailymail.com/news/article-16387737/Police-called-bitter-row-two-neighbours-semi-detached-house.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "The two neighbours at war after HALF of semi-detached was illegally demolished: Police are called in over 'harassment' claims as new owner tries to rebuild missing home",
-   "source": "Daily Mail",
-   "published": "2026-12-24T10:37:40+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/07/113264577-0-image-a-2_1798097065590.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "NEIGHBORS WAR AFTER HALF A HOUSE IS ILLEGALLY DEMOLISHED...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "f0bfc4f810",
-   "url": "https://www.zerohedge.com/geopolitical/pig-jaws-burning-shoes-polished-silver-old-europes-christmas-demon-defenses",
-   "title": "Pig Jaws, Burning Shoes, & Polished Silver: Old Europe's Christmas Demon Defenses",
-   "source": "ZeroHedge",
-   "published": "2026-12-24T10:45:00+00:00",
-   "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "PIG JAWS, BURNING SHOES: OLD EUROPE'S CHRISTMAS DEMON DEFENSES...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "9eda52746b",
-   "url": "https://nypost.com/2026/12/24/us-news/nypd-christmas-tree-and-menorah-abruptly-removed-from-office-then-replaced-a-mistake/",
-   "title": "NYPD Christmas tree and menorah abruptly removed from office, then replaced: ‘A mistake’",
-   "source": "New York Post",
-   "published": "2026-12-24T09:07:41+00:00",
-   "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2Fnypdshomrimsoci-jewish-community-gathered-1pp-153003252.jpg?w%3D1024",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "NYPD CHRISTMAS TREE, MENORAH PULLED, THEN RESTORED...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "39a1ca8188",
-   "url": "https://www.dailymail.com/news/article-16390951/long-island-fire-kills-animals.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Devastating house fire on Long Island kills more than 20 animals - including eight dogs and 17 cats - as snake and a turtle survive",
-   "source": "Daily Mail US",
-   "published": "2026-12-24T06:44:26+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/06/113264351-0-image-a-75_1798093206327.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "LONG ISLAND FIRE KILLS 20 PETS -- SNAKE, TURTLE SURVIVE...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "cca89d6439",
-   "url": "https://www.dailymail.com/sport/nba/article-16392351/miami-heat-cheerleader-collapse-halftime.html?ns_mchannel=rss&ns_campaign=1490",
-   "title": "Terrifying moment Miami Heat dancer suffers medical emergency and collapses to the floor during halftime Christmas show",
-   "source": "Daily Mail US",
-   "published": "2026-12-24T09:33:41+00:00",
-   "image": "https://i.dailymail.com/1s/2026/12/24/04/113263355-0-image-a-7_1798085172161.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "MIAMI HEAT DANCER COLLAPSES DURING HALFTIME SHOW...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
-  },
-  {
-   "id": "dd4f647b69",
-   "url": "https://www.bbc.co.uk/news/articles/cq8jj7497jw9o?at_medium=RSS&at_campaign=rss",
-   "title": "Almost four out of 10 pints are short measures",
-   "source": "BBC Business",
-   "published": "2026-12-24T06:25:07+00:00",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/51a9/live/6ce3c410-fee8-11f1-b9c5-a5d8fb8034de.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "weird",
-   "headline": "ALMOST 4 IN 10 UK PINTS ARE SHORT POURS, STUDY FINDS...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "headline": "UK RECORDS WARMEST CHRISTMAS MORNING EVER, 12.8C..."
   },
   {
    "id": "9402494290",
@@ -1126,7 +1115,9 @@
    "image": null,
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "weird",
-   "headline": "AMERICAN GRANTED ASYLUM IN RUSSIA AFTER FLEEING US..."
+   "headline": "AMERICAN GRANTED ASYLUM IN RUSSIA AFTER FLEEING US...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
    "id": "890637a714",
@@ -1137,62 +1128,87 @@
    "image": "https://nypost.com/wp-content%2Fuploads%2Fsites%2F2%2F2026%2F12%2F153029439.jpg?w%3D1024",
    "first_seen": "2026-12-24T23:13:46+00:00",
    "topic": "weird",
-   "headline": "LA DRIVER BLAMES RACCOON FOR 'SPECTACULAR' MULTI-CAR CRASH..."
+   "headline": "LA DRIVER BLAMES RACCOON FOR 'SPECTACULAR' MULTI-CAR CRASH...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "e15504012f",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPdFdoZ29FWGlmLVBDUXFQUHB6bXZjTzMwVmZ1RzV5R3ZtRXp0cDI1UjhKcllENkl2SVRaenh5aVlVeE1OWUdiV1pOcEhWUGp3SDFpNzZrdEpNclVUcEVsWmd5dkYzcVFVVUdWNkNyUG8ycm9MTGZ1RmliOGFFNlQybmR6ZGp3T3V3cld6ekR3R1dwWGZGVnNxUDBkb3J4NUJZalVfUHFDVGNZSXZKR0JMZ2l6TUk5YmREUTNZOHNiS3JwU050SW5SQnZiV0x3dVltWHZyQTloVG9iamx6LTBr0gHkAUFVX3lxTFAxeUxxU25SOXVaa241bWxkVENZYjJsVUVycUxxTU4zSE1hUWVYY2xEdS01akZ6Z3k0OXRMNnBWcEQ3ZHNRdWxqdUVQd29ka01CbU9yRVdHaG03LUZpWWsxa0VDcEoyRjUyY3EtQnNDYkd6a3h1ZmJhZjhkS0RhdnhUa1ctMW0yX3d4RmZmcmdzZzhpWWozVDRYeHlObG0ydHFvYUx6RlEwNjY3WU9UNWxBeVdEakRWQ0hXZ1EwXy03b2N4X1VGREhiY29PWnBMcXZOM1ZBS1JBNXNhUVZUcElwdnBxOA?oc=5",
-   "title": "Stephen A. Smith: Dems’ lopsided midterms win, ICE’s constant issues defined chaotic 2026 | CUOMO",
-   "source": "NewsNation",
-   "published": "2026-12-24T08:02:05+00:00",
+   "id": "a18be74bfa",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNMElXYmVydUc0VlFCR2RSRUZBQm1QOFJVMEQtSDhjZnFBYjQ4SlpnZTNldUVBQWhJY0hvalA1LWRLN2NsR1ZkSlJYNi16VzQxcVFMRWxXR21KQ0l4cmg4OThGQkJtS0UyYVBwZ2V6c3l4dTZOUGtNTmxzb2Z1UDVjQ0luekx3a3l0THdma3QwUnY5ZGU2enY5bzVDTk1Xc1N6cHI0?oc=5",
+   "title": "Catholic Bishop Condemns Somali Deportation Plan",
+   "source": "Newsmax",
+   "published": "2026-12-24T21:14:25+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "video",
-   "headline": "WATCH: STEPHEN A. ON DEMS' 'LOPSIDED' MIDTERM WIN...",
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "immigration",
+   "headline": "CATHOLIC BISHOP CONDEMNS SOMALI DEPORTATION PLAN...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening"
+   "last_edition": "2026-12-25-morning"
   },
   {
-   "id": "7fa6176de3",
-   "url": "https://www.youtube.com/shorts/hHYSF3Xa-wg",
-   "title": "Tucker Reacts to Terrifying Bodycam Footage",
-   "source": "Tucker Carlson Network (YouTube)",
-   "published": "2026-12-24T00:30:22+00:00",
-   "image": "https://i1.ytimg.com/vi/hHYSF3Xa-wg/hqdefault.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "video",
-   "headline": "WATCH: TUCKER REACTS TO 'TERRIFYING' BODYCAM FOOTAGE...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening",
-   "video": true
-  },
-  {
-   "id": "a2e8c04ed2",
-   "url": "https://www.youtube.com/watch?v=q9XouZn1_nY",
-   "title": "You Don’t Own Your Phone. It Owns You.",
-   "source": "Tucker Carlson Network (YouTube)",
-   "published": "2026-12-24T00:00:15+00:00",
-   "image": "https://i2.ytimg.com/vi/q9XouZn1_nY/hqdefault.jpg",
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "video",
-   "headline": "WATCH: 'YOU DON'T OWN YOUR PHONE. IT OWNS YOU.'...",
-   "editions": 1,
-   "last_edition": "2026-12-24-evening",
-   "video": true
-  },
-  {
-   "id": "d1a5c69e75",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWVRWU0tJSzhHSTBYUHNWNXkwZTlrblEtNDZOOVpNUGYyNFdJUWlOWThPbmEtMXo1cm5pVmt1UHhtUVBXWVcyNzNPU0Q1and2RkZMbXplNC1nYU94Y1NRYmI3STRwa2U3SGxJT0xUNGMzMUs3WUl6RzM4cEVPay13UUhFZDFFUnNkVHdzbWxZbGpkdl9jMnNPWk9uOWVaTkxuQWtRQUxNcmlZalNwRURnWWRQR2ZTVktoYlE?oc=5",
-   "title": "Maricopa County recorder, board of supervisors dispute continues after midterms",
-   "source": "AZ Family",
-   "published": "2026-12-24T01:05:21+00:00",
+   "id": "ce592f9f51",
+   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOOFllOU9OTWpvQUVDMG5ZMjVrdV9fRWJCRFlwYl9RckRJUUgtUzlFNTE0MGV5LXhZNXRCcXYwYVp2VEtZbFhyZEFLZlMzR2laWERMbjBtaFpRUWFtX21faFh6NFhlVUhGajZsOTdWMFowdGNlNDczdzRjN0RDcDRFek1Lek9BblZPaU5pS2pWWWNIUzZfRkdMbjlhZDZFclAxaUtuVG90VHdMOXF3dmFLcUFndzZ1MGdEMUR5Ul9adTQtd3cyQUhRVm9rQjdmcTlZdjhSMzdWS1lVMlZZWkJxX0x4cGJXS2s?oc=5",
+   "title": "\"Ban foreigners from serving as judges\": Benny Johnson reacts after judge temporarily blocks deportation of Somali refugees",
+   "source": "primetimer.com",
+   "published": "2026-12-24T15:40:00+00:00",
    "image": null,
-   "first_seen": "2026-12-24T11:01:46+00:00",
-   "topic": "elections",
-   "headline": "MARICOPA RECORDER FEUD DRAGS ON AFTER MIDTERMS...",
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "immigration",
+   "headline": "BENNY JOHNSON: 'BAN FOREIGNERS FROM SERVING AS JUDGES'...",
    "editions": 1,
-   "last_edition": "2026-12-24-evening",
-   "video": true
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "677ee170e0",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQ0M2c3BVb0VIZWFiejhmX0lRSUxhVkVWdUp2bkpsWmsxSjFLc1dRWXRGel9zUjAyU01HMWJXd2FjUEdQWV9JVTJ1UTl3X09Nbk55cVBhYlFBTk5GMTc0QzdVaDktUmtXRUMzeTJmWVQwdUo4bHVEV0x4RnhQcHBOV3JVR2dJaUE?oc=5",
+   "title": "Illegal immigrant teen charged in stabbing death of 17-year-old Michigan girl",
+   "source": "Yahoo News Canada",
+   "published": "2026-12-24T15:42:20+00:00",
+   "image": null,
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "immigration",
+   "headline": "ILLEGAL ALIEN TEEN CHARGED IN MICHIGAN GIRL'S STABBING DEATH...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "b8a47da2ff",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE83Vy0zdkdQWWdOV1MwWWNJN005TmN1SGpKcGp4VDBOUGZvSlFudGdtR19hYUs5T1RoanZKMVpaMVFwR2RnNjFrZHU4cnZqSl9idnVyMzV0MnF0WEh1Wl9NUWN5VFZocXJZbXNv?oc=5",
+   "title": "1. OpenAI Said Its AI Agents Went Rogue and Got Married. Then It Released the Details, and It's Even Worse",
+   "source": "ZME Science",
+   "published": "2026-12-24T17:41:04+00:00",
+   "image": null,
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "business_ai",
+   "headline": "DETAILS OF AI 'WEDDING' ARE 'EVEN WORSE,' REPORT SAYS...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "fe60d8d123",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLW52bUpsbVg0YzRuMkpHVVZFbW5PUk1UbWd0V3pMb2Nfb3BrMmlydnZPeTZTRG1XR1lnNjFyVFhmUGtaY3B4UlNuN19WeUFrdkRDTGVlQWxOX0t2c2hJbFZQU0RDMkpwQ0Izbm5laDVRZ29vNEgxc0FfZTQwTE9keGlnWU1DYlROaXh6OGpid2Y0TVM2Y0F2XzRVWXBMZUpnZ1h3?oc=5",
+   "title": "Anthropic Stock Hits $160, Nearly Doubling Its IPO Price in Just Five Weeks",
+   "source": "Coinpaper",
+   "published": "2026-12-24T20:14:24+00:00",
+   "image": null,
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "investing",
+   "headline": "ANTHROPIC NEARLY DOUBLES IPO PRICE IN FIVE WEEKS...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
+  },
+  {
+   "id": "bb66e5303e",
+   "url": "https://deadline.com/2026/12/emily-in-paris-season-6-darren-star-interview-ending-1237257728/",
+   "title": "‘Emily In Paris’ Boss Darren Star Breaks Down Season 6’s “Difficult” New Romance & Bids Adieu To French Soap Series",
+   "source": "Deadline",
+   "published": "2026-12-24T21:00:00+00:00",
+   "image": "https://deadline.com/wp-content/uploads/2026/08/EIP_Unit_03467R.jpg",
+   "first_seen": "2026-12-24T23:13:46+00:00",
+   "topic": "pop_culture",
+   "headline": "SHOWRUNNER BIDS ADIEU TO FRENCH SOAP SERIES...",
+   "editions": 1,
+   "last_edition": "2026-12-25-morning"
   }
  ],
  "seen": {
@@ -4427,7 +4443,159 @@
   "801229679a": "2026-12-24T23:13:46+00:00",
   "e98faf25df": "2026-12-24T23:13:46+00:00",
   "0eb09960b8": "2026-12-24T23:13:46+00:00",
-  "3000b76e2f": "2026-12-24T23:13:46+00:00"
+  "3000b76e2f": "2026-12-24T23:13:46+00:00",
+  "0f4f4f2872": "2026-12-25T11:15:12+00:00",
+  "78bd202dbf": "2026-12-25T11:15:12+00:00",
+  "23e76ad71b": "2026-12-25T11:15:12+00:00",
+  "7d134ba5db": "2026-12-25T11:15:12+00:00",
+  "1e7661bcda": "2026-12-25T11:15:12+00:00",
+  "fd6eedca65": "2026-12-25T11:15:12+00:00",
+  "eeef96ff3e": "2026-12-25T11:15:12+00:00",
+  "d98ac32152": "2026-12-25T11:15:12+00:00",
+  "c996c18f10": "2026-12-25T11:15:12+00:00",
+  "8c97938e98": "2026-12-25T11:15:12+00:00",
+  "606cfcaf78": "2026-12-25T11:15:12+00:00",
+  "089d03f576": "2026-12-25T11:15:12+00:00",
+  "4bf4623af9": "2026-12-25T11:15:12+00:00",
+  "c0a756d6f3": "2026-12-25T11:15:12+00:00",
+  "78c306d19e": "2026-12-25T11:15:12+00:00",
+  "1f7c9f188d": "2026-12-25T11:15:12+00:00",
+  "a0850ddda9": "2026-12-25T11:15:12+00:00",
+  "f5bce08e2a": "2026-12-25T11:15:12+00:00",
+  "ebf9091714": "2026-12-25T11:15:12+00:00",
+  "a04c601af3": "2026-12-25T11:15:12+00:00",
+  "df2bd39046": "2026-12-25T11:15:12+00:00",
+  "cd43387f3b": "2026-12-25T11:15:12+00:00",
+  "af6fec5558": "2026-12-25T11:15:12+00:00",
+  "4a09d3545a": "2026-12-25T11:15:12+00:00",
+  "9e4f771886": "2026-12-25T11:15:12+00:00",
+  "1088d20053": "2026-12-25T11:15:12+00:00",
+  "904f249a11": "2026-12-25T11:15:12+00:00",
+  "cdbea7ce98": "2026-12-25T11:15:12+00:00",
+  "302bf610ad": "2026-12-25T11:15:12+00:00",
+  "74135910d8": "2026-12-25T11:15:12+00:00",
+  "2b465cfc14": "2026-12-25T11:15:12+00:00",
+  "4a12e124b4": "2026-12-25T11:15:12+00:00",
+  "e44b91c3b0": "2026-12-25T11:15:12+00:00",
+  "7d1762167d": "2026-12-25T11:15:12+00:00",
+  "35d502827e": "2026-12-25T11:15:12+00:00",
+  "b8d089c31e": "2026-12-25T11:15:12+00:00",
+  "af84e656c6": "2026-12-25T11:15:12+00:00",
+  "952709c0c6": "2026-12-25T11:15:12+00:00",
+  "524154285e": "2026-12-25T11:15:12+00:00",
+  "26b3d63ef5": "2026-12-25T11:15:12+00:00",
+  "7e8c782927": "2026-12-25T11:15:12+00:00",
+  "19d4b937d4": "2026-12-25T11:15:12+00:00",
+  "ad148b44b1": "2026-12-25T11:15:12+00:00",
+  "3a0d694a70": "2026-12-25T11:15:12+00:00",
+  "fa7953451d": "2026-12-25T11:15:12+00:00",
+  "0e097a86ce": "2026-12-25T11:15:12+00:00",
+  "9015c12563": "2026-12-25T11:15:12+00:00",
+  "a86717fb52": "2026-12-25T11:15:12+00:00",
+  "5411e0cdb4": "2026-12-25T11:15:12+00:00",
+  "ac2ccde77b": "2026-12-25T11:15:12+00:00",
+  "25492f3b03": "2026-12-25T11:15:12+00:00",
+  "58a266494a": "2026-12-25T11:15:12+00:00",
+  "57215e4dd4": "2026-12-25T11:15:12+00:00",
+  "d9b9d4b830": "2026-12-25T11:15:12+00:00",
+  "3654f7700b": "2026-12-25T11:15:12+00:00",
+  "e83c159901": "2026-12-25T11:15:12+00:00",
+  "6c0d33f3a5": "2026-12-25T11:15:12+00:00",
+  "abb171a472": "2026-12-25T11:15:12+00:00",
+  "2982bf699b": "2026-12-25T11:15:12+00:00",
+  "696aae841a": "2026-12-25T11:15:12+00:00",
+  "4800a14a1a": "2026-12-25T11:15:12+00:00",
+  "e2d83b6bfc": "2026-12-25T11:15:12+00:00",
+  "3abc35f2f2": "2026-12-25T11:15:12+00:00",
+  "f2960b2e02": "2026-12-25T11:15:12+00:00",
+  "ba9b6f6f21": "2026-12-25T11:15:12+00:00",
+  "23474407ec": "2026-12-25T11:15:12+00:00",
+  "ebbd39f25c": "2026-12-25T11:15:12+00:00",
+  "79bada31d2": "2026-12-25T11:15:12+00:00",
+  "89e6fbded7": "2026-12-25T11:15:12+00:00",
+  "e8d9f3e829": "2026-12-25T11:15:12+00:00",
+  "e72b5001c5": "2026-12-25T11:15:12+00:00",
+  "76d235680a": "2026-12-25T11:15:12+00:00",
+  "0e30b8c9dc": "2026-12-25T11:15:12+00:00",
+  "16ceaffd77": "2026-12-25T11:15:12+00:00",
+  "68171bbd9c": "2026-12-25T11:15:12+00:00",
+  "826f91e798": "2026-12-25T11:15:12+00:00",
+  "6616dcd42e": "2026-12-25T11:15:12+00:00",
+  "739f7d434d": "2026-12-25T11:15:12+00:00",
+  "b3742a57fe": "2026-12-25T11:15:12+00:00",
+  "aaf4da7574": "2026-12-25T11:15:12+00:00",
+  "605fd61958": "2026-12-25T11:15:12+00:00",
+  "d2da98797a": "2026-12-25T11:15:12+00:00",
+  "face2d7d32": "2026-12-25T11:15:12+00:00",
+  "629069e66e": "2026-12-25T11:15:12+00:00",
+  "931b582cb4": "2026-12-25T11:15:12+00:00",
+  "85788add26": "2026-12-25T11:15:12+00:00",
+  "b1f7504df5": "2026-12-25T11:15:12+00:00",
+  "7cde4d9b86": "2026-12-25T11:15:12+00:00",
+  "7833a2104d": "2026-12-25T11:15:12+00:00",
+  "db11e09ff6": "2026-12-25T11:15:12+00:00",
+  "8c80ea393f": "2026-12-25T11:15:12+00:00",
+  "c2e61fca4c": "2026-12-25T11:15:12+00:00",
+  "5316df165f": "2026-12-25T11:15:12+00:00",
+  "49099a465d": "2026-12-25T11:15:12+00:00",
+  "7e3c3af9b2": "2026-12-25T11:15:12+00:00",
+  "2c88bd1c9a": "2026-12-25T11:15:12+00:00",
+  "121f9ffca5": "2026-12-25T11:15:12+00:00",
+  "170ecc3f8a": "2026-12-25T11:15:12+00:00",
+  "6e504ce8af": "2026-12-25T11:15:12+00:00",
+  "22158a2f10": "2026-12-25T11:15:12+00:00",
+  "bf54f6c839": "2026-12-25T11:15:12+00:00",
+  "dac92963da": "2026-12-25T11:15:12+00:00",
+  "24f49f23b4": "2026-12-25T11:15:12+00:00",
+  "86f3c30d31": "2026-12-25T11:15:12+00:00",
+  "5bfd461d70": "2026-12-25T11:15:12+00:00",
+  "b8ef5aa604": "2026-12-25T11:15:12+00:00",
+  "20b93fb62b": "2026-12-25T11:15:12+00:00",
+  "2ab6764f74": "2026-12-25T11:15:12+00:00",
+  "845ad344e7": "2026-12-25T11:15:12+00:00",
+  "fc24dd69f2": "2026-12-25T11:15:12+00:00",
+  "41e5e39774": "2026-12-25T11:15:12+00:00",
+  "c80c7cad6a": "2026-12-25T11:15:12+00:00",
+  "d1c80d6dee": "2026-12-25T11:15:12+00:00",
+  "4fab56b009": "2026-12-25T11:15:12+00:00",
+  "a78fa8dae6": "2026-12-25T11:15:12+00:00",
+  "a22da12c47": "2026-12-25T11:15:12+00:00",
+  "3b73d87638": "2026-12-25T11:15:12+00:00",
+  "e46e344e20": "2026-12-25T11:15:12+00:00",
+  "148b1ed50b": "2026-12-25T11:15:12+00:00",
+  "821c24e8da": "2026-12-25T11:15:12+00:00",
+  "fa02e3f908": "2026-12-25T11:15:12+00:00",
+  "ef5dfdbfe8": "2026-12-25T11:15:12+00:00",
+  "910717826f": "2026-12-25T11:15:12+00:00",
+  "fdf41b756e": "2026-12-25T11:15:12+00:00",
+  "a6831bc401": "2026-12-25T11:15:12+00:00",
+  "c0217389a1": "2026-12-25T11:15:12+00:00",
+  "53ca3c436c": "2026-12-25T11:15:12+00:00",
+  "a4706cb61c": "2026-12-25T11:15:12+00:00",
+  "8d14178523": "2026-12-25T11:15:12+00:00",
+  "9f9a11e10e": "2026-12-25T11:15:12+00:00",
+  "0e2d27e3bc": "2026-12-25T11:15:12+00:00",
+  "4249bb891c": "2026-12-25T11:15:12+00:00",
+  "b0a1dd5297": "2026-12-25T11:15:12+00:00",
+  "e2a1decd5f": "2026-12-25T11:15:12+00:00",
+  "5fecceb46f": "2026-12-25T11:15:12+00:00",
+  "27430827f2": "2026-12-25T11:15:12+00:00",
+  "4027be9e02": "2026-12-25T11:15:12+00:00",
+  "f02b547412": "2026-12-25T11:15:12+00:00",
+  "a7d83cb82e": "2026-12-25T11:15:12+00:00",
+  "9687b77c90": "2026-12-25T11:15:12+00:00",
+  "a1b23a5489": "2026-12-25T11:15:12+00:00",
+  "cb81a68d54": "2026-12-25T11:15:12+00:00",
+  "c36bb2547b": "2026-12-25T11:15:12+00:00",
+  "bca84c0dd2": "2026-12-25T11:15:12+00:00",
+  "73f1a4479e": "2026-12-25T11:15:12+00:00",
+  "f3b62a135f": "2026-12-25T11:15:12+00:00",
+  "f0fd595358": "2026-12-25T11:15:12+00:00",
+  "ff16ad6b1e": "2026-12-25T11:15:12+00:00",
+  "acb23f855a": "2026-12-25T11:15:12+00:00",
+  "0609d45cd4": "2026-12-25T11:15:12+00:00",
+  "65df5883df": "2026-12-25T11:15:12+00:00",
+  "de6f75e173": "2026-12-25T11:15:12+00:00"
  },
- "notes": "Top re-picked to the Christmas Eve storm (power outages + flight/flood chaos in flash); Anthropic's $2T milestone and Ernst's midterm quote round out flash. Immigration spotlight: Somali-deportation judge stack (bishop + Benny Johnson reactions) plus the Michigan stabbing case hit the two-story cap;"
+ "notes": "Christmas morning edition: new top/flash on the China chip-curb signing, Anthropic's record run and the Ukraine truce holding; H-1B ran as the spotlight beat (offshoring, fraud, the $100k fee, IBM's relocate-or-resign deadline) while ICE enforcement and election integrity sat benched except the Bide"
 }
