@@ -297,7 +297,7 @@
   function paintNav(){if(!mnav)return;if(!NAV){mnav.innerHTML='';mnav.style.display='none';return;}
     mnav.style.display='';mnav.innerHTML='<button type="button" class="np" aria-label="Previous ticker"'+(NAV.i?'':' disabled')+'>&lsaquo;</button><span class="nc">'+(NAV.i+1)+' of '+NAV.syms.length+(NAV.label?' <span class="nl">&middot; '+esc(NAV.label)+'</span>':'')+'</span><button type="button" class="nn" aria-label="Next ticker"'+(NAV.i<NAV.syms.length-1?'':' disabled')+'>&rsaquo;</button>';}
   function navGo(k){if(!NAV)return;var j=NAV.i+k;if(j<0||j>=NAV.syms.length)return;NAV.i=j;var s=NAV.syms[j];
-    history.replaceState(null,'','#chart='+s);paintNav();show(s);
+    mark('#chart='+s);paintNav();show(s);
     var nx=NAV.syms[j+k];if(nx)fetch(MBASE+'series/'+encodeURIComponent(nx)+'.json',{cache:'no-cache'}).catch(function(){});}
   if(mnav)mnav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;b.blur();navGo(b.classList.contains('nn')?1:-1);});
   document.addEventListener('keydown',function(e){
@@ -315,21 +315,40 @@
       if(s.chart&&Date.now()-s.t>280)return;
       if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy)*1.5)navGo(dx<0?1:-1);},{passive:true});
   }
-  function hide(){NAV=null;paintNav();scrim.classList.remove('on');if(HOOK.closed)try{HOOK.closed();}catch(e){}
-    if(/^#(chart|quote|list)=/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);}
+  // The phone's Back button closes the chart, same as the X (Todd, Dec 24, 2026). The open pop-up owns exactly one
+  // history entry, stamped {bwpop:1}: the first chart pushes it, stepping to another ticker rewrites it, and X / Escape /
+  // a tap outside go back over it. So one Back closes the chart however many tickers were flipped through, and the
+  // next Back leaves the desk.
+  var POPHASH=/^#(chart|quote|list)=/;
+  function marked(){return !!(history.state&&history.state.bwpop);}
+  function mark(h){try{history[marked()?'replaceState':'pushState']({bwpop:1},'',h);}catch(e){}}
+  function isOpen(){return scrim.classList.contains('on');}
+  function shut(){if(!isOpen())return;NAV=null;paintNav();scrim.classList.remove('on');if(HOOK.closed)try{HOOK.closed();}catch(e){}}
+  function hide(){if(!isOpen())return;shut();
+    if(marked())history.back();
+    else if(POPHASH.test(location.hash))history.replaceState(null,'',location.pathname+location.search);}
+  function openHash(){var h=location.hash;
+    if(h.indexOf('#chart=')===0)show(decodeURIComponent(h.slice(7)));
+    else if(h.indexOf('#quote=')===0&&RELAY)fresh(decodeURIComponent(h.slice(7)));
+    else if(h.indexOf('#list=')===0&&HOOK.list)HOOK.list(h);}
+  window.addEventListener('popstate',function(){if(!marked())shut();else if(!isOpen())openHash();});   // the else: Forward reopens it
+  // Jumps within the page (the contents list, a name with a story) don't add a stop for Back to work through.
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||isOpen())return;
+    var h=a.getAttribute('href');if(h.length<2||POPHASH.test(h))return;e.preventDefault();location.replace(h);});
   // Watchlist / Alerts (markets_watch.html) work through this: open a symbol, see the body, hear about renders.
   var HOOK={};
-  window.BWPOP={body:body,open:show,isOpen:function(){return scrim.classList.contains('on');},hook:function(h){HOOK=h||{};}};
+  window.BWPOP={body:body,open:show,mark:mark,isOpen:isOpen,hook:function(h){HOOK=h||{};}};
   var qb=document.getElementById('qbox');
   if(qb)qb.addEventListener('submit',function(e){e.preventDefault();var inp=document.getElementById('qsym');
     var s=(inp.value||'').trim().toUpperCase().replace(/^\$/,'').replace(/^([A-Z]+)[.\/]([A-Z])$/,'$1-$2');
-    if(!/^[A-Z0-9.\-^=]{1,12}$/.test(s))return;inp.blur();history.replaceState(null,'','#quote='+s);fresh(s);});
-  document.addEventListener('click',function(e){var a=e.target.closest('a.tk');if(a){e.preventDefault();NAV=navFrom(a);paintNav();history.replaceState(null,'','#chart='+a.getAttribute('data-sym'));show(a.getAttribute('data-sym'));}});
+    if(!/^[A-Z0-9.\-^=]{1,12}$/.test(s))return;inp.blur();mark('#quote='+s);fresh(s);});
+  document.addEventListener('click',function(e){var a=e.target.closest('a.tk');if(a){e.preventDefault();NAV=navFrom(a);paintNav();mark('#chart='+a.getAttribute('data-sym'));show(a.getAttribute('data-sym'));}});
   document.getElementById('mx').addEventListener('click',hide);
   scrim.addEventListener('click',function(e){if(e.target===scrim)hide();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
-  if(location.hash.indexOf('#chart=')===0)show(decodeURIComponent(location.hash.slice(7)));
-  else if(location.hash.indexOf('#quote=')===0&&RELAY)fresh(decodeURIComponent(location.hash.slice(7)));
+  // Arriving on a link straight to a chart: put the plain page under it, so Back has somewhere to land.
+  if(POPHASH.test(location.hash)){if(!marked()){var h0=location.hash;history.replaceState(null,'',location.pathname+location.search);mark(h0);}openHash();}
 })();
 </script>
 {% include "markets_crosshair.html" %}
