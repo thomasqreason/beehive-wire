@@ -2264,5 +2264,16 @@
   "iso": "2026-12-25T16:11:55-07:00",
   "top": "CHRISTMAS STORMS GROUND FLIGHTS, CUT POWER...",
   "count": 92
+ },
+ {
+  "no": 207,
+  "file": "2026-12-26-morning.html",
+  "date": "2026-12-26",
+  "slot": "morning",
+  "edition": "Morning Edition",
+  "time": "4:01 a.m.",
+  "iso": "2026-12-26T04:01:09-07:00",
+  "top": "TRUCE OVER: RUSSIA HITS KYIV, ONE DEAD...",
+  "count": 92
  }
 ]
