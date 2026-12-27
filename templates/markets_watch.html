@@ -49,7 +49,7 @@
   function armedFor(sym){return AL.rules.filter(function(r){return r.sym===sym&&!r.fired;}).length;}
 
   // ── the pop-up: buttons in the tabs row (one line; » scrolls it on a narrow screen), the dropdown, the panel
-  var CUR=null,MENU=null,PANEL=false,LM=null,NEWING=false;
+  var CUR=null,MENU=null,PANEL=false,HOW=false,LM=null,NEWING=false;
   function decorate(d){
     var body=P.body,tabs=body.querySelector('.tabs');if(!tabs)return;
     var wrap=document.createElement('div');wrap.className='tabsw';tabs.parentNode.insertBefore(wrap,tabs);wrap.appendChild(tabs);
@@ -114,8 +114,18 @@
   function pushLine(){
     var h='';
     if('Notification' in window&&Notification.permission==='default')h+='<button type="button" class="alnot">Browser notifications</button> ';
-    if(TOPIC)h+='<span class="st">Push</span> <a href="'+esc(NTFY+'/'+TOPIC)+'" target="_blank" rel="noopener">'+esc(TOPIC)+'</a> <span class="st">(ntfy app)</span> <button type="button" class="altest">Test</button>';
+    if(TOPIC)h+='<button type="button" class="alhow" aria-expanded="'+HOW+'">'+(HOW?'Hide phone setup':'Get these on your phone')+'</button>'+(HOW?howHtml():'');
     return h;
+  }
+  // phone setup in plain steps (Dec 26, 2026). Button names are from the ntfy apps themselves, Android and iPhone.
+  function howHtml(){
+    var t=esc(TOPIC),droid=/Android/i.test(navigator.userAgent),host=NTFY.replace(/^https?:\/\//,'');
+    return '<ol class="alsteps">'
+      +'<li>Install <b>ntfy</b>, the free app by <b>Philipp C. Heckel</b>: <a href="https://apps.apple.com/us/app/ntfy/id1625396347" target="_blank" rel="noopener">iPhone</a> or <a href="https://play.google.com/store/apps/details?id=io.heckel.ntfy" target="_blank" rel="noopener">Android</a>. Allow notifications when it asks.</li>'
+      +'<li>'+(droid?'<a href="ntfy://'+esc(host)+'/'+t+'">Tap here to connect it</a>, or in':'In')+' the app, tap <b>+</b> and enter your private alert name: <code>'+t+'</code> <button type="button" class="alcopy">Copy</button> Then tap <b>Subscribe</b>.</li>'
+      +'<li><button type="button" class="altest">Send a test</button> It should reach your phone within a minute.</li></ol>'
+      +'<div class="st">You only get the alerts you set, once each. Anyone with your alert name can read them, so keep it to yourself.</div>'
+      +'<div class="st"><b>To stop one:</b> tap &times; beside it here. <b>To stop them all:</b> open your alert name in the ntfy app and choose <b>Unsubscribe</b> from its menu.</div>';
   }
   function panelHtml(d){
     var sym=d.sym,b=d.base||{},rules=AL.rules.filter(function(r){return r.sym===sym;}),h='<div class="alpanel">';
@@ -140,6 +150,9 @@
       else if(b.classList.contains('alre'))rearm(b.getAttribute('data-id'));
       else if(b.classList.contains('alx'))drop(b.getAttribute('data-id'));
       else if(b.classList.contains('alnot')){try{Notification.requestPermission().then(changed);}catch(x){}}
+      else if(b.classList.contains('alhow')){HOW=!HOW;changed();}
+      else if(b.classList.contains('alcopy')){var c=b.previousElementSibling,ok=function(){b.textContent='Copied';},no=function(){var s=getSelection(),r=document.createRange();r.selectNodeContents(c);s.removeAllRanges();s.addRange(r);b.textContent='Selected';};
+        try{navigator.clipboard.writeText(TOPIC).then(ok,no);}catch(x){no();}}
       else if(b.classList.contains('altest')){b.disabled=true;api('/me/alerts/test','POST').then(function(j){b.textContent=j.ok?'Sent':'Failed';}).catch(function(){b.textContent='Failed';});}});
     root.querySelectorAll('.alin').forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var a=root.querySelector('.alarm');if(a)a.click();}});});
   }
