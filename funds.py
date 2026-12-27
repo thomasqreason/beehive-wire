@@ -91,8 +91,9 @@ def tickers(path: Path) -> dict:
 
 
 def most(own: dict, ids) -> int | None:
-    """Owners under whichever of a ticker's CUSIPs was in use: Exxon's changed in July 2026, days after the quarter ended."""
-    return max((own[c] for c in ids or () if c in own), default=None)
+    """Owners under every CUSIP the ticker had around the quarter end. Exxon's changed in July 2026 and its June owners filed under both."""
+    n = [own[c] for c in ids or () if c in own]
+    return sum(n) if n else None
 
 
 def one_company(row: list) -> list:

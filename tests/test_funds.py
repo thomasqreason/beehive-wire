@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as tmp:
         z.writestr("cnsfails202609b.txt", "SETTLEMENT DATE|CUSIP|SYMBOL|QUANTITY (FAILS)|DESCRIPTION|PRICE\n20260930|084670702|BRKB|10|BERKSHIRE|500\nTrailer record count 1\n")
     ok = [check("owners: amendments once, late filings, options and bonds out", holders(a, "2026-09-30"), {"037833100": 2, "594918104": 1}),
           check("ticker to CUSIP", tickers(b).get(key("BRK-B")), {"084670702"}),
-          check("CUSIP changed after the quarter", most({"A": 400, "B": 4700}, {"A", "B", "C"}), 4700)]
+          check("CUSIP changed after the quarter", most({"A": 400, "B": 4700}, {"A", "B", "C"}), 5100)]
 ok += [check("new file name", quarter_of("/files/01sep2026-30nov2026_form13f.zip"), "2026-09-30"),
        check("December file", quarter_of("/x/01dec2025-28feb2026_form13f.zip"), "2025-12-31"),
        check("old file name", quarter_of("/x/2023q4_form13f.zip"), "2023-09-30"),
