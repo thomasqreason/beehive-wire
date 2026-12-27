@@ -73,32 +73,79 @@
     });
     return { buys: Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : x.id < y.id ? -1 : 1; }), seen: sorted(trim(seen)), tx: sorted(tx), checked: ck };
   }
-  // Fidelity's history download (Activity & Orders, History, Download): one record per stock, day and side, so loading
-  // files that overlap changes nothing. Only YOU BOUGHT / YOU SOLD rows on plain stock tickers are read; the account
-  // number is never kept. {id: [sym, date, 'B' or 'S', shares, average price]}
-  function csvLine(l) {
+  // A broker's trade history file (Dec 26, 2026), read by its column names, not by broker: a header line that carries a
+  // date, an action, a ticker, shares and a price. Layouts it is tested on: Fidelity, Schwab, Vanguard, Robinhood,
+  // E*Trade (old and new), Interactive Brokers, Webull, tastytrade, Merrill (tests/test_mine.js). One record per stock,
+  // day and side, so loading files that overlap changes nothing. Only stocks: options, crypto, dividends, transfers and
+  // unfilled orders are skipped. The account number is never kept. {id: [sym, date, 'B' or 'S', shares, average price]}
+  function csvLine(l, sep) {
+    sep = sep || ',';
     var out = [], cur = '', q = false;
-    for (var i = 0; i < l.length; i++) { var ch = l[i]; if (ch === '"') { if (q && l[i + 1] === '"') { cur += '"'; i++; } else q = !q; } else if (ch === ',' && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; }
+    for (var i = 0; i < l.length; i++) { var ch = l[i]; if (ch === '"') { if (q && l[i + 1] === '"') { cur += '"'; i++; } else q = !q; } else if (ch === sep && !q) { out.push(cur.trim()); cur = ''; } else cur += ch; }
     out.push(cur.trim()); return out;
   }
-  function fidelity(text) {
-    var lines = String(text).replace(/^\uFEFF/, '').split(/\r?\n/), at = null, tx = {}, n = 0;
-    lines.forEach(function (l) {
-      var c = csvLine(l);
-      if (!at) {
-        var find = function (re) { for (var i = 0; i < c.length; i++) if (re.test(c[i])) return i; return -1; };
-        var h = { date: find(/^run date$/i), act: find(/^action$/i), sym: find(/^symbol$/i), px: find(/^price/i), sh: find(/^quantity$/i) };
-        if (h.date >= 0 && h.act >= 0 && h.sym >= 0 && h.px >= 0 && h.sh >= 0) at = h;
-        return;
-      }
-      var side = /^YOU BOUGHT/i.test(c[at.act] || '') ? 'B' : /^YOU SOLD/i.test(c[at.act] || '') ? 'S' : null, m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(c[at.date] || '');
-      var s = String(c[at.sym] || '').toUpperCase().replace(/[.\/]/, '-'), sh = Math.abs(parseFloat(String(c[at.sh]).replace(/,/g, ''))), px = parseFloat(String(c[at.px]).replace(/[$,]/g, ''));
-      if (!side || !m || !/^[A-Z]{1,5}(-[A-Z])?$/.test(s) || !(sh > 0) || !(px > 0)) return;
-      var ds = m[3] + '-' + m[1] + '-' + m[2], id = s + '|' + ds + '|' + side, o = tx[id] || [s, ds, side, 0, 0];
+  var COLS = {      // first match wins, so a trade date beats a posting date and a fill price beats an order's price
+    date: [/^filled time$/, /^(activity\/)?trade ?date$/, /^run date$/, /^activity date$/, /^transaction ?date$/, /^date\/time$/, /^date( ?& ?time)?$/, /^time$/, /^executed at$/],
+    act: [/^side$/, /^trans code$/, /^buy\/sell$/, /^action$/, /^transaction ?type$/, /^activity type$/, /^type$/, /^description ?1?$/],
+    sym: [/^symbol$/, /^symbol ?\/ ?cusip/, /^ticker( symbol)?$/, /^instrument$/, /^security (id|symbol)$/],
+    sh: [/^filled( qty| quantity)?$/, /^quantity( #)?$/, /^shares$/, /^qty$/, /^units$/],
+    px: [/^avg\.? price$/, /^average (fill )?price$/, /^t\. price$/, /^trade ?price$/, /^share price$/, /^(unit )?price( per share)?( ?\(?(\$|usd)\)?)?$/, /^fill price$/],
+    amt: [/^(net |principal )?amount( ?\(?\$\)?)?$/, /^proceeds$/, /^value$/],
+    kind: [/^asset category$/, /^asset ?class$/, /^instrument type$/, /^security ?type$/], status: [/^status$/], disc: [/^datadiscriminator$/], desc: [/^(transaction )?description ?1?$/], cur: [/^currency$/]
+  };
+  function heads(c) {
+    var h = {}, n = c.map(function (x) { return x.toLowerCase().replace(/\s+/g, ' ').trim(); });
+    for (var k in COLS) { h[k] = -1; COLS[k].some(function (re) { for (var i = 0; i < n.length; i++) if (re.test(n[i])) { h[k] = i; return true; } return false; }); }
+    return h.date >= 0 && (h.act >= 0 || c[0] === 'Trades') &&      // Interactive Brokers signs the share count instead
+       h.sym >= 0 && h.sh >= 0 && h.px >= 0 ? h : null;
+  }
+  function amount(x) { x = String(x == null ? '' : x).replace(/[$,\s@]/g, ''); return parseFloat(/^\(.*\)$/.test(x) ? '-' + x.slice(1, -1) : x); }
+  function dayFrom(x) {            // "12/24/2026 as of 12/23/2026": the trade was on the second date
+    x = String(x || ''); var o = /as of (.+)$/i.exec(x); if (o) x = o[1];
+    var m = /^\s*(\d{4})-?(\d\d)-?(\d\d)(?!\d)/.exec(x), y; if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    m = /^\s*(\d{1,2})[\/-](\d{1,2})[\/-](\d{4}|\d\d)(?!\d)/.exec(x); if (!m || +m[1] > 12 || +m[2] > 31) return null;
+    y = m[3].length === 2 ? '20' + m[3] : m[3]; return y + '-' + ('0' + m[1]).slice(-2) + '-' + ('0' + m[2]).slice(-2);
+  }
+  function sideOf(x) {
+    x = String(x || '').trim().toLowerCase().replace(/_/g, ' ');
+    if (/^(you )?(buy|bought|sell|sold) (to cover|short)\b/.test(x)) return null;      // a short sale and its cover are not a buy; a fund NAMED Short is
+    if (/^(you )?(buy|bought|purchased?|bot|b)\b/.test(x)) return /\bto (open|close)\b/.test(x) && /option|call|put/.test(x) ? null : 'B';
+    if (/^(you )?(sell|sold|sale|sld|s)\b/.test(x)) return 'S';
+    return null;
+  }
+  // Robinhood puts a line break inside a quoted description: a line with an open quote is joined to the next few.
+  function csvRows(text) {
+    var L = String(text).replace(/^\uFEFF/, '').split(/\r?\n/), out = [], odd = function (x) { return (x.match(/"/g) || []).length % 2; };
+    for (var i = 0; i < L.length; i++) {
+      var r = L[i], k = i; while (odd(r) && k < i + 4 && k + 1 < L.length) r += ' ' + L[++k];
+      if (odd(r)) out.push(L[i]); else { out.push(r); i = k; }
+    }
+    return out;
+  }
+  function brokerFile(text) {
+    var sep = null, at = null, seen = false, ib = false, tx = {}, n = 0, skipped = 0;
+    csvRows(text).forEach(function (l) {
+      if (!l.trim()) return;
+      if (!at && !seen) sep = (l.match(/\t/g) || []).length > 3 ? '\t' : (l.match(/;/g) || []).length > 4 && (l.match(/,/g) || []).length < 3 ? ';' : ',';
+      var c = csvLine(l, sep), h = heads(c);
+      if (h) { at = h; seen = true; ib = c[0] === 'Trades'; return; }        // a file can hold several tables
+      if (ib && c[0] !== 'Trades') { at = null; return; }
+      if (!at) return;
+      var g = function (k) { return at[k] < 0 ? '' : c[at[k]] || ''; }, q = amount(g('sh')), side = ib ? (q > 0 ? 'B' : 'S') : sideOf(g('act')), ds = dayFrom(g('date'));
+      if (ib && !/^order$/i.test(g('disc'))) return;
+      if (!ib && !side && at.desc >= 0 && /^(purchase|sale)\b/i.test(g('desc'))) side = sideOf(g('desc'));
+      if (!side || !ds) return;
+      var s = g('sym').toUpperCase().trim().replace(/[.\/ ]/, '-'), sh = Math.abs(q), px = Math.abs(amount(g('px')));
+      if ((at.status >= 0 && !/filled|executed/i.test(g('status'))) || !(sh > 0)) return;
+      if ((g('kind') && !/stock|equit|^eq$|etf/i.test(g('kind'))) || /option/i.test(g('kind')) || !/^[A-Z]{1,5}(-[A-Z])?$/.test(s) || (g('cur') && !/^usd$/i.test(g('cur'))) || /\b(call|put)\b.*\d/i.test(g('desc'))) { skipped++; return; }
+      // tastytrade prints the average price as the money moved per share; the size is the same. A blank price comes from the amount.
+      if (!(px > 0) && Math.abs(amount(g('amt'))) > 0) px = Math.abs(amount(g('amt'))) / sh;
+      if (!(px > 0)) return;
+      var id = s + '|' + ds + '|' + side, o = tx[id] || [s, ds, side, 0, 0];
       o[4] = (o[4] * o[3] + px * sh) / (o[3] + sh); o[3] += sh; tx[id] = o; n++;
     });
     for (var k in tx) { tx[k][3] = Math.round(tx[k][3] * 1e4) / 1e4; tx[k][4] = Math.round(tx[k][4] * 1e4) / 1e4; }
-    return at ? { tx: tx, rows: n } : null;
+    return seen ? { tx: tx, rows: n, skipped: skipped } : null;
   }
   function lots(tx) { return trips(tx).filter(function (b) { return b.left > 1e-6; }).map(function (b) { return { id: b.id, sym: b.sym, date: b.date, sh: b.left, price: b.price, est: 0, fid: 1 }; }); }
   // Every buy and what became of it: first bought, first sold; within a day buys count before sells (the file's order is not
@@ -184,7 +231,7 @@
     if (r.res != null && r.res <= -8.5) r.notes.push(r.open ? 'past the 8% stop' : 'sold past the 8% stop');
     return r;
   }
-  // A purchase clicked by hand gives way to Fidelity's own record of it (same stock, within three days).
+  // A purchase clicked by hand gives way to the broker's own record of it (same stock, within three days).
   function covered(b, tx) {
     for (var k in tx || {}) { var t = tx[k]; if (t[2] === 'B' && t[0] === b.sym && Math.abs(new Date(t[1]) - new Date(b.date)) <= 3 * 864e5) return true; }
     return false;
@@ -195,7 +242,7 @@
     var o = {}; ks.slice(0, 300).forEach(function (k) { o[k] = seen[k]; }); return o;
   }
   function sorted(o) { var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = o[k]; }); return r; }
-  root.BWMODEL = { fidelity: fidelity, lots: lots, trips: trips, lookback: lookback, trendLine: trendLine, fit: fit, covered: covered, traits: traits, learn: learn, score: score, merge: merge, TRAITS: TRAITS, NEED: NEED };
+  root.BWMODEL = { brokerFile: brokerFile, lots: lots, trips: trips, lookback: lookback, trendLine: trendLine, fit: fit, covered: covered, traits: traits, learn: learn, score: score, merge: merge, TRAITS: TRAITS, NEED: NEED };
   if (typeof document === 'undefined') return;
 
   // ── storage and sync
@@ -235,7 +282,7 @@
   }
   root.BWMINE = {
     held: held,
-    load: function (text) { var r = fidelity(text); if (!r) return null; ME = merge(ME, { tx: r.tx, checked: today() }); saved(300); return r; },
+    load: function (text) { var r = brokerFile(text); if (!r) return null; ME = merge(ME, { tx: r.tx, checked: today() }); saved(300); return r; },
     due: function () { return (held().length > 0 || Object.keys(ME.tx).length > 0) && (!ME.checked || new Date(today()) - new Date(ME.checked) >= 7 * 864e5); },
     ok: function () { ME.checked = today(); saved(300); },
     price: function (id, p) { p = num(p); if (!p) return; ME.buys.forEach(function (b) { if (b.id === id) { b.price = p; b.est = 0; b.at = new Date().toISOString(); } }); saved(300); },
@@ -253,7 +300,7 @@
     if (!OPEN) return;
     var d = CUR.d, box = document.createElement('div'); box.className = 'alpanel buypanel';
     box.innerHTML = held(d.sym).map(function (b) {
-      return '<div class="alr"><b>' + (b.sh ? b.sh + ' shares' : 'Bought') + (b.price ? ' at ' + (b.est ? 'about ' : '') + f2(b.price) : '') + '</b> <span class="st">' + esc(b.date) + (b.est ? ', price is an estimate' : b.fid ? ', from Fidelity' : '') + '</span> '
+      return '<div class="alr"><b>' + (b.sh ? b.sh + ' shares' : 'Bought') + (b.price ? ' at ' + (b.est ? 'about ' : '') + f2(b.price) : '') + '</b> <span class="st">' + esc(b.date) + (b.est ? ', price is an estimate' : b.fid ? ', from your broker' : '') + '</span> '
         + (b.fid ? '' : '<button type="button" data-do="sold" data-id="' + esc(b.id) + '">Sold it</button> <button type="button" data-do="gone" data-id="' + esc(b.id) + '" aria-label="Delete">&times;</button>') + '</div>';
     }).join('')
       + '<div class="alc"><label>Shares <input class="alin" data-f="sh" inputmode="decimal" autocomplete="off"></label> <label>Date <input class="alin bdate" data-f="date" type="date" max="' + today() + '" value="' + lastDay(d) + '"></label> '
@@ -363,7 +410,7 @@
     rb.disabled = true; ro.innerHTML = '<div class="sum">Loading&hellip;</div>';
     review(function (a, n) { ro.innerHTML = '<div class="sum">Reading charts: ' + a + ' of ' + n + '</div>'; }).then(function (R) {
       rb.disabled = false;
-      if (!R.length) { ro.innerHTML = '<div class="sum">No buys with a typed price yet. Load your Fidelity history, or use I bought this on a chart.</div>'; return; }
+      if (!R.length) { ro.innerHTML = '<div class="sum">No buys with a typed price yet. Load your brokerage history, or use I bought this on a chart.</div>'; return; }
       var ok = R.filter(function (r) { return !r.skip; }), h = '<div class="tblwrap"><table class="board"><tr><th>How it was bought</th><th>Buys</th><th>Winners</th><th>Average result</th></tr>';
       GROUPS.forEach(function (g) {
         var x = ok.filter(function (r) { return r.kind === g[0] && r.res != null; }); if (!x.length) return;

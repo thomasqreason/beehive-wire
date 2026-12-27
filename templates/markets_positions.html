@@ -1,6 +1,6 @@
 <script>
 /* My Positions: holdings typed by the reader, kept in this browser only (localStorage 'bw-positions'),
-   plus purchases from the charts' I bought this button and a Fidelity history file (markets_mine.js, window.BWMINE).
+   plus purchases from the charts' I bought this button and a broker's trade history file (markets_mine.js, window.BWMINE).
    Each line: SYM BUYPRICE [SHARES]. Rows come from series/SYM.json (the desk's last pass for that name). */
 (function(){
   var ta=document.getElementById('pos-in'),out=document.getElementById('pos-out'),btn=document.getElementById('pos-save');
@@ -18,7 +18,7 @@
   function render(){
     var M=window.BWMINE,rows=parse(ta.value).concat(M?M.held().map(function(b){return {sym:b.sym,buy:b.price,sh:b.sh,est:b.est,id:b.fid?null:b.id,date:b.date};}):[]);
     weekly();
-    if(!rows.length){out.innerHTML='<div class="sum">No positions yet. Use I bought this on any chart, load your Fidelity history, or type one per line above and press Save.</div>';return;}
+    if(!rows.length){out.innerHTML='<div class="sum">No positions yet. Use I bought this on any chart, load your brokerage history, or type one per line above and press Save.</div>';return;}
     out.innerHTML='<div class="sum">Loading…</div>';
     var turn=++TURN;
     Promise.all(rows.map(function(r){return fetch('series/'+encodeURIComponent(r.sym)+'.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).catch(function(){return null;});}).concat([screen()])).then(function(docs){
@@ -56,12 +56,12 @@
     if(!M.due()){box.innerHTML='';return;}
     var H=M.held(),n=H.filter(function(b){return b.est;}).length;
     box.innerHTML='<div class="poscheck"><b>Weekly check.</b> The desk has you in '+H.map(function(b){return esc(b.sym);}).filter(function(s,i,a){return a.indexOf(s)===i;}).join(', ')+'.'
-      +(n?' '+n+(n>1?' prices are':' price is')+' estimated.':'')+' Anything to update? <button type="button" data-w="ok">All correct</button> <button type="button" data-w="load">Load Fidelity history</button> <a href="#positions">See positions</a></div>';}
+      +(n?' '+n+(n>1?' prices are':' price is')+' estimated.':'')+' Anything to update? <button type="button" data-w="ok">All correct</button> <button type="button" data-w="load">Load brokerage history</button> <a href="#positions">See positions</a></div>';}
   var file=document.getElementById('pos-file'),note=document.getElementById('pos-note');
   document.addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;if(b.getAttribute('data-w')==='ok')BWMINE.ok();else if(file)file.click();});
   if(file)file.addEventListener('change',function(){var f=file.files[0];if(!f)return;var rd=new FileReader();
     rd.onload=function(){var r=window.BWMINE&&BWMINE.load(rd.result);file.value='';
-      note.textContent=!r?'That does not look like a Fidelity history file. On Fidelity: Activity & Orders, History, then the download icon.':r.rows?'Read '+r.rows+' trades. Prices below are your own fills.':'No stock trades in that file.';};
+      note.textContent=!r?'No trades found in that file. It needs to be the CSV of your transactions or orders, with date, buy or sell, ticker, shares and price columns. A PDF or an Excel file will not work.':r.rows?'Read '+r.rows+' stock trades.'+(r.skipped?' Skipped '+r.skipped+' that were not US stocks.':'')+' Prices below are your own fills.':'No stock trades in that file.';};
     rd.readAsText(f);});
   window.addEventListener('bw-mine',render);
   ta.value=load();
