@@ -77,7 +77,7 @@
     <div class="msg" id="req-msg"></div>
   </form>
   {% else %}
-  <p class="fine">Access is by subscription only. Questions: reply to your Stripe receipt.</p>
+  <p class="fine">Access is by subscription only. Questions or refunds: {% if request_email %}<a href="mailto:{{ request_email }}">{{ request_email }}</a>{% else %}reply to your Stripe receipt{% endif %}.</p>
   {% endif %}
 </div>
 <script id="bw-blob" type="application/json">{{ blob|safe }}</script>

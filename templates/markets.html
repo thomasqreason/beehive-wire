@@ -457,7 +457,7 @@
   <div class="foot">
     {{ site_name }} &middot; {{ desk.name }} &middot; printed {{ generated }} &middot; prices through the {{ ed.prices_through or ed.date }} {{ 'session so far' if ed.intraday else 'close' }}, Yahoo Finance daily data.
     Buy point = base high + 10 cents; buy range = buy point to 5% above it; RS rank is within this {{ ed.universe_size }}-name list, not the whole market.
-    Any dotted ticker opens its chart.
+    Any dotted ticker opens its chart.{% if desk.gate and desk.gate.request_email %} Questions or refunds: <a href="mailto:{{ desk.gate.request_email }}">{{ desk.gate.request_email }}</a>.{% endif %}
     <div class="theme"><button id="theme-btn" type="button">Dark mode</button></div>
   </div>
 </div>

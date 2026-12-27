@@ -29,6 +29,7 @@
   <div class="code" id="code" hidden></div>
   <p id="after" hidden>Save it somewhere: it is your key to the desk on every device. This browser is already signed in.</p>
   <p id="go" hidden><a class="btn" href="{{ root }}markets/">Open the Market Desk &rarr;</a></p>
+  {% if desk.gate and desk.gate.request_email %}<p class="help">Questions or refunds: <a href="mailto:{{ desk.gate.request_email }}">{{ desk.gate.request_email }}</a></p>{% endif %}
 </div>
 <script>
 (function () {
