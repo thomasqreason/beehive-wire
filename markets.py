@@ -902,8 +902,11 @@ def big_picture(pulse: dict) -> dict:
         state = "Uptrend under pressure"
     else:
         state = "Market in correction"
-    note = (f"S&P 500 {spx.get('dist_days', 0)} distribution days (weighted {wtd(spx):.1f}), "
-            f"Nasdaq {ndx.get('dist_days', 0)} ({wtd(ndx):.1f}), over the last 25 sessions.")
+    def live(x):                    # days that still count: an index that closes 5%+ above a day's close expires it
+        rows = [r for r in (x.get("dist_detail") or []) if r["kind"] == "distribution"]
+        return sum(1 for r in rows if not r["expired"]) if rows else (x.get("dist_days") or 0)
+    note = (f"Distribution days still counting: S&P 500 {live(spx)} of {spx.get('dist_days') or 0} (weighted {wtd(spx):.1f}), "
+            f"Nasdaq {live(ndx)} of {ndx.get('dist_days') or 0} ({wtd(ndx):.1f}), over the last 25 sessions.")
     # Follow-through day (Dec 3, 2026), graded. As IBD does it: an FTD on either index turns a correction into a
     # confirmed uptrend and the distribution count starts over from the FTD; four distribution days since then put it
     # under pressure. The grade and its caveats lead the note, so a weak one reads as weak. A borderline day (missed
@@ -922,14 +925,14 @@ def big_picture(pulse: dict) -> dict:
     ftd = None
     if ftds:
         name, ftd = min(ftds, key=lambda t: t[1]["ftd_date"])
-        since = max(sum(1 for r in (x.get("dist_detail") or []) if r["kind"] == "distribution" and r["date"] > ftd["ftd_date"])
+        since = max(sum(1 for r in (x.get("dist_detail") or []) if r["kind"] == "distribution" and not r["expired"] and r["date"] > ftd["ftd_date"])
                     for x in (spx, ndx) if x)
         grade = ftd.get("ftd_grade") or "qualified"
         cav = ftd.get("ftd_caveats") or []
         head = (f"{grade.capitalize()} follow-through day {fmt(ftd['ftd_date'])}: the {name} rose {ftd['ftd_chg']:.1f}% on "
                 f"{ftd['ftd_vol_ratio']:.2f}x the prior session's volume, rally day {ftd.get('ftd_rally_day') or '4+'} off the "
                 f"{fmt(ftd['day0'])} low of {ftd['day0_low']:,.2f}"
-                + (f" ({'; '.join(cav)})" if cav else "") + f". {since} distribution day{'' if since == 1 else 's'} since. "
+                + (f" ({'; '.join(cav)})" if cav else "") + f". {since} distribution day{'' if since == 1 else 's'} since {'still counts' if since == 1 else 'still count'}. "
                 f"A close under {ftd['day0_low']:,.2f} undoes it. ")
         if state != "Confirmed uptrend":
             state = "Confirmed uptrend" if since < 4 else "Uptrend under pressure"

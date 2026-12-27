@@ -381,9 +381,10 @@ def distribution_days(df, cfg: dict | None = None) -> list[dict]:
 
 def distribution_summary(rows: list[dict]) -> dict:
     """The pulse fields: `dist_days` / `dist_dates` keep their old meaning (distribution sessions in the window,
-    unweighted, no expiry); `dist_weighted` is the sum of the live weights, stalling days included."""
+    unweighted, no expiry); `dist_live` is how many of those still count (not expired); `dist_weighted` is the sum of
+    the live weights, stalling days included."""
     dist = [r for r in rows if r["kind"] == "distribution"]
-    return {"dist_days": len(dist), "dist_dates": [r["date"] for r in dist],
+    return {"dist_days": len(dist), "dist_live": sum(1 for r in dist if not r["expired"]), "dist_dates": [r["date"] for r in dist],
             "dist_weighted": round(sum(r["weight"] for r in rows if not r["expired"]), 1),
             "dist_detail": rows}
 

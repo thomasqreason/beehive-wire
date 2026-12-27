@@ -1,4 +1,4 @@
-<!doctype html>
+{% macro distn(p) %}{% set all = (p.dist_detail or [])|selectattr('kind','equalto','distribution')|list %}{% set live = all|rejectattr('expired')|list %}{% if all and live|length < all|length %}{{ live|length }} of {{ all|length }} dist. days still count{% else %}{{ p.dist_days }} dist. day{{ '' if p.dist_days == 1 else 's' }}{% endif %}{% endmacro %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -26,7 +26,7 @@
     <div><b>{{ {'spx':'S&P 500','nasdaq':'Nasdaq','dow':'Dow','nyse':'NYSE'}.get(key, key) }}</b> {{ '%.2f'|format(p.close) }}
       <span class="{{ 'pos' if (p.chg_pct or 0) >= 0 else 'neg' }}">{{ '%+.1f'|format(p.chg_pct or 0) }}%</span>
       {% if p.vs_sma50 is not none %}<span style="color:var(--mut)">&middot; {{ '%+.1f'|format(p.vs_sma50) }}% vs 50-day</span>{% endif %}
-      {% if p.dist_days is not none %}<span style="color:var(--mut)">&middot; {{ p.dist_days }} dist. day{{ '' if p.dist_days == 1 else 's' }}{% if p.dist_weighted is defined and p.dist_weighted is not none %} ({{ '%.1f'|format(p.dist_weighted) }} wtd){% endif %}</span>{% endif %}
+      {% if p.dist_days is not none %}<span style="color:var(--mut)">&middot; {{ distn(p) }}{% if p.dist_weighted is defined and p.dist_weighted is not none %} ({{ '%.1f'|format(p.dist_weighted) }} wtd){% endif %}</span>{% endif %}
     </div>
     {% endfor %}
     {% if ed.futures %}<div><b>Futures</b> {% for f in ed.futures %}{{ f.name|replace(' futures', '') }} <span class="{{ 'pos' if (f.chg_pct or 0) >= 0 else 'neg' }}">{{ '%+.1f'|format(f.chg_pct or 0) }}%</span>{% if not loop.last %} &middot; {% endif %}{% endfor %} <span style="color:var(--mut)">&middot; {{ ed.futures[0].as_of }}</span></div>{% endif %}
@@ -40,18 +40,19 @@
   <div class="dist">
     {% for k in dist_keys %}{% set p = ed.pulse[k] %}
     <div class="tblwrap"><table class="board distt">
-      <tr><th colspan="5">{{ {'spx':'S&P 500','nasdaq':'Nasdaq'}[k] }} &middot; {{ p.dist_days }} dist. day{{ '' if p.dist_days == 1 else 's' }}, {{ '%.1f'|format(p.dist_weighted) }} weighted</th></tr>
+      <tr><th colspan="5">{{ {'spx':'S&P 500','nasdaq':'Nasdaq'}[k] }} &middot; {{ distn(p) }}, {{ '%.1f'|format(p.dist_weighted) }} weighted</th></tr>
       <tr><th>Date</th><th>Chg</th><th>Vol vs prior</th><th>Weight</th><th>Kind</th></tr>
       {% for r in p.dist_detail|reverse %}<tr class="{{ 'exp' if r.expired else '' }}">
         <td>{{ r.date|md }}</td>
         <td class="{{ 'pos' if r.chg_pct >= 0 else 'neg' }}">{{ '%+.2f'|format(r.chg_pct) }}%</td>
         <td>{{ '%+.0f'|format((r.vol_ratio - 1) * 100) }}%</td>
-        <td><b>{{ r.weight|wt }}</b>{% if r.expired %} <span class="st">expired</span>{% endif %}</td>
+        <td><b>{{ r.weight|wt }}</b>{% if r.expired %} <span class="st" title="The index has since closed 5% or more above this day's close, so it no longer counts">expired</span>{% endif %}</td>
         <td class="st">{{ r.why }}</td>
       </tr>{% endfor %}
     </table></div>
     {% endfor %}
   </div>
+  {% if ed.pulse.spx.dist_detail|default([])|selectattr('expired')|list or ed.pulse.nasdaq.dist_detail|default([])|selectattr('expired')|list %}<p class="legend">Crossed out = expired: the index has since closed 5% or more above that day's close, so it no longer counts. Any day also drops off after 25 sessions.</p>{% endif %}
   {% endif %}
   {% endif %}
   {% if ed.market_note %}<p class="note">{{ ed.market_note }}</p>{% endif %}

@@ -161,8 +161,9 @@ on what the day's stories say about leadership (how many breakouts, which groups
 
 Distribution days are weighted: each index's `dist_weighted` (a drop barely under 0.5% or on barely more volume
 counts less, a drop of 1.5%+ or on 20%+ more volume counts more, a stalling day counts one; `dist_detail` lists
-them) is what the state label reads. Quote the weighted number and say "weighted" once: "the S&P 500 has 6
-distribution days, 5.3 weighted." The raw count is `dist_days`.
+them) is what the state label reads. A day expires once the index closes 5% or more above that day's close.
+Quote `dist_live`, the days that still count, and say "weighted" once: "the S&P 500 has 3 distribution days still
+counting, 2.8 weighted." The raw count, expired days included, is `dist_days`; never give it as the current count.
 
 On the premarket, open and midday passes `market_note` is two sentences: the indexes (premarket: the `futures`, "S&P 500
 futures +0.4% at 8:29 a.m. Eastern"; open and midday: the session so far) and the weighted distribution read with the state
