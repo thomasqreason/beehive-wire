@@ -1,5 +1,6 @@
 <script>
-/* My Positions: holdings typed by the reader, kept in this browser only (localStorage 'bw-positions').
+/* My Positions: holdings typed by the reader, kept in this browser only (localStorage 'bw-positions'),
+   plus purchases from the charts' I bought this button and a Fidelity history file (markets_mine.js, window.BWMINE).
    Each line: SYM BUYPRICE [SHARES]. Rows come from series/SYM.json (the desk's last pass for that name). */
 (function(){
   var ta=document.getElementById('pos-in'),out=document.getElementById('pos-out'),btn=document.getElementById('pos-save');
@@ -12,15 +13,24 @@
   function parse(txt){var rows=[];txt.split(/\n+/).forEach(function(l){var p=l.trim().split(/[\s,]+/);if(p.length>=2&&/^[A-Za-z.\-]{1,6}$/.test(p[0])&&!isNaN(+p[1])){rows.push({sym:p[0].toUpperCase().replace('.','-'),buy:+p[1],sh:p[2]&&!isNaN(+p[2])?+p[2]:null});}});return rows;}
   function load(){try{return localStorage.getItem('bw-positions')||'';}catch(e){return '';}}
   function save(v){try{localStorage.setItem('bw-positions',v);}catch(e){}}
+  var TURN=0,SCR=null;
+  function screen(){return SCR||(SCR=fetch('screen.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).catch(function(){return null;}));}
   function render(){
-    var rows=parse(ta.value);
-    if(!rows.length){out.innerHTML='<div class="sum">No positions saved. Type one per line above and press Save.</div>';return;}
+    var M=window.BWMINE,rows=parse(ta.value).concat(M?M.held().map(function(b){return {sym:b.sym,buy:b.price,sh:b.sh,est:b.est,id:b.fid?null:b.id,date:b.date};}):[]);
+    weekly();
+    if(!rows.length){out.innerHTML='<div class="sum">No positions yet. Use I bought this on any chart, load your Fidelity history, or type one per line above and press Save.</div>';return;}
     out.innerHTML='<div class="sum">Loading…</div>';
-    Promise.all(rows.map(function(r){return fetch('series/'+encodeURIComponent(r.sym)+'.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).catch(function(){return null;});})).then(function(docs){
+    var turn=++TURN;
+    Promise.all(rows.map(function(r){return fetch('series/'+encodeURIComponent(r.sym)+'.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).catch(function(){return null;});}).concat([screen()])).then(function(docs){
       var h='<div class="tblwrap"><table class="board"><tr><th>Sym</th><th>Buy</th><th>Last</th><th>Gain</th><th>Stop (-8%)</th><th>To stop</th><th>vs 50-day</th><th>Chart</th><th>Buy pt</th><th>vs buy pt</th><th>Earnings</th><th>Rule</th></tr>';
+      if(turn!==TURN)return;
+      // a saved chart can be days old; the full scan's close is the newer one
+      var S=docs[rows.length],P={};if(S&&S.rows){var ic=S.cols.indexOf('prev');S.rows.forEach(function(x){P[x[0]]=x[ic];});}
       var tot=0,totc=0,alerts=0;
-      rows.forEach(function(r,i){var d=docs[i];
+      rows.forEach(function(r,i){var d=docs[i];if(!d&&P[r.sym])d={sym:r.sym};
+        if(d&&P[r.sym]&&!(d.date>S.hist_date)){if(d.close&&d.vs_sma50!=null)d.vs_sma50=(P[r.sym]/(d.close/(1+d.vs_sma50/100))-1)*100;if(d.base&&d.base.buy_point)d.from_pivot=(P[r.sym]/d.base.buy_point-1)*100;d.close=P[r.sym];}
         if(!d){h+='<tr><td class="sym">'+esc(r.sym)+'</td><td>'+f2(r.buy)+'</td><td colspan="10" class="st">no chart saved for this name yet (it is not on a desk list)</td></tr>';return;}
+        if(!r.buy){h+='<tr><td class="sym"><a class="tk" href="#chart='+esc(d.sym)+'" data-sym="'+esc(d.sym)+'">'+esc(d.sym)+'</a></td><td>'+px(r)+'</td><td>'+f2(d.close)+'</td><td colspan="9" class="st">type the price you paid to see the gain and stop</td></tr>';return;}
         var g=(d.close/r.buy-1)*100,stop=r.buy*0.92,toStop=(d.close/stop-1)*100,rule='';
         if(g<=-7){rule='<span class="neg">SELL RULE: 7-8% loss</span>';alerts++;}
         else if(d.vs_sma50!=null&&d.vs_sma50<-2){rule='<span class="neg">below the 50-day line</span>';alerts++;}
@@ -29,7 +39,7 @@
         else if(d.status==='retest'&&(d.from_pivot||0)<=-7){rule='<span class="neg">7%+ under the buy point</span>';alerts++;}
         else rule='<span class="st">holding</span>';
         if(r.sh){tot+=(d.close-r.buy)*r.sh;totc+=r.buy*r.sh;}
-        h+='<tr><td class="sym"><a class="tk" href="#chart='+esc(d.sym)+'" data-sym="'+esc(d.sym)+'">'+esc(d.sym)+'</a></td><td>'+f2(r.buy)+'</td><td>'+f2(d.close)+'</td><td class="'+cls(g)+'"><b>'+pc(g)+'</b></td><td>'+f2(stop)+'</td><td class="'+cls(toStop)+'">'+pc(toStop)+'</td><td class="'+cls(d.vs_sma50)+'">'+pc(d.vs_sma50)+'</td><td class="st">'+esc(d.angle||d.status||'')+'</td><td>'+(d.base&&d.base.buy_point?f2(d.base.buy_point):'–')+'</td><td class="'+cls(d.from_pivot)+'">'+pc(d.from_pivot)+'</td><td class="st">'+esc(d.next_earnings||'–')+'</td><td class="st">'+rule+'</td></tr>';
+        h+='<tr><td class="sym"><a class="tk" href="#chart='+esc(d.sym)+'" data-sym="'+esc(d.sym)+'">'+esc(d.sym)+'</a></td><td>'+px(r)+'</td><td>'+f2(d.close)+'</td><td class="'+cls(g)+'"><b>'+pc(g)+'</b></td><td>'+f2(stop)+'</td><td class="'+cls(toStop)+'">'+pc(toStop)+'</td><td class="'+cls(d.vs_sma50)+'">'+pc(d.vs_sma50)+'</td><td class="st">'+esc(d.angle||d.status||'')+'</td><td>'+(d.base&&d.base.buy_point?f2(d.base.buy_point):'–')+'</td><td class="'+cls(d.from_pivot)+'">'+pc(d.from_pivot)+'</td><td class="st">'+esc(d.next_earnings||'–')+'</td><td class="st">'+rule+'</td></tr>';
       });
       h+='</table></div>';
       var sum='';if(totc>0)sum='Open P&amp;L on the lines with share counts: <b class="'+cls(tot)+'">'+(tot>=0?'+':'-')+'$'+Math.abs(tot).toLocaleString(undefined,{maximumFractionDigits:0})+'</b> ('+pc(tot/totc*100)+'). ';
@@ -38,6 +48,22 @@
       out.innerHTML='<div class="sum">'+sum+'</div>'+h;
     });
   }
+  // an estimated price carries a box to type the real one
+  function px(r){return r.est&&r.id?(r.buy?'<span class="st">est. '+f2(r.buy)+'</span> ':'')+'<input class="pin" data-id="'+esc(r.id)+'" inputmode="decimal" placeholder="paid" aria-label="Price paid for '+esc(r.sym)+'">':f2(r.buy);}
+  out.addEventListener('change',function(e){if(e.target.classList.contains('pin')&&window.BWMINE)BWMINE.price(e.target.getAttribute('data-id'),e.target.value);});
+  // once a week: is this still what you own?
+  function weekly(){var M=window.BWMINE,box=document.getElementById('pos-check');if(!box||!M)return;
+    if(!M.due()){box.innerHTML='';return;}
+    var H=M.held(),n=H.filter(function(b){return b.est;}).length;
+    box.innerHTML='<div class="poscheck"><b>Weekly check.</b> The desk has you in '+H.map(function(b){return esc(b.sym);}).filter(function(s,i,a){return a.indexOf(s)===i;}).join(', ')+'.'
+      +(n?' '+n+(n>1?' prices are':' price is')+' estimated.':'')+' Anything to update? <button type="button" data-w="ok">All correct</button> <button type="button" data-w="load">Load Fidelity history</button> <a href="#positions">See positions</a></div>';}
+  var file=document.getElementById('pos-file'),note=document.getElementById('pos-note');
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;if(b.getAttribute('data-w')==='ok')BWMINE.ok();else if(file)file.click();});
+  if(file)file.addEventListener('change',function(){var f=file.files[0];if(!f)return;var rd=new FileReader();
+    rd.onload=function(){var r=window.BWMINE&&BWMINE.load(rd.result);file.value='';
+      note.textContent=!r?'That does not look like a Fidelity history file. On Fidelity: Activity & Orders, History, then the download icon.':r.rows?'Read '+r.rows+' trades. Prices below are your own fills.':'No stock trades in that file.';};
+    rd.readAsText(f);});
+  window.addEventListener('bw-mine',render);
   ta.value=load();
   btn.addEventListener('click',function(){save(ta.value);render();});
   render();

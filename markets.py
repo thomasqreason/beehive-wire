@@ -1732,6 +1732,27 @@ WIKI = {"sp500": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "n
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36"}
 
 
+def wide_scan(w: dict) -> dict:
+    """{sym: market cap}: every US-listed common stock over the floors in markets.yaml `wide_scan`, from Yahoo's screener
+    (Todd, Dec 26, 2026: O'Neil's winners were often small companies in no index)."""
+    import yfinance as yf
+    from yfinance import EquityQuery as Q
+    q = Q("and", [Q("eq", ["region", "us"]), Q("is-in", ["exchange", "NMS", "NYQ", "NGM", "NCM", "ASE"]),
+                  Q("gte", ["intradaymarketcap", float(w.get("min_market_cap", 1e9))]), Q("gte", ["intradayprice", float(w.get("min_price", 10))]),
+                  Q("gte", ["avgdailyvol3m", float(w.get("min_avg_volume", 400_000))])])
+    out, off = {}, 0
+    while off < 5000:
+        r = yf.screen(q, offset=off, size=250, sortField="intradaymarketcap", sortAsc=False) or {}
+        for x in r.get("quotes") or []:
+            s = str(x.get("symbol") or "").upper()
+            if x.get("quoteType") == "EQUITY" and re.fullmatch(r"[A-Z]{1,5}(-[A-Z])?", s) and not is_shell(s, x.get("longName")):
+                out[s] = _num(x.get("marketCap"))
+        off += 250
+        if not r.get("quotes") or off >= (r.get("total") or 0):
+            break
+    return out
+
+
 def broad_universe(cfg: dict) -> list[str]:
     """S&P 500 (Wikipedia) + Nasdaq-100 (SlickCharts, cached a week in data/markets/broad_universe.json) + the desk's own list."""
     import io
@@ -1741,7 +1762,9 @@ def broad_universe(cfg: dict) -> list[str]:
             cached = json.loads(BROAD_FILE.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             cached = None
-    fresh = cached and (datetime.now(timezone.utc) - datetime.fromisoformat(cached["fetched"])).days < 7
+    w = cfg.get("wide_scan") or {}
+    sources = list(WIKI) + (["wide"] if w.get("on") else [])
+    fresh = cached and cached.get("sources", list(WIKI)) == sources and (datetime.now(timezone.utc) - datetime.fromisoformat(cached["fetched"])).days < 7
     syms = set(cached["symbols"]) if cached else set()
     if not fresh:
         try:
@@ -1760,14 +1783,19 @@ def broad_universe(cfg: dict) -> list[str]:
                         break
                 if not found:
                     short.append(key)
+            caps = {}
+            if "wide" in sources:
+                caps = wide_scan(w)
+                got |= set(caps)
+                if len(caps) < 300:
+                    short.append("wide")
             if short:      # a source that stopped listing tickers keeps last week's names instead of dropping its index
                 log(f"broad universe: no tickers from {', '.join(short)}; keeping the names already held")
-                got |= syms
             if len(got) > 400:
-                syms = got
+                syms = got | (syms if short else set())
                 BROAD_FILE.parent.mkdir(parents=True, exist_ok=True)
                 BROAD_FILE.write_text(json.dumps({"fetched": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                                                  "symbols": sorted(syms)}), encoding="utf-8")
+                                                  "sources": sources, "symbols": sorted(syms), "caps": caps}), encoding="utf-8")
                 log(f"broad universe refreshed: {len(syms)} index names")
         except Exception as e:  # noqa: BLE001
             log(f"broad universe fetch failed ({e}); using {'cache' if syms else 'desk list only'}")
@@ -2105,7 +2133,7 @@ def save_series(facts: list[dict]) -> int:
     log(f"series saved for {n} symbols -> {SERIES_DIR}")
     try:   # quarterly sales and EPS growth under every chart; a few dozen names a pass keeps the book a week fresh
         import quarters
-        quarters.update([f["sym"] for f in facts] + [p.stem for p in SERIES_DIR.glob("*.json")], limit=60, seconds=45, log=log)
+        quarters.update([f["sym"] for f in facts] + [p.stem for p in SERIES_DIR.glob("*.json")] + list((json.loads(BROAD_FILE.read_text(encoding="utf-8")).get("symbols", []) if BROAD_FILE.exists() else [])), limit=60, seconds=45, log=log)
     except Exception as e:  # noqa: BLE001
         log(f"quarters failed ({e})")
     return n
@@ -2306,10 +2334,14 @@ def leader_lists(cfg: dict) -> dict:
     extra = []
     if len(big) < big_size:
         in_pool = {f["sym"] for f in pool}
+        try:   # the screener's market caps spare a fundamentals call for every small company on the way down
+            caps = json.loads(BROAD_FILE.read_text(encoding="utf-8")).get("caps") or {}
+        except Exception:  # noqa: BLE001
+            caps = {}
         for f in sorted(facts, key=lambda f: -f["rs_rank"]):
             if len(big) >= big_size:
                 break
-            if f["sym"] in in_pool:
+            if f["sym"] in in_pool or (caps.get(f["sym"]) or big_min) < 0.9 * big_min:
                 continue
             enrich(f)
             if (f.get("market_cap") or 0) >= big_min:
@@ -2424,6 +2456,10 @@ def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today:
         if len(hist) < 54:
             continue
         hist_dates.append(hist.index[-1].date().isoformat())
+        # every row here is a live quote a minute for every open page: names too thin to qualify for a table stay out
+        if sym not in desk and (float(hist["Close"].iloc[-1]) < 0.9 * float(m.get("min_price", 10))
+                                or float(hist["Volume"].iloc[-50:].mean()) < float(m.get("min_avg_volume", 400_000))):
+            continue
         # analyze() picks its base from a window that slides with each new session, so run it as of the session being
         # screened: the history plus a placeholder bar for today (a copy of the last close). The base it lands on is
         # the one analyze() will use today; the browser supplies today's real price.

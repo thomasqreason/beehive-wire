@@ -139,6 +139,19 @@
   .qbox input{flex:1;min-width:0;font:700 16px/1.2 Arial,sans-serif;text-transform:uppercase;padding:8px;border:1px solid var(--soft);background:var(--bg);color:var(--ink);border-radius:0}
   .qbox input::placeholder{text-transform:none;font-weight:400;color:var(--mut)}
   .qbox button{font:900 12px/1 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border:0;background:var(--tag);color:var(--tagink);cursor:pointer;white-space:nowrap}
+  .qbox .pk{background:var(--pivot);color:var(--bg)}
+  @media (max-width:600px){.qbox .pk span{display:none}.qbox label{display:none}}
+  .pickspane{position:fixed;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:61;width:min(560px,calc(100vw - 16px));box-sizing:border-box;max-height:70vh;overflow:auto;padding:12px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:14px}
+  @media (max-width:600px){.mini{display:block;overflow-x:auto}.mini td.st,.mini td.st *{white-space:normal}.pickspane{left:8px;right:8px;width:auto}}
+  .pickspane[hidden]{display:none}
+  .pickspane .ph{display:flex;justify-content:space-between;align-items:center}
+  .pickspane .px{border:0;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+  .pickspane p{margin:6px 0 10px}
+  #look-out td.note,#look-out th:last-child{white-space:normal;min-width:260px;text-align:left;text-transform:none;letter-spacing:0}
+  .buypanel .bdate{width:auto}
+  .poscheck{background:var(--card);border-left:3px solid var(--early);padding:10px 12px;margin:0 0 12px;font-size:14px}
+  .poscheck button,.posload,.pos-out button,#pos-out button{font:700 12px/1 Arial,sans-serif;border:1px solid var(--soft);background:var(--bg);color:var(--ink);padding:6px 9px;cursor:pointer}
+  #pos-out .pin{width:76px;font:14px Arial,sans-serif;padding:4px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
   body.has-qbox{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
   body.has-qbox .scrim{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .modal .lquote{margin:2px 0 6px;font-size:14px}

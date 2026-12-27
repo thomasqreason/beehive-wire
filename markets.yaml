@@ -85,6 +85,15 @@ corner_topics:
   - "Climax tops: the signs a leader's run is ending"
 
 # Volume Surges (7:45 and 11:05 a.m., 2:05 p.m. Mountain, and the live screen every minute of the session). Qualifiers:
+# The wide scan (Todd, Dec 26, 2026): every US-listed stock over these floors, on top of the S&P 500, the Nasdaq-100 and
+# the list above. About 1,900 names, refreshed weekly. No Claude use; the cost is a longer price download.
+# on: false = back to about 590 names.
+wide_scan:
+  "on": true
+  min_market_cap: 1000000000
+  min_price: 10
+  min_avg_volume: 400000     # shares a day, three-month average
+
 movers:
   min_price: 10              # dollars
   min_avg_volume: 400000     # 50-day average shares/day

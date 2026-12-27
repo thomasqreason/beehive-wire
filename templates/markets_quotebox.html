@@ -3,7 +3,9 @@
   <label for="qsym">Quote</label>
   <input id="qsym" name="s" placeholder="Any ticker, e.g. NVDA" maxlength="12" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
   <button type="submit">Chart it</button>
+  <button type="button" id="picks-btn" class="pk" aria-expanded="false" aria-controls="picks-pane">Picks<span> for you</span></button>
 </form>
+<div id="picks-pane" class="pickspane" hidden></div>
 <script>document.body.classList.add("has-qbox");
 // Tap the box and the old ticker is selected, so typing replaces it (Todd, Oct 31, 2026). Works for mouse and touch;
 // a second tap inside still lets you place the cursor.

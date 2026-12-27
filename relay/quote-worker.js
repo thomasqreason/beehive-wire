@@ -488,6 +488,8 @@ function timingSafeEqual(a, b) { let r = 0; for (let i = 0; i < a.length; i++) r
 //   alerts:<CODE>  → {updated, rules: [{id, sym, kind: "above"|"below", price, label, created, armed_at, fired, fired_price}]}
 //                    with metadata {armed: n}, so the cron's list skips readers with nothing armed (no read)
 // The page keeps both in localStorage and syncs here; the newer `updated` wins.
+//   mine:<CODE>    → {updated, buys, seen, tx, checked}: purchases, stocks studied, Fidelity trades (markets_mine.js).
+//                    PUT /me/mine {code, base, mine}: base = the `updated` last read; 409 + the stored copy if it moved
 //   POST /me {code}                             → {watchlists, alerts, topic}
 //   PUT  /me/watchlists {code, updated, lists}  → 409 + the stored copy when the stored one is newer
 //   PUT  /me/alerts {code, updated, rules}      → same; a rule the cron fired after the page armed it stays fired
@@ -543,6 +545,27 @@ function cleanRules(rules) {
   }
   return out;
 }
+// Purchases, stocks studied and Fidelity trades: only the known fields, only the known shapes, capped.
+function cleanMine(m) {
+  if (!m || typeof m !== "object" || !Array.isArray(m.buys)) return null;
+  const day = s => /^\d{4}-\d\d-\d\d$/.test(String(s || "")) ? String(s) : null, pos = x => Number(x) > 0 ? Number(x) : null;
+  const buys = [], seen = {}, tx = {};
+  for (const b of m.buys.slice(-1000)) {
+    const sym = String(b?.sym || "").toUpperCase(), date = day(b?.date), id = String(b?.id || "").slice(0, 40);
+    if (!SYM.test(sym) || !date || !id) continue;
+    const o = { id, sym, sh: pos(b.sh), date, price: pos(b.price), est: b.est ? 1 : 0, at: String(b.at || "").slice(0, 30) };
+    if (day(b.sold)) o.sold = b.sold;
+    if (b.gone) o.gone = 1;
+    if (b.t && typeof b.t === "object") { o.t = {}; for (const k of ["rs", "eps", "rev", "piv", "high", "ma", "liq"]) o.t[k] = typeof b.t[k] === "number" ? b.t[k] : null; }
+    buys.push(o);
+  }
+  for (const [s, v] of Object.entries(m.seen || {}).slice(0, 300)) if (SYM.test(s) && Array.isArray(v) && Number(v[0]) > 0 && day(v[1])) seen[s] = [Math.min(Number(v[0]), 50), v[1]];
+  for (const v of Object.values(m.tx || {}).slice(0, 5000)) {
+    if (!Array.isArray(v) || !SYM.test(String(v[0])) || !day(v[1]) || !["B", "S"].includes(v[2]) || !pos(v[3]) || !pos(v[4])) continue;
+    tx[`${v[0]}|${v[1]}|${v[2]}`] = [v[0], v[1], v[2], Number(v[3]), Number(v[4])];
+  }
+  return { buys, seen, tx, checked: day(m.checked) || "" };
+}
 const armedCount = rules => rules.filter(r => !r.fired).length;
 const newer = (a, b) => String(a?.updated || "") > String(b || "");
 
@@ -576,6 +599,16 @@ async function me(req, url, env, cors) {
     const doc = { updated: String(b.updated || new Date().toISOString()).slice(0, 30), rules };
     await env.GATE.put("alerts:" + code, JSON.stringify(doc), { metadata: { armed: armedCount(rules) } });
     return json({ ok: true, alerts: doc }, 200, cors);
+  }
+  if (path === "/me/mine") {
+    const cur = await env.GATE.get("mine:" + code, "json");
+    if (req.method === "POST") return json({ mine: cur }, 200, cors);
+    const mine = cleanMine(b.mine);
+    if (!mine) return json({ error: "need mine" }, 400, cors);
+    if (cur && cur.updated !== b.base) return json({ error: "stale", mine: cur }, 409, cors);
+    const doc = { updated: new Date().toISOString(), ...mine };
+    await env.GATE.put("mine:" + code, JSON.stringify(doc));
+    return json({ ok: true, mine: doc }, 200, cors);
   }
   if (path === "/me/alerts/test") {
     const topic = await topicFor(env, code);

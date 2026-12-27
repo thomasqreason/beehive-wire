@@ -304,6 +304,7 @@
       var sv=body.querySelector('svg.chart');if(sv&&window.BWXH){if(d.base&&d.base.buy_max)sv.setAttribute('data-buymax',d.base.buy_max);BWXH.attach(sv,frameOf(d,'d',lastW));}
       wireTabs(body,d);
       if(HOOK.render)try{HOOK.render(d);}catch(e){}
+      try{window.dispatchEvent(new CustomEvent('bw-chart',{detail:d}));}catch(e){}
       live(d);
       deepen(d);
       growth(d);
@@ -340,7 +341,7 @@
   // ‹ 3 of 100 › (Todd, Dec 18, 2026): a chart opened from a table steps through that table's tickers in page order,
   // stopping at its first and last row. Arrows top right; Space = next, Shift+Space = back on a laptop.
   var NAV=null,mnav=document.getElementById('mnav');
-  function navLabel(el){var L=el.closest('.list'),b=L&&L.firstElementChild;if(b&&b.tagName==='B')return b.textContent.trim();   // a sub-list's own title (Breakouts this week, Breaking now)
+  function navLabel(el){var T=el.closest('[data-label]');if(T)return T.getAttribute('data-label');var L=el.closest('.list'),b=L&&L.firstElementChild;if(b&&b.tagName==='B')return b.textContent.trim();   // a sub-list's own title (Breakouts this week, Breaking now)
     for(var up=0;el&&up<5;up++,el=el.parentElement){var p=el.previousElementSibling;
       for(var n=0;p&&n<6;n++,p=p.previousElementSibling){if(/^H[2-4]$/.test(p.tagName))return p.textContent.trim();var h=p.querySelector&&p.querySelector('h2,h3,h4');if(h)return h.textContent.trim();}}
     return '';}
@@ -407,3 +408,5 @@
 </script>
 {% include "markets_crosshair.html" %}
 {% include "markets_watch.html" %}
+<script>window.BWMINE_CFG={relay:{{ (desk.quote_relay or '')|tojson }},mbase:{{ ((root or '../') ~ 'markets/')|tojson }}};</script>
+<script>{% include "markets_mine.js" %}</script>

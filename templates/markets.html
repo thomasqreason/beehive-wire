@@ -157,6 +157,7 @@
   </table></div>
   {% endif %}
 
+  <div id="pos-check"></div>
   <ul class="toc">
     {% if ext %}<li class="extsec" data-kind="{{ ext.kind }}" data-date="{{ ext.date }}"><a href="#{{ ext.anchor }}">{{ ext.title }}</a></li>{% endif %}
     {% if movers %}<li><a href="#movers">Volume Surges</a></li>{% endif %}
@@ -372,11 +373,16 @@
   {% endif %}
 
   <h3 class="sec" id="positions">My Positions</h3>
-  <div class="legend">Your holdings against the rulebook, every pass. Stored only in this browser (nothing is sent anywhere). One per line: <code>SYM buy-price</code>, with an optional share count, e.g. <code>MRVL 248.10 40</code>.</div>
+  <div class="legend">Your holdings against the rulebook, every pass. Purchases come from the I bought this button on any chart, or from a Fidelity history file (Activity &amp; Orders, History, download icon); they are kept in this browser and saved to your access code, never with an account number. You can also type them, one per line, in this browser only: <code>SYM buy-price</code>, with an optional share count, e.g. <code>MRVL 248.10 40</code>.</div>
   <div class="posbox">
     <textarea id="pos-in" rows="3" placeholder="MRVL 248.10 40&#10;ANET 205.50"></textarea>
     <button type="button" id="pos-save">Save</button>
+    <button type="button" class="posload" data-w="load">Load Fidelity history</button>
+    <button type="button" class="posload" id="look-btn">Look back at my buys</button>
+    <input type="file" id="pos-file" accept=".csv,text/csv" hidden>
+    <div class="st" id="pos-note" role="status"></div>
     <div id="pos-out"></div>
+    <div id="look-out"></div>
   </div>
 
   <h3 class="sec" id="watchlists">My Watchlists</h3>
