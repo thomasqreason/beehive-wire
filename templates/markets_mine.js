@@ -123,6 +123,31 @@
     for (var k = 0; k < R.length; k++) if (p / R[k] >= lo && p / R[k] <= hi) return p / R[k];
     return null;
   }
+  // The desk's trend line: trendlines.py find_line(), line for line (checked against it on 432 random stock-days).
+  // As of bar e: {a, touch, slope, broke, span}; broke = sessions since the first close over the line, 0 = not yet.
+  function trendLine(H, C, e) {
+    function swing(j) { return j >= 2 && j <= e - 2 && H[j] >= H[j - 2] && H[j] >= H[j - 1] && H[j] >= H[j + 1] && H[j] >= H[j + 2]; }
+    function tangent(a, lo, hi) { var m = -Infinity, k = -1; for (var j = lo; j <= hi; j++) if (swing(j)) { var s = (H[j] - H[a]) / (j - a); if (s > m) { m = s; k = j; } } return k < 0 ? null : [m, k]; }
+    var best = null, seen = [];
+    [250, 120, 60].forEach(function (lb) {
+      var lo = Math.max(0, e - lb), hi = e - 15, a = lo, f = null, t, b; if (hi - lo < 10) return;
+      for (var i = lo; i <= hi; i++) if (H[i] > H[a]) a = i;
+      if (seen.indexOf(a) >= 0) return; seen.push(a);
+      function at(s, x) { return H[a] + s * (x - a); }
+      for (b = Math.max(a + 10, e - 9); b <= e; b++) {
+        t = tangent(a, a + 5, b - 3); if (!t || t[0] >= 0) continue;
+        if (C[b - 1] <= at(t[0], b - 1) && C[b] > at(t[0], b) && C[e] > at(t[0], e)) f = { a: a, touch: t[1], slope: t[0], broke: e + 1 - b };
+      }
+      t = tangent(a, a + 5, e - 2);
+      if (t && t[0] < 0 && C[e] <= at(t[0], e)) f = { a: a, touch: t[1], slope: t[0], broke: 0 };
+      if (!f) return;
+      var span = e + 1 - a, lt = at(f.slope, e + 1);
+      if (span < 20 || f.touch - a < 8 || (H[a] - lt) / H[a] * 100 < 5 || lt <= 0) return;
+      f.span = span; f.lt = lt;
+      if (!best || (f.broke > 0) > (best.broke > 0) || ((f.broke > 0) === (best.broke > 0) && span > best.span)) best = f;
+    });
+    return best;
+  }
   function lookback(b, bars, A) {
     var i = bars && bars.d ? bars.d.indexOf(b.date) : -1, n = bars && bars.c ? bars.c.length : 0;
     if (i < 0) return { skip: 'no price history for that day' };
@@ -142,7 +167,12 @@
       else if (base.quality != null && base.quality < 55) r.notes.push('weak base, graded ' + base.quality + ' of 100');
     }
     // An early entry is its own way to buy, not a fault: a trend line break counts as one, by the desk's own line.
-    var e = r.kind === 'range' || r.kind === 'late' ? null : (a.aggressive || []).filter(function (x) { var g = (p / x.price - 1) * 100; return g >= -1 && g <= 5; })[0];
+    var tl = r.kind === 'range' ? null : trendLine(cut.h, cut.c, i - 1), past = tl ? (p / tl.lt - 1) * 100 : null;
+    if (tl && tl.broke <= 5 && past >= -1 && past <= 10) {      // the same limits as the Trendline Breaks list
+      r.kind = 'trend';
+      r.notes.unshift((tl.broke ? 'trend line broken ' + tl.broke + ' session' + (tl.broke > 1 ? 's' : '') + ' before' : 'breaking its trend line') + ', bought ' + Math.abs(past).toFixed(1) + '% ' + (past >= 0 ? 'over' : 'under') + ' the line at ' + tl.lt.toFixed(2));
+    }
+    var e = r.kind !== 'early' && r.kind !== 'nobase' ? null : (a.aggressive || []).filter(function (x) { var g = (p / x.price - 1) * 100; return g >= -1 && g <= 5; })[0];
     if (e) { if (/^downtrend line/.test(e.kind)) { r.kind = 'trend'; r.notes.unshift('trend line break, line at ' + e.price.toFixed(2)); } else r.notes.unshift('early entry: ' + e.kind); }
     var ma = a.sma50 ? (p / a.sma50 - 1) * 100 : null;
     if (ma != null && ma < 0) r.notes.push('under the 50-day line');
@@ -165,7 +195,7 @@
     var o = {}; ks.slice(0, 300).forEach(function (k) { o[k] = seen[k]; }); return o;
   }
   function sorted(o) { var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = o[k]; }); return r; }
-  root.BWMODEL = { fidelity: fidelity, lots: lots, trips: trips, lookback: lookback, fit: fit, covered: covered, traits: traits, learn: learn, score: score, merge: merge, TRAITS: TRAITS, NEED: NEED };
+  root.BWMODEL = { fidelity: fidelity, lots: lots, trips: trips, lookback: lookback, trendLine: trendLine, fit: fit, covered: covered, traits: traits, learn: learn, score: score, merge: merge, TRAITS: TRAITS, NEED: NEED };
   if (typeof document === 'undefined') return;
 
   // ── storage and sync

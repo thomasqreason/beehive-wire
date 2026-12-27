@@ -35,4 +35,8 @@ const mk = (rs, eps) => ({ rs, eps, rev: eps / 2, piv: 0, high: -5, ma: 5, liq: 
 const mine = Array.from({ length: 10 }, (_, i) => mk(90 + i % 5, 80 + i * 4)), mod = M.learn(mine, mine.map(() => 5), all);
 assert.ok(M.score(mk(94, 90), mod).s > M.score(mk(20, -20), mod).s + 1); assert.ok(M.score(mk(94, 90), mod).why.length);
 assert.ok(isFinite(M.score({ rs: 90 }, mod).s));
+// a year-high, lower highs under a straight line, then a close through it: bought that day = a trend line buy
+{ const H = [], C = []; for (let i = 0; i < 300; i++) { const c = i < 240 ? 50 + i * 0.2 : 98 - (i - 240) * 0.2 + ((i % 10) === 0 ? 0 : -3); H.push(c + 0.2); C.push(c); }
+  const f = M.trendLine(H, C, 299); assert.ok(f && f.broke === 0 && f.slope < 0, JSON.stringify(f)); C.push(f.lt + 1); H.push(f.lt + 1.2);
+  assert.equal(M.trendLine(H, C, 300).broke, 1); }
 console.log("all passed");
