@@ -1307,7 +1307,8 @@ def render_site(site_cfg: dict | None = None) -> int:
         keep = {r[0] for r in s["rows"]}
         quarters.growth_file(SITE / "growth.json", ud={r[0]: r[k] for r in s["rows"] if r[k] is not None} if k is not None else {},
                              soon={a: b for a, b in soon.items() if a in keep or (SERIES_DIR / f"{a}.json").exists()},
-                             hol=sorted(d.isoformat() for y in (day0.year, day0.year + 1) for d in nyse_holidays(y)))
+                             hol=sorted(d.isoformat() for y in (day0.year, day0.year + 1) for d in nyse_holidays(y)),
+                             funds=__import__("funds").load())
     except Exception as e:  # noqa: BLE001
         log(f"growth columns skipped ({e})")
     # The relay's alert cron skips NYSE holidays and stops at 1 p.m. Eastern on early-close days from this file.
@@ -2157,6 +2158,12 @@ def save_series(facts: list[dict]) -> int:
         quarters.update([f["sym"] for f in facts] + [p.stem for p in SERIES_DIR.glob("*.json")] + list((json.loads(BROAD_FILE.read_text(encoding="utf-8")).get("symbols", []) if BROAD_FILE.exists() else [])), limit=60, seconds=45, log=log)
     except Exception as e:  # noqa: BLE001
         log(f"quarters failed ({e})")
+    try:   # how many institutions own each stock (funds.py): one page a day, one big file when the SEC posts a new quarter
+        import funds
+        scr = json.loads((DATA / "screen.json").read_text(encoding="utf-8"))
+        funds.update(sorted({r[0] for r in scr["rows"]} | {p.stem for p in SERIES_DIR.glob("*.json")}), log=log)
+    except Exception as e:  # noqa: BLE001
+        log(f"fund owners failed ({e})")
     return n
 
 

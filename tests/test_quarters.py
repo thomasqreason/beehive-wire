@@ -45,7 +45,7 @@ def books(ni, eq0, eq1):
 
 with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp) / "g.json"
-    growth_file(out, {"X": {"q": [["2026-09-30", 0.9, 50.0, None, None]], "y": [], "roe": 20.0, "m": 15.0}, "Z": {"q": []}}, {"X": 1.2, "Y": 0.8})
+    growth_file(out, {"X": {"q": [["2026-09-30", 0.9, 50.0, None, None]], "y": [], "roe": 20.0, "m": 15.0}, "Z": {"q": []}}, {"X": 1.2, "Y": 0.8}, funds={"q": ["2026-09-30"], "n": {"X": [120, 100, 90, 95]}})
     grown = json.loads(out.read_text(encoding="utf-8"))
 ok = [check("split", [r[:3] for r in parse(doc(split), T)], [["2026-09-30", 0.9, 50.0], ["2025-09-30", 0.6, None]]),
       check("fourth quarter across a split", parse(doc(q4, ni), T)[0][:3], ["2025-12-31", 0.6, 100.0]),
@@ -59,7 +59,7 @@ ok = [check("split", [r[:3] for r in parse(doc(split), T)], [["2026-09-30", 0.9,
       check("margin", margin(books(120, 500, 700), "2026-09-30"), 15.0),          # 30 on 200
       check("bank sales", bank_revenue({t: {"units": {"USD": [row("2026-07-01", "2026-09-30", v, "2026-10-20", "q")]}} for t, v in
             (("InterestIncomeExpenseNet", 260), ("NoninterestIncome", 20))})["BankRevenue"]["units"]["USD"][0]["val"], 280),
-      check("growth file", grown, {"cols": ["eq", "eq1", "sq", "sq1", "ey", "sy", "roe", "m", "ud", "end"], "soon": {}, "hol": [],
-            "rows": {"X": [50, None, None, None, None, None, 20, 15, 1.2, "2026-09-30"], "Y": [None] * 8 + [0.8, None]}})]
+      check("growth file", grown, {"cols": ["eq", "eq1", "sq", "sq1", "ey", "sy", "roe", "m", "ud", "end", "fn", "fc", "fq"], "fend": "2026-09-30", "soon": {}, "hol": [],
+            "rows": {"X": [50, None, None, None, None, None, 20, 15, 1.2, "2026-09-30", 120, 20, 2], "Y": [None] * 8 + [0.8, None, None, None, None]}})]
 print("all passed" if all(ok) else "FAILED")
 sys.exit(not all(ok))
