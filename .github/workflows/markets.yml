@@ -178,6 +178,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MY_SYMBOLS: ${{ secrets.MY_SYMBOLS }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}   # the contact line www.sec.gov asks automated readers for (funds.py)
         id: movers
         continue-on-error: true
         run: python markets.py movers
@@ -191,6 +192,7 @@ jobs:
           MARKETS_CORNER: ${{ steps.mode.outputs.mode == 'corner' && '1' || '' }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           MY_SYMBOLS: ${{ secrets.MY_SYMBOLS }}
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}   # the contact line www.sec.gov asks automated readers for (funds.py)
         run: python markets.py scan --pass ${{ steps.mode.outputs.pass }} --out data/build/markets_payload.json
 
       - name: Write the articles

@@ -321,21 +321,23 @@ def yahoo_quality(sym: str) -> tuple:
     return pct(i.get("profitMargins")), pct(i.get("returnOnEquity"))
 
 
-def growth_file(path: Path, book: dict | None = None, ud: dict | None = None, soon: dict | None = None, hol=()) -> int:
+def growth_file(path: Path, book: dict | None = None, ud: dict | None = None, soon: dict | None = None, hol=(), funds: dict | None = None) -> int:
     """growth.json, written into the site at every render: {"cols": [...], "rows": {SYM: [...]}}. Changes are percents against the same period a
     year earlier, "loss" when that period lost money. ud = {SYM: up/down volume ratio};
     soon = {SYM: [date, "before the open"/"after the close"/"", the other calendar's date if it differs]}."""
+    from funds import trend
+    own = (funds or {}).get("n") or {}                   # funds.json: owners by quarter
     book, ud = load() if book is None else book, ud or {}
     rnd = lambda v: round(v) if isinstance(v, (int, float)) else v   # noqa: E731
     rows = {}
-    for s in sorted(set(book) | set(ud)):
+    for s in sorted(set(book) | set(ud) | set(own)):
         r = book.get(s) or {}
         q, y = r.get("q") or [], r.get("y") or []
         a, b, c = (q + [[None] * 5] * 2)[0], (q + [[None] * 5] * 2)[1], (y + [[None] * 5])[0]
-        row = [rnd(a[2]), rnd(b[2]), rnd(a[4]), rnd(b[4]), rnd(c[2]), rnd(c[4]), rnd(r.get("roe")), rnd(r.get("m")), ud.get(s), a[0]]
-        if any(v is not None for v in row[:9]):
+        row = [rnd(a[2]), rnd(b[2]), rnd(a[4]), rnd(b[4]), rnd(c[2]), rnd(c[4]), rnd(r.get("roe")), rnd(r.get("m")), ud.get(s), a[0], *trend(own.get(s) or [])]
+        if any(v is not None for v in row[:9] + row[10:]):
             rows[s] = row
-    path.write_text(json.dumps({"cols": ["eq", "eq1", "sq", "sq1", "ey", "sy", "roe", "m", "ud", "end"], "soon": soon or {}, "hol": list(hol), "rows": rows},
+    path.write_text(json.dumps({"cols": ["eq", "eq1", "sq", "sq1", "ey", "sy", "roe", "m", "ud", "end", "fn", "fc", "fq"], "fend": ((funds or {}).get("q") or [None])[0], "soon": soon or {}, "hol": list(hol), "rows": rows},
                                                 separators=(",", ":")).replace('],"', '],\n"'), encoding="utf-8", newline="\n")
     return len(rows)
 
