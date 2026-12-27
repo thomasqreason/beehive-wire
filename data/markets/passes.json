@@ -12134,5 +12134,25 @@
 "day": 59,
 "pass": 10,
 "no": "59.10"
+},
+{
+"kind": "movers",
+"date": "2026-12-26",
+"at": "2026-12-27T05:26:14+00:00",
+"href": "movers/2026-12-26-2226.html",
+"syms": [
+"XIFR",
+"AGLT",
+"MP"
+],
+"heads": [
+"XIFR +95.6% on 12.2x volume, slips back below buy point",
+"AGLT +22.8% on 2.9x volume, big move on the day"
+],
+"extra": "2 qualifiers",
+"live": false,
+"day": 60,
+"pass": 1,
+"no": "60.1"
 }
 ]
