@@ -91,7 +91,20 @@ def recent_ipos_auto(days: int = 180, min_deal: float = 250e6) -> list[str]:
         except Exception as e:  # noqa: BLE001
             log(f"IPO calendar fetch failed ({e}); using {'cache' if rows else 'the hand list only'}")
     cut = (today - timedelta(days=days)).isoformat()
-    return [r["sym"] for r in rows if r.get("priced", "") >= cut]
+    return [r["sym"] for r in rows if r.get("priced", "") >= cut and not is_shell(r["sym"], r.get("name"))]
+
+
+def is_shell(sym: str, name) -> bool:
+    """A blank-check company: a five-letter unit ticker ending in U, or a shell's usual name."""
+    return bool(re.fullmatch(r"[A-Z]{4}U", sym) or re.search(r"\bAcquisition\b|\bMerger Corp|\bEquity Partners\b", str(name or ""), re.I))
+
+
+def ipo_watch(facts: list[dict], n: int = 25) -> list[dict]:
+    """New issues under six months old. A stock needs 30 sessions for an RS rank, so the newest ones have none; they
+    lead the list, most dollars traded first, instead of sorting as RS 0 and falling off the end (ANT, Dec 2026)."""
+    rows = [f for f in facts if f.get("ipo_sessions")]
+    return sorted(rows, key=lambda f: (f.get("rs_rank") is not None, -(f.get("rs_rank") or 0),
+                                       -(f.get("close") or 0) * (f.get("avg_vol50") or 0)))[:n]
 
 
 _UNIVERSE = None
@@ -686,7 +699,7 @@ def scan(cfg: dict, pass_name: str = "close") -> dict:
         "breakouts_week": sorted(recent_bo, key=lambda f: -(f.get("rs_rank") or 0)),
         "in_buy_range": sorted([f for f in facts if f["status"] in ("breakout", "buy_zone")], key=lambda f: -(f.get("rs_rank") or 0)),
         "near_buy_point": sorted([f for f in facts if f["status"] == "setting_up"], key=lambda f: -(f.get("rs_rank") or 0)),
-        "ipo_watch": sorted([f for f in facts if f.get("ipo_sessions")], key=lambda f: -(f.get("rs_rank") or 0)),
+        "ipo_watch": ipo_watch(facts),
         "sell_signals": sorted([f for f in facts if f["breakdown50"] or (f["status"] == "retest" and (f["from_pivot"] or 0) <= -7)],
                                key=lambda f: (f.get("from_pivot") or 0)),
         "aggressive": sorted([f for f in facts if any(a.get("live") for a in (f.get("aggressive") or []))],
@@ -700,7 +713,7 @@ def scan(cfg: dict, pass_name: str = "close") -> dict:
                  | {"buy_point": (f.get("base") or {}).get("buy_point"), "buy_max": (f.get("base") or {}).get("buy_max"),
                     "base_kind": (f.get("base") or {}).get("kind"), "base_weeks": (f.get("base") or {}).get("weeks"),
                     "aggressive": [a for a in (f.get("aggressive") or []) if a.get("live")][:1]}
-                 for f in v[:15]] for k, v in lists.items()}
+                 for f in (v if k == "ipo_watch" else v[:15])] for k, v in lists.items()}
     by_sym = {f["sym"]: f for f in facts}
     groups = []
     for gname, syms in cfg.get("universe", {}).items():
@@ -1272,7 +1285,7 @@ def render_site(site_cfg: dict | None = None) -> int:
         (SITE / "series").mkdir(exist_ok=True)
         for f in SERIES_DIR.glob("*.json"):
             shutil.copy2(f, SITE / "series" / f.name)
-    for name in ("rs_dist.json", "screen.json", "early.json", "trendlines.json"):
+    for name in ("rs_dist.json", "screen.json", "early.json", "trendlines.json", "quarters.json"):
         if (DATA / name).is_file():
             import shutil
             shutil.copy2(DATA / name, SITE / name)
@@ -1715,12 +1728,12 @@ def premarket(cfg: dict) -> dict:
 # ────────────────────────────────────────────────────────────────────────── stocks on the move (intraday)
 
 BROAD_FILE = DATA / "broad_universe.json"
-WIKI = {"sp500": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "ndx": "https://en.wikipedia.org/wiki/Nasdaq-100"}
+WIKI = {"sp500": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "ndx": "https://www.slickcharts.com/nasdaq100"}   # Wikipedia's Nasdaq-100 page lost its ticker table (found Dec 26, 2026)
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36"}
 
 
 def broad_universe(cfg: dict) -> list[str]:
-    """S&P 500 + Nasdaq-100 (Wikipedia, cached a week in data/markets/broad_universe.json) + the desk's own list."""
+    """S&P 500 (Wikipedia) + Nasdaq-100 (SlickCharts, cached a week in data/markets/broad_universe.json) + the desk's own list."""
     import io
     cached = None
     if BROAD_FILE.is_file():
@@ -1734,15 +1747,22 @@ def broad_universe(cfg: dict) -> list[str]:
         try:
             import pandas as pd
             import requests
-            got = set()
+            got, short = set(), []
             for key, url in WIKI.items():
+                found = 0
                 r = requests.get(url, headers=UA, timeout=20)
                 r.raise_for_status()
                 for t in pd.read_html(io.StringIO(r.text)):
                     col = next((c for c in t.columns if "symbol" in str(c).lower() or "ticker" in str(c).lower()), None)
                     if col is not None and len(t) > 50:
                         got |= {str(s).strip().replace(".", "-") for s in t[col].tolist() if re.fullmatch(r"[A-Za-z.\-]{1,6}", str(s).strip())}
+                        found = len(t)
                         break
+                if not found:
+                    short.append(key)
+            if short:      # a source that stopped listing tickers keeps last week's names instead of dropping its index
+                log(f"broad universe: no tickers from {', '.join(short)}; keeping the names already held")
+                got |= syms
             if len(got) > 400:
                 syms = got
                 BROAD_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -2083,6 +2103,11 @@ def save_series(facts: list[dict]) -> int:
         (SERIES_DIR / f"{f['sym']}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         n += 1
     log(f"series saved for {n} symbols -> {SERIES_DIR}")
+    try:   # quarterly sales and EPS growth under every chart; a few dozen names a pass keeps the book a week fresh
+        import quarters
+        quarters.update([f["sym"] for f in facts] + [p.stem for p in SERIES_DIR.glob("*.json")], limit=60, seconds=45, log=log)
+    except Exception as e:  # noqa: BLE001
+        log(f"quarters failed ({e})")
     return n
 
 

@@ -311,7 +311,7 @@
         <td>{{ '%.2f'|format(r.close) }}</td>
         <td>{% if r.buy_point %}buy {{ '%.2f'|format(r.buy_point) }}{% endif %}</td>
         <td class="{{ 'pos' if (r.from_pivot or 0) >= 0 else 'neg' }}">{% if r.from_pivot is not none %}{{ '%+.1f'|format(r.from_pivot) }}%{% elif r.from_hi52 is defined and r.from_hi52 is not none %}<span class="st">{{ '%.0f'|format(-r.from_hi52) }}% off high</span>{% endif %}</td>
-        <td class="st">RS {{ r.rs_rank }}{% if r.base_weeks %} &middot; {{ r.base_weeks }}w {{ r.base_kind }}{% endif %}{% if r.ipo_sessions %} &middot; {{ r.ipo_sessions }} sessions{% endif %}{% if r.aggressive %} &middot; <span class="agg">{{ r.aggressive[0].kind }} {{ '%.2f'|format(r.aggressive[0].price) }}</span>{% endif %}</td>
+        <td class="st">{% if r.rs_rank is none %}Too new for RS{% else %}RS {{ r.rs_rank }}{% endif %}{% if r.base_weeks %} &middot; {{ r.base_weeks }}w {{ r.base_kind }}{% endif %}{% if r.ipo_sessions %} &middot; {{ r.ipo_sessions }} sessions{% endif %}{% if r.aggressive %} &middot; <span class="agg">{{ r.aggressive[0].kind }} {{ '%.2f'|format(r.aggressive[0].price) }}</span>{% endif %}</td>
       </tr>{% endfor %}
     </table>{% else %}<div class="none">None today.</div>{% endif %}
     {% if live_id %}</div>{% endif %}

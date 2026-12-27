@@ -259,10 +259,36 @@
       render(d);
     }).catch(function(){if(WANT!==sym)return;body.className='wait';body.textContent='Couldn\'t find '+sym+'. Check the ticker (class shares use a dash, like BRK-B).';});
   }
+  // Sales and earnings per share against the same quarter a year earlier (quarters.py, from SEC filings), oldest to
+  // newest like the chart above it. 25% is O'Neil's floor for current earnings; 40% and 100% step up in weight.
+  var QTR=null;
+  function qbook(){return QTR||(QTR=fetch(MBASE+'quarters.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).catch(function(){QTR=null;return {};}));}
+  function qchg(v){if(v==='loss')return '<td class="g1" title="lost money in the year-ago quarter">from loss</td>';if(v==null)return '<td class="st">&ndash;</td>';
+    return '<td class="'+(v>=100?'g3':v>=40?'g2':v>=25?'g1':v<0?'dn':'')+'">'+(v>0?'+':'')+(v>=1000?Math.round(v).toLocaleString('en-US'):Math.round(v))+'%</td>';}
+  function qmoney(v){if(v==null)return '&ndash;';var a=Math.abs(v);return a>=1e9?(v/1e9).toFixed(a>=1e11?0:1)+'B':a>=1e6?(v/1e6).toFixed(a>=1e8?0:1)+'M':Math.round(v/1e3)+'K';}
+  function qup(q,k){return q.length>2&&[0,1,2].every(function(i){return typeof q[i][k]==='number';})&&q[0][k]>0&&q[0][k]>q[1][k]&&q[1][k]>q[2][k]&&(new Date(q[0][0])-new Date(q[2][0]))/864e5<200;}
+  function growth(d){
+    qbook().then(function(b){
+      var box=body.querySelector('.qtr');if(!box||body.getAttribute('data-sym')!==d.sym)return;
+      var rec=b[d.sym],q=rec&&rec.q||[];box.hidden=false;
+      if(!q.length){box.innerHTML='<div class="qh"><b>Sales and earnings</b> <span class="st">'+(rec?'no quarterly SEC filings for '+esc(d.sym):'not loaded for '+esc(d.sym)+' yet')+'</span></div>';return;}
+      var M3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      // fiscal periods end within days of a month's end, on either side; ten days back always lands in the right month
+      function when(ds){var t=new Date(ds+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-10);return [M3[t.getUTCMonth()],t.getUTCFullYear()];}
+      function table(rows,label){var r=rows.slice().reverse();
+        return '<div class="qs"><table><tr><th></th>'+r.map(function(x){return '<th>'+label(when(x[0]))+'</th>';}).join('')+'</tr>'
+        +'<tr class="qg"><th>EPS chg</th>'+r.map(function(x){return qchg(x[2]);}).join('')+'</tr><tr class="qg"><th>Sales chg</th>'+r.map(function(x){return qchg(x[4]);}).join('')+'</tr>'
+        +'<tr><th>EPS</th>'+r.map(function(x){return '<td>'+(x[1]==null?'&ndash;':f2(x[1]))+'</td>';}).join('')+'</tr><tr><th>Sales</th>'+r.map(function(x){return '<td>'+qmoney(x[3])+'</td>';}).join('')+'</tr></table></div>';}
+      var tag=[],y=rec.y||[];if(qup(q,2))tag.push('EPS growth accelerating');if(qup(q,4))tag.push('sales growth accelerating');
+      box.innerHTML='<div class="qh"><b>Quarterly growth vs. the same quarter a year ago'+(rec.cur?' ('+esc(rec.cur)+')':'')+'</b>'+tag.map(function(t){return ' <span class="qacc">'+t+'</span>';}).join('')+'</div>'+table(q,function(w){return w[0]+' \u2019'+String(w[1]).slice(2);})
+        +(y.length?'<div class="qh qy"><b>Annual growth, fiscal years ending in '+when(y[0][0])[0]+'</b></div>'+table(y,function(w){return w[1];}):'');
+      box.querySelectorAll('.qs').forEach(function(s){s.scrollLeft=s.scrollWidth;});
+    });
+  }
   function render(d){
       var b=d.base||{},h='<div class="kick"><span class="st">'+esc(STATUS[d.status]||d.status||'')+'</span>'+esc(d.industry||'')+'</div>';
       h+='<h2>'+esc(d.sym)+(d.name?' <span class="nm">&middot; '+esc(d.name)+'</span>':'')+' <span class="px">'+f2(d.close)+'</span> <span class="pchg '+cls(d.chg)+'" style="font-size:16px">'+(d.chg>=0?'+':'')+f2(d.chg)+' ('+pc(d.chg_pct)+')</span></h2>';
-      h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d');
+      h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d')+'<div class="qtr" hidden></div>';
       h+='<div class="facts">';
       (d.aggressive||[]).forEach(function(a){if(a)h+='<div class="ee"><b>Early entry: '+esc(a.kind)+(a.today?' <span class="eetd">TODAY</span>':'')+'</b>'+f2(a.price)+' <span class="st">('+pc(a.from_price)+' from here)</span><br><span class="st">'+esc(a.note||'')+'</span></div>';});
       if(!(d.aggressive||[]).length&&d.status!=='extended'&&d.days_since_breakout==null)h+='<div class="ee"><b>Early entry</b><span class="st">none set up today</span></div>';
@@ -280,6 +306,7 @@
       if(HOOK.render)try{HOOK.render(d);}catch(e){}
       live(d);
       deepen(d);
+      growth(d);
   }
   // Live price from the quote relay (markets.yaml desk.quote_relay). The pass price stays if it fails.
   var SESSION={pre:'Pre-market',post:'After hours'};
