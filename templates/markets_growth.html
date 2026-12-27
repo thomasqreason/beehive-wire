@@ -1,0 +1,124 @@
+<script>
+/* Growth columns, sorting and the earnings E on every stock list (Dec 26, 2026, Todd: "anywhere there's a list").
+   growth.json (quarters.growth_file, every render): {cols, rows: {SYM: [...]}, soon: {SYM: [date, when, other date]}, hol}.
+   One script covers the tables the server prints and the ones the live code redraws every minute: the columns are added
+   at the right end, so nothing that reads the existing columns by position moves. */
+(function(G){
+  var COLS=[   // key, heading, what it says on hover, the level O'Neil looked for (bold at or over it)
+    ['eq','EPS qtr','Earnings per share, latest quarter against the same quarter a year earlier. Arrow: growing faster than the quarter before.',25,'eq1'],
+    ['sq','Sales qtr','Sales, latest quarter against the same quarter a year earlier. Arrow: growing faster than the quarter before.',25,'sq1'],
+    ['ey','EPS yr','Earnings per share, last fiscal year against the year before.',25],
+    ['sy','Sales yr','Sales, last fiscal year against the year before.',25],
+    ['roe','ROE','Return on equity, last fiscal year: profit as a percent of shareholders\' equity.',17],
+    ['m','Margin','After-tax profit as a percent of sales, latest quarter.',null],
+    ['ud','Up/dn vol','Volume on up days divided by volume on down days, last 50 sessions. Over 1.0 means more shares traded on up days.',null]];
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],SOON=7;
+  function etDay(now){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(now||new Date());}
+  // trading days from `from` to `to` (0 = today), or null when it has passed
+  function sessions(from,to,hol){if(to<from)return null;var a=new Date(from+'T12:00:00Z'),n=0,i=0;
+    while(a.toISOString().slice(0,10)<to&&i++<400){a.setUTCDate(a.getUTCDate()+1);var w=a.getUTCDay();if(w&&w<6&&(hol||[]).indexOf(a.toISOString().slice(0,10))<0)n++;}return n;}
+  function day(ds){return MON[+ds.slice(5,7)-1]+' '+(+ds.slice(8,10));}
+  function longDay(ds){return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(ds+'T12:00:00Z').getUTCDay()]+', '+day(ds);}
+  // the sort value of a printed cell: [bucket, value]; bucket 9 (nothing there) always sorts last
+  function val(t,today){
+    t=String(t||'').replace(/\u2212/g,'-').replace(/\s+/g,' ').trim();var m;
+    if(!t||/^[–-]$/.test(t))return [9,0];
+    if(m=/^(\d+(\.\d+)?)% off high/i.exec(t))return [1,-1000-+m[1]];                     // no buy point: under every name that has one
+    if(/^today/i.test(t))return [1,0];if(/^yesterday/i.test(t))return [1,1];
+    if(m=/^(\d+)d ago/i.exec(t))return [1,-m[1]];
+    if(m=/^([A-Z][a-z]{2}) (\d{1,2})$/.exec(t)){var k=MON.indexOf(m[1]);if(k>=0){var y=+today.slice(0,4),mo=+today.slice(5,7)-1;if(k<mo-6)y++;if(k>mo+6)y--;return [1,Date.UTC(y,k,+m[2])];}}
+    if(m=/^(\d{4})-(\d\d)-(\d\d)/.exec(t))return [1,Date.UTC(+m[1],m[2]-1,+m[3])];
+    if(m=/^(\d{1,2})\/(\d{1,2})(?:\/(\d\d))?(?!\d)/.exec(t)){var q=+today.slice(0,4),r=+today.slice(5,7);if(m[3])q=2000+ +m[3];else if(+m[1]<r-6)q++;else if(+m[1]>r+6)q--;return [1,Date.UTC(q,m[1]-1,+m[2])];}
+    if(m=/^([+-]?)\$?(\d[\d,]*(\.\d+)?|\.\d+) ?([KMBT](?![a-z]))?/.exec(t))
+      return [1,(m[1]==='-'?-1:1)*parseFloat(m[2].replace(/,/g,''))*({K:1e3,M:1e6,B:1e9,T:1e12}[m[4]]||1)];
+    return [2,t.toLowerCase()];
+  }
+  function order(cells,dir){   // cells: [bucket, value] per row -> row numbers in order; ties keep their place
+    return cells.map(function(v,i){return i;}).sort(function(i,j){var a=cells[i],b=cells[j];
+      if((a[0]===9)!==(b[0]===9))return a[0]===9?1:-1;
+      if(a[0]!==b[0])return a[0]-b[0];
+      return a[1]===b[1]?i-j:(a[1]<b[1]?-1:1)*dir;});}
+  G.BWGROW={sessions:sessions,val:val,order:order};
+  if(typeof document==='undefined')return;
+
+  var BASE={{ ((root or '../') ~ 'markets/')|tojson }},J=null,busy=false,KEEP={};
+  function el(n,c,t){var e=document.createElement(n);if(c)e.className=c;if(t!=null)e.textContent=t;return e;}
+  function symOf(tr){var a=tr.querySelector('td.sym a'),c=a||tr.querySelector('td.sym');if(!c)return '';
+    return ((a&&a.getAttribute('data-sym'))||(c.childNodes[0]&&c.childNodes[0].textContent)||'').trim().toUpperCase();}
+  function cellFor(c,r){
+    var td=el('td','gx'),v=r?r[J.at[c[0]]]:null,was=c[4]&&r?r[J.at[c[4]]]:null;
+    if(v==null){td.textContent='–';return td;}
+    if(v==='loss'){td.textContent='from loss';td.className='gx pos';td.setAttribute('data-v','0');td.title='Profit now, a loss in the same period a year earlier';return td;}
+    var big=c[3]!=null&&v>=c[3],up=typeof was==='number'&&v>was&&v>0;
+    td.textContent=c[0]==='ud'?Number(v).toFixed(1):(c[0]==='m'||c[0]==='roe'?'':(v>=0?'+':''))+v.toLocaleString('en-US')+'%'+(up?' ↑':'');
+    td.className='gx '+(c[0]==='ud'?(v>=1?'pos':'neg'):v>=0?'pos':'neg')+(big?' big':'');td.setAttribute('data-v',v);return td;
+  }
+  function keyOf(t){var b=t.closest('.list,.wlblock,details'),h=b&&b.querySelector('b,summary'),s=t.closest('[id]');
+    return (s?s.id:'')+'|'+(h?h.textContent.replace(/[\d.]+/g,''):'')+'|'+t.className.replace(/ ?gxt/,'')+(b?'':'|'+[].indexOf.call(document.querySelectorAll('table.board,table.mini'),t));}
+  function rowsOf(t){return [].filter.call(t.rows,function(r){return !r.querySelector('th')&&r.querySelector('td.sym');});}
+  function sortBy(t,name,dir){
+    var hs=[].slice.call(t.rows[0].cells),k=-1;hs.forEach(function(h,i){h.removeAttribute('aria-sort');if(h.getAttribute('data-n')===name)k=i;});
+    if(k<0)return;var rs=rowsOf(t),today=etDay(),seq;
+    if(!dir)seq=rs.slice().sort(function(a,b){return a._n-b._n;});
+    else{hs[k].setAttribute('aria-sort',dir>0?'ascending':'descending');
+      seq=order(rs.map(function(r){var c=r.cells.length>=hs.length?r.cells[k]:null;if(!c&&k===0)c=r.cells[0];if(!c)return [9,0];var d=c.getAttribute('data-v');if(d!=null)return [1,+d];
+        return val(k===0||c.classList.contains('sym')?symOf(r)||c.textContent:c.textContent,today);}),dir).map(function(i){return rs[i];});}
+    var body=rs.length?rs[0].parentNode:null;seq.forEach(function(r){body.appendChild(r);});
+  }
+  function enhance(t){
+    if(t.classList.contains('gxt')||(t.closest('#scrim')))return;
+    var rs=rowsOf(t);if(!rs.length)return;t.classList.add('gxt');
+    var label=t.getAttribute('data-label')||'',plain=!!t.closest('#al-out')||label==='Look back';   // not lists of stocks to weigh up
+    if(!t.rows[0].querySelector('th')){          // the short lists print no headings
+      var hr=el('tr');['Sym','Last','Buy point','vs buy pt','RS and base'].slice(0,rs[0].cells.length).forEach(function(x){hr.appendChild(el('th','',x));});
+      if(label)[].forEach.call(hr.cells,function(h,i){if(i)h.textContent='';});
+      t.tBodies[0].insertBefore(hr,t.rows[0]);
+      if(!t.closest('.tblwrap')){var w=el('div','tblwrap');t.parentNode.insertBefore(w,t);w.appendChild(t);}
+    }
+    var head=t.rows[0],last=head.cells[head.cells.length-1],before=last&&!last.textContent.trim()&&!t.classList.contains('mini')?1:0;   // a remove button stays last
+    var hist=[].some.call(head.cells,function(h){return h.textContent==='Result'||h.textContent==='Bought';});
+    if(!plain&&!hist){
+      var use=COLS.filter(function(c){return !(t.classList.contains('ranked')&&(c[0]==='eq'||c[0]==='sq'));});   // that table prints these two already
+      use.forEach(function(c){var h=el('th','gx',c[1]);h.title=c[2];head.insertBefore(h,before?last:null);});
+      rs.forEach(function(r){var g=J.rows[symOf(r)],end=before?r.cells[r.cells.length-1]:null;use.forEach(function(c){r.insertBefore(cellFor(c,g),end);});});
+    }
+    rs.forEach(function(r,i){r._n=i;});
+    [].forEach.call(head.cells,function(h){var n=h.textContent.trim();if(!n)return;h.setAttribute('data-n',n);h.tabIndex=0;h.classList.add('srt');if(!h.title)h.title='Sort by '+n;});
+    var k=KEEP[keyOf(t)];if(k)sortBy(t,k[0],k[1]);
+  }
+  function pick(h){
+    var t=h.closest('table'),n=h.getAttribute('data-n'),k=keyOf(t),was=KEEP[k],i=h.cellIndex;
+    var word=rowsOf(t).some(function(r){var c=r.cells[i];return c&&c.getAttribute('data-v')==null&&val(c.textContent,etDay())[0]===2;});
+    var first=word||/^(#|In|Reports|Earnings|Broke|Date)$/.test(n)?1:-1,dir=!was||was[0]!==n?first:was[1]===first?-first:0;
+    if(dir)KEEP[k]=[n,dir];else delete KEEP[k];
+    busy=true;sortBy(t,n,dir);busy=false;
+  }
+  function soonFor(s){var e=J.soon[s];if(!e)return null;var n=sessions(etDay(),e[0],J.hol);return n==null||n>SOON?null:[e,n];}
+  function badges(){
+    [].forEach.call(document.querySelectorAll('a.tk[data-sym]:not([data-er]),td.sym>a:not([data-er])'),function(a){a.setAttribute('data-er','1');
+      if(a.closest('#scrim'))return;var s=(a.getAttribute('data-sym')||a.textContent||'').trim().toUpperCase(),x=soonFor(s);if(!x)return;
+      var b=el('button','erb','E');b.type='button';b.title=words(s,x);b.setAttribute('aria-label',s+' earnings date');b.setAttribute('data-er-sym',s);
+      a.parentNode.insertBefore(b,a.nextSibling);});
+  }
+  function words(s,x){var e=x[0],n=x[1];
+    return s+' is expected to report '+(n===0?'today':longDay(e[0]))+(e[1]?', '+e[1]:'')+(n===0?'':' ('+n+' trading day'+(n===1?'':'s')+' away)')+'.'
+      +(e[2]?' Another calendar says '+day(e[2])+'.':'')+' Companies can move the date.';}
+  function closeTip(){var o=document.getElementById('er-tip');if(o)o.remove();}
+  function tip(b){var on=document.getElementById('er-tip'),s=b.getAttribute('data-er-sym'),same=on&&on.getAttribute('data-s')===s;closeTip();if(same)return;
+    var x=soonFor(s);if(!x)return;var d=el('div','ertip',words(s,x)),r=b.getBoundingClientRect();d.id='er-tip';d.setAttribute('role','status');d.setAttribute('data-s',s);document.body.appendChild(d);
+    d.style.left=Math.max(8,Math.min(r.left,G.innerWidth-d.offsetWidth-8))+'px';d.style.top=(r.bottom+6+d.offsetHeight>G.innerHeight?r.top-d.offsetHeight-6:r.bottom+6)+'px';}
+  function all(){busy=true;try{[].forEach.call(document.querySelectorAll('table.board:not(.gxt),table.mini:not(.gxt)'),enhance);badges();note();}finally{busy=false;}}
+  function note(){if(document.getElementById('gx-note'))return;var t=document.querySelector('table.gxt th.gx');if(!t)return;var at=t.closest('.extsec')||t.closest('#mv-live')||t.closest('.list')||t.closest('.tblwrap');
+    var n=el('div','legend');n.id='gx-note';n.innerHTML='<b>Every list:</b> scroll sideways for sales and earnings growth, tap a heading to sort. <b>Bold</b> clears O\'Neil\'s bar (25% growth, 17% ROE). &uarr; is growing faster than the quarter before. <span class="erb" style="cursor:default">E</span> reports within '+SOON+' trading days.';
+    at.parentNode.insertBefore(n,at);}
+  document.addEventListener('click',function(e){var b=e.target.closest('button.erb');if(b){e.preventDefault();e.stopPropagation();tip(b);return;}closeTip();
+    var h=e.target.closest('table.gxt th.srt');if(h)pick(h);},true);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeTip();var h=e.target.closest&&e.target.closest('table.gxt th.srt');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(h);}});
+  G.addEventListener('scroll',closeTip,true);
+  function start(){fetch(BASE+'growth.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){
+    if(!j||!j.rows)return;J=j;J.at={};j.cols.forEach(function(c,i){J.at[c]=i;});J.soon=j.soon||{};all();
+    var t=null;new MutationObserver(function(){if(busy)return;clearTimeout(t);t=setTimeout(all,60);}).observe(document.body,{childList:true,subtree:true});
+  }).catch(function(){});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})(typeof window!=='undefined'?window:globalThis);
+</script>

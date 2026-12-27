@@ -67,7 +67,7 @@ def recent_ipos_auto(days: int = 180, min_deal: float = 250e6) -> list[str]:
             months = {(today - timedelta(days=d)).strftime("%Y-%m") for d in range(0, days + 31, 28)}
             for m in sorted(months):
                 r = requests.get(f"https://api.nasdaq.com/api/ipo/calendar?date={m}", timeout=20,
-                                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36",
+                                 headers={"User-Agent": "Mozilla/5.0",
                                           "Accept": "application/json"})
                 if not r.ok:
                     continue
@@ -1292,6 +1292,24 @@ def render_site(site_cfg: dict | None = None) -> int:
         if (DATA / name).is_file():
             import shutil
             shutil.copy2(DATA / name, SITE / name)
+    try:   # the growth columns on every list (templates/markets_growth.js)
+        import quarters
+        s = json.loads((DATA / "screen.json").read_text(encoding="utf-8"))
+        k = s["cols"].index("ud") if "ud" in s["cols"] else None
+        from datetime import timedelta
+        day0 = datetime.now(ZoneInfo("America/New_York")).date()
+        soon = earnings_soon(day0, fetch=False)
+        lim, i = (day0 + timedelta(days=14)).isoformat(), s["cols"].index("ne")
+        for r in s["rows"]:                              # Yahoo's date: fills a gap, or rides along when the two disagree
+            if r[i] and day0.isoformat() <= r[i] <= lim:
+                a = soon.get(r[0])
+                soon[r[0]] = [r[i], ""] if not a else a if a[0] == r[i] else [*a[:2], r[i]] if a[0] < r[i] else [r[i], "", a[0]]
+        keep = {r[0] for r in s["rows"]}
+        quarters.growth_file(SITE / "growth.json", ud={r[0]: r[k] for r in s["rows"] if r[k] is not None} if k is not None else {},
+                             soon={a: b for a, b in soon.items() if a in keep or (SERIES_DIR / f"{a}.json").exists()},
+                             hol=sorted(d.isoformat() for y in (day0.year, day0.year + 1) for d in nyse_holidays(y)))
+    except Exception as e:  # noqa: BLE001
+        log(f"growth columns skipped ({e})")
     # The relay's alert cron skips NYSE holidays and stops at 1 p.m. Eastern on early-close days from this file.
     from datetime import date as _date, timedelta as _td
     yr = datetime.now(timezone.utc).year
@@ -2434,6 +2452,60 @@ def save_trendlines(prices: dict, rs_rank_of, cfg: dict, now: datetime, today: s
         log(f"trendline alerts skipped ({e})")
 
 
+def earnings_soon(today, fetch: bool = True, days: int = 14) -> dict:
+    """Who reports in the next two weeks, the whole market: {SYM: [date, when]} from Nasdaq's calendar, once a day
+    (earnings_soon.json). Yahoo's date per symbol covers only the names with a chart, and a stock with no red E beside it
+    must mean no report is due (Todd, Dec 26, 2026). A failed fetch keeps the saved days."""
+    from datetime import timedelta
+    p = DATA / "earnings_soon.json"
+    try:
+        held = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        held = {}
+    if fetch and held.get("fetched") != today.isoformat():
+        import requests
+        from concurrent.futures import ThreadPoolExecutor
+
+        def one(d):
+            # Nasdaq answers this plain agent and lets a full browser string time out (seen Dec 26, 2026)
+            try:
+                r = requests.get(f"https://api.nasdaq.com/api/calendar/earnings?date={d}", timeout=15,
+                                 headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"})
+                r.raise_for_status()
+                return d, {re.sub(r"[./]", "-", str(x["symbol"]).strip().upper()):
+                           {"time-pre-market": "before the open", "time-after-hours": "after the close"}.get(x.get("time"), "")
+                           for x in ((r.json() or {}).get("data") or {}).get("rows") or []}
+            except Exception as e:  # noqa: BLE001
+                log(f"earnings calendar {d} failed ({str(e)[:80]})")
+                return d, None
+
+        week = [d.isoformat() for k in range(days + 1) if (d := today + timedelta(days=k)).weekday() < 5]
+        with ThreadPoolExecutor(4) as ex:
+            res = list(ex.map(one, week))
+        got, bad = {d: v for d, v in res if v is not None}, sum(1 for _, v in res if v is None)
+        if got:
+            old = {d: v for d, v in (held.get("days") or {}).items() if d >= today.isoformat()}
+            held = {"fetched": held.get("fetched") if bad else today.isoformat(), "days": old | got}
+            p.write_text(json.dumps(held, separators=(",", ":")), encoding="utf-8")
+            log(f"earnings calendar: {sum(len(v) for v in held['days'].values())} reports over {len(held['days'])} days")
+    out: dict = {}
+    for d in sorted(held.get("days") or {}):
+        for s, when in held["days"][d].items():
+            out.setdefault(s, [d, when])
+    return out
+
+
+def up_down_volume(C, V, n: int = 50):
+    """Volume on up days over volume on down days, last `n` sessions (over 1 = more traded on the way up). Shown on the
+    lists for information (Todd, Dec 26, 2026); no screen, score or buy point uses it."""
+    import numpy as np
+    if len(C) < n + 1:
+        return None
+    chg, v = np.diff(C[-n - 1:]), V[-n:]
+    down = float(v[chg < 0].sum())
+    return round(float(v[chg > 0].sum()) / down, 1) if down > 0 else None
+
+
 def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today: str, now: datetime, live: bool, m: dict) -> None:
     """The page's live screen (templates/markets_live.js) re-runs Volume Surges and the buy-range watch lists
     every minute of the regular session from live quotes. Everything it needs that does NOT change during the day is
@@ -2488,7 +2560,11 @@ def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today:
                      bool(np.nanmax(C[-5:]) > np.nanmax(s50[-5:])) if not np.all(np.isnan(s50[-5:])) else False,
                      len(C) if len(C) < 129 else None,
                      *outer_base(b, [x.date().isoformat() for x in syn.index], cfg),
-                     next_earnings_cached(sym, fetch=False) if next_earnings_cached else None])
+                     next_earnings_cached(sym, fetch=False) if next_earnings_cached else None, up_down_volume(C, V)])
+    try:
+        earnings_soon(datetime.fromisoformat(today).date())
+    except Exception as e:  # noqa: BLE001
+        log(f"earnings calendar skipped ({e})")
     yr = datetime.now(timezone.utc).year
     from datetime import date as _date, timedelta as _td
     early = [dd.isoformat() for y in (yr, yr + 1) for dd in (_nth_weekday(y, 11, 3, 4) + _td(days=1), _date(y, 7, 3), _date(y, 12, 24))
@@ -2500,7 +2576,7 @@ def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today:
                         "buy_zone_pct": float(cfg["desk"].get("buy_zone_pct", 5))},
            "early_closes": early, "universe_size": len(prices),
            "cols": ["sym", "prev", "avgv", "rs", "rsd", "bp", "bm", "kind", "wk", "pv", "dsb", "s49", "a50", "n50", "hip", "bdp", "ipo",
-                    "opv", "obp", "obm", "okind", "owk", "ne"],
+                    "opv", "obp", "obm", "okind", "owk", "ne", "ud"],
            "rows": rows}
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "screen.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

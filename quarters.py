@@ -6,6 +6,9 @@ quarters, which is one comparison; the filings go back years.
 data/markets/quarters.json: {"SYM": {"at": iso, "cik": [47217], "q": [[end, eps, eps_yoy, sales, sales_yoy], ...]}}
 newest first, up to 8 quarters, and "y" the same for up to 5 fiscal years (the A in CAN SLIM). eps_yoy is a percent, "loss" when the year-ago quarter lost money, or null.
 A company with no quarterly SEC data (foreign filers) has "q": [].
+"m" is the after-tax margin of the newest quarter (profit over sales, percent), "roe" the return on equity of the last
+fiscal year (profit over the average of its opening and closing equity, percent; null when equity is negative).
+growth_file() cuts the book down to the site's growth.json, the small file behind the growth columns on the lists.
 
 python quarters.py            refresh everything that is due
 python quarters.py HPQ NVDA   refresh these now
@@ -25,10 +28,11 @@ DATA = Path(__file__).resolve().parent / "data" / "markets"
 FILE = DATA / "quarters.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; financial-data-reader/1.0)"}
 EPS_TAGS = ("EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic")
-REV_TAGS = ("Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenuesNetOfInterestExpense",
+REV_TAGS = ("BankRevenue", "Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenuesNetOfInterestExpense",
             "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet")
 SHARE_TAGS = ("WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic")
 NI_TAGS = ("NetIncomeLoss", "ProfitLoss")
+EQ_TAGS = ("StockholdersEquity", "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest")
 KEEP, KEEP_Y = 8, 5
 _lock, _next = threading.Lock(), [0.0]
 
@@ -78,7 +82,19 @@ def facts_of(ciks: list[int]) -> dict:
             units = gaap.setdefault(tag, {}).setdefault("units", {})
             for u, rows in (body.get("units") or {}).items():
                 units.setdefault(u, []).extend(rows)
-    return {"facts": {"us-gaap": gaap}}
+    return {"facts": {"us-gaap": bank_revenue(gaap)}}
+
+
+def bank_revenue(gaap: dict) -> dict:
+    """A bank's sales are net interest income plus noninterest income. Many regional banks tag no total, only their fee
+    contracts, which made BankUnited's sales $6M a quarter against $280M (Dec 26, 2026). Adds the sum as "BankRevenue"."""
+    rows = lambda t: ((gaap.get(t) or {}).get("units") or {}).get("USD", [])   # noqa: E731
+    fee = {(r.get("start"), r["end"], r["accn"]): r["val"] for r in rows("NoninterestIncome") if r.get("val") is not None}
+    out = [{**r, "val": r["val"] + fee[k]} for r in rows("InterestIncomeExpenseNet")
+           if r.get("val") is not None and (k := (r.get("start"), r["end"], r["accn"])) in fee]
+    if out:
+        gaap["BankRevenue"] = {"units": {"USD": out}}
+    return gaap
 
 
 def yahoo_fill(sym: str, rows: list[list]) -> tuple[list[list], str | None]:
@@ -259,6 +275,71 @@ def parse(doc: dict, today: date | None = None) -> list[list]:
     return rows[:KEEP]
 
 
+def margin(doc: dict, end: str | None):
+    """After-tax margin of the quarter ending `end`: net income over sales, percent."""
+    if not end:
+        return None
+    gaap = (doc.get("facts") or {}).get("us-gaap") or {}
+    e = date.fromisoformat(end)
+    p, s = _quarter(_periods(gaap, NI_TAGS), e), _quarter(_periods(gaap, REV_TAGS), e)
+    if not p or not s or s[0] <= 0 or p[0] > s[0]:       # profit over 100% of sales is a one-time gain, not a margin
+        return None
+    return round(p[0] / s[0] * 100, 1)
+
+
+def roe(doc: dict):
+    """Return on equity of the newest fiscal year, percent: net income over the average of opening and closing equity."""
+    gaap = (doc.get("facts") or {}).get("us-gaap") or {}
+    bal: dict = {}
+    for tag in EQ_TAGS:                                  # the first tag that covers a date wins; the latest filing of it
+        got: dict = {}
+        for r in ((gaap.get(tag) or {}).get("units") or {}).get("USD", []):
+            if r.get("val") is not None and not r.get("start"):
+                d = date.fromisoformat(r["end"])
+                if d not in got or r["filed"] >= got[d][1]:
+                    got[d] = (float(r["val"]), r["filed"])
+        for d, v in got.items():
+            bal.setdefault(d, v[0])
+    at = lambda d: next((bal[x] for x in sorted(bal, key=lambda x: abs((x - d).days)) if abs((x - d).days) <= 10), None)   # noqa: E731
+    sets = _periods(gaap, NI_TAGS)
+    ends = sorted({e for g in sets for (e, k) in g if k == "Y"}, reverse=True)
+    if not ends or (date.today() - ends[0]).days > 500:
+        return None
+    p = next((x for g in sets if (x := _pair(g, ends[0], "Y"))), None)
+    now, ago = at(ends[0]), at(ends[0] - timedelta(days=365))
+    if not p or now is None or now <= 0 or (ago is not None and ago <= 0):
+        return None
+    r = round(p[0] / ((now + ago) / 2 if ago else now) * 100, 1)
+    return r if r <= 300 else None                       # equity bought back to almost nothing (Colgate): the ratio says nothing
+
+
+def yahoo_quality(sym: str) -> tuple:
+    """(margin, return on equity) from Yahoo's trailing year, for companies whose filings carry neither."""
+    import yfinance as yf
+    i = yf.Ticker(sym).info or {}
+    pct = lambda v: round(v * 100, 1) if isinstance(v, (int, float)) and abs(v) < 20 else None   # noqa: E731
+    return pct(i.get("profitMargins")), pct(i.get("returnOnEquity"))
+
+
+def growth_file(path: Path, book: dict | None = None, ud: dict | None = None, soon: dict | None = None, hol=()) -> int:
+    """growth.json, written into the site at every render: {"cols": [...], "rows": {SYM: [...]}}. Changes are percents against the same period a
+    year earlier, "loss" when that period lost money. ud = {SYM: up/down volume ratio};
+    soon = {SYM: [date, "before the open"/"after the close"/"", the other calendar's date if it differs]}."""
+    book, ud = load() if book is None else book, ud or {}
+    rnd = lambda v: round(v) if isinstance(v, (int, float)) else v   # noqa: E731
+    rows = {}
+    for s in sorted(set(book) | set(ud)):
+        r = book.get(s) or {}
+        q, y = r.get("q") or [], r.get("y") or []
+        a, b, c = (q + [[None] * 5] * 2)[0], (q + [[None] * 5] * 2)[1], (y + [[None] * 5])[0]
+        row = [rnd(a[2]), rnd(b[2]), rnd(a[4]), rnd(b[4]), rnd(c[2]), rnd(c[4]), rnd(r.get("roe")), rnd(r.get("m")), ud.get(s), a[0]]
+        if any(v is not None for v in row[:9]):
+            rows[s] = row
+    path.write_text(json.dumps({"cols": ["eq", "eq1", "sq", "sq1", "ey", "sy", "roe", "m", "ud", "end"], "soon": soon or {}, "hol": list(hol), "rows": rows},
+                                                separators=(",", ":")).replace('],"', '],\n"'), encoding="utf-8", newline="\n")
+    return len(rows)
+
+
 def _sales(p):
     """Sales and their change; a zero is a blank, and there is no "from a loss" in sales."""
     if not p or p[0] <= 0:
@@ -275,7 +356,7 @@ def load() -> dict:
 
 def due(rec: dict | None, today: date) -> bool:
     """Weekly at least; daily once a new quarter's filing could be out (newest quarter over 100 days old)."""
-    if not rec or "y" not in rec:
+    if not rec or "y" not in rec or "roe" not in rec:
         return True
     age = (datetime.now(timezone.utc) - datetime.fromisoformat(rec["at"])).total_seconds() / 86400
     q = rec.get("q")
@@ -299,7 +380,10 @@ def update(syms, limit: int = 60, seconds: float = 60, force: bool = False, log=
             rows, yrs, cur = parse(doc), years(doc), None
             if not rows or rows[0][1] is None or rows[0][3] is None or (today - date.fromisoformat(rows[0][0])).days > 130:
                 rows, cur = yahoo_fill(s, rows)
-            rec = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "cik": ciks, "q": rows, "y": yrs}
+            mg, re_ = margin(doc, rows[0][0] if rows else None), roe(doc)
+            if mg is None and re_ is None and rows:
+                mg, re_ = yahoo_quality(s)
+            rec = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "cik": ciks, "q": rows, "y": yrs, "m": mg, "roe": re_}
             return s, {**rec, "cur": cur} if cur else rec
         except Exception as e:  # noqa: BLE001
             fails.append(f"{s} ({str(e)[:60]})")

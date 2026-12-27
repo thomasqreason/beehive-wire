@@ -19,7 +19,8 @@ function bwEarly(){
       var b=document.createElement('span');b.className='eebadge';
       b.textContent=(r[3]?'▲ ':'')+'early: '+(SHORT[r[0]]||r[0]);
       b.title=r[0]+' at '+f2(r[1])+' ('+(r[2]>=0?'+':'')+Number(r[2]).toFixed(1)+'% from here)'+(r[3]?', triggered today':'');
-      a.parentNode.insertBefore(b,a.nextSibling);}
+      var at=a.nextSibling;if(at&&at.className==='erb')at=at.nextSibling;   // the earnings E sits against the ticker
+      a.parentNode.insertBefore(b,at);}
     busy=false;
   }
   fetch(BASE+'early.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null;}).then(function(j){

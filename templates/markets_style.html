@@ -103,6 +103,20 @@
   .list>b{display:block;font:900 13px/1 "Arial Black",Impact,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:8px 0 2px}
   .list .blurb{display:block;font-size:12px;color:var(--mut);margin-bottom:6px}
   .list .none{font-size:13px;color:var(--mut)}
+  .erb{display:inline-block;margin:0 0 0 5px;padding:0 4px;border:0;border-radius:2px;background:var(--neg);color:#fff;font:900 10px/14px Arial,Helvetica,sans-serif;vertical-align:1px;cursor:pointer;position:relative}
+  button.erb::after{content:"";position:absolute;inset:-9px -6px}
+  [data-theme="dark"] .erb{color:#12161b}
+  .ertip{position:fixed;z-index:9999;max-width:270px;padding:9px 11px;background:var(--ink);color:var(--bg);font:13px/1.4 Arial,Helvetica,sans-serif;border-radius:3px}
+  th.srt{cursor:pointer;user-select:none}
+  th.srt:hover,th.srt:focus-visible{color:var(--ink)}
+  th.srt[aria-sort]{color:var(--ink)}
+  th.srt[aria-sort="ascending"]::after{content:" \25B2";font-size:8px}
+  th.srt[aria-sort="descending"]::after{content:" \25BC";font-size:8px}
+  td.gx.big{font-weight:900}
+  .mini th{padding:3px 6px 3px 0;text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);white-space:nowrap;background:var(--bg)}
+  .mini.gxt td.gx,.mini.gxt th.gx{text-align:right;padding-left:8px}
+  .mini.gxt td.st{min-width:150px}
+  .lists>.list{min-width:0}
   table.mini{width:100%;border-collapse:collapse;font-size:13px}
   .mini td{padding:3px 6px 3px 0;border-bottom:1px solid var(--soft);white-space:nowrap}
   .mini td.sym{font-weight:900}
@@ -142,7 +156,9 @@
   .qbox .pk{background:var(--pivot);color:var(--bg)}
   @media (max-width:600px){.qbox .pk span{display:none}.qbox label{display:none}}
   .pickspane{position:fixed;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:61;width:min(560px,calc(100vw - 16px));box-sizing:border-box;max-height:70vh;overflow:auto;padding:12px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:14px}
+  @media (max-width:600px){.gxt td.sym .eebadge{display:block;width:max-content;margin:2px 0 0;font-size:9px;letter-spacing:0}}   /* under the ticker, so the pinned column stays narrow */
   @media (max-width:600px){.mini{display:block;overflow-x:auto}.mini td.st,.mini td.st *{white-space:normal}.pickspane{left:8px;right:8px;width:auto}}
+  @media (max-width:600px){table.mini.gxt{display:table;overflow:visible}}
   .pickspane[hidden]{display:none}
   .pickspane .ph{display:flex;justify-content:space-between;align-items:center}
   .pickspane .px{border:0;background:none;color:var(--ink);font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
@@ -256,6 +272,8 @@
     .board th:nth-child(n+7),.board td:nth-child(n+7){display:none}
     /* Volume Surges keeps Buy point and vs buy pt on a phone; the table scrolls sideways inside .tblwrap */
     .board.mv th:nth-child(n+7),.board.mv td:nth-child(n+7){display:table-cell}
+    .board.gxt th:nth-child(n+7),.board.gxt td:nth-child(n+7){display:table-cell}   /* every list scrolls sideways now */
+    .board.gxt{width:auto;min-width:100%}
     .board.mv{width:auto;min-width:100%}
     .board.mv th,.board.mv td{white-space:nowrap}
     .board.mv td.st{white-space:normal;min-width:120px}
