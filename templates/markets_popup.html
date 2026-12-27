@@ -149,9 +149,12 @@
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function show(sym){
     if(window.BW_LIVE_ON&&RELAY)return fresh(sym);   // tables are live, so the chart is too: same price, same status
-    scrim.classList.add('on');body.className='wait';body.textContent='Loading '+sym+'…';
-    fetch(MBASE+'series/'+encodeURIComponent(sym)+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(render)
-      .catch(function(e){if(RELAY){fresh(sym);}else{body.className='wait';body.textContent='No chart saved for '+sym+' yet; the next scan that covers it will draw one.';}});
+    scrim.classList.add('on');body.className='wait';body.textContent='Loading '+sym+'…';WANT=sym;
+    var hist=RELAY?within(getHist(sym),4000):Promise.resolve(null);
+    fetch(MBASE+'series/'+encodeURIComponent(sym)+'.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){return hist.then(function(j){return newer(j,d)?within(Promise.all([dist(),spx()]),4000).then(function(x){return refreshed(d,j,x||[[],null]);}):d;});})
+      .then(function(d){if(WANT===sym)render(d);})
+      .catch(function(e){if(WANT!==sym)return;if(RELAY){fresh(sym);}else{body.className='wait';body.textContent='No chart saved for '+sym+' yet; the next scan that covers it will draw one.';}});
   }
   // The quote box: any ticker, analysed on the spot with the desk's own rules (markets_analyze.js) from two years
   // of daily bars the relay fetches. RS rank is against the universe the last pass ranked (rs_dist.json).
@@ -205,6 +208,31 @@
       if(body.getAttribute('data-sym')===sym&&REDRAW)REDRAW();
     });
   }
+  // A saved chart is only as new as the last pass that covered the name, and a name off the desk's main list can go
+  // days between passes (HPQ, Dec 26, 2026: saved Dec 22 at 7:54 a.m., so the 23rd and 24th were missing and the
+  // 22nd was half an hour of trading). When the relay's daily bars run later than the saved ones, or the saved last
+  // bar was cut off mid-session, the chart, base and status are worked out again from the relay's bars. Earnings
+  // date and the fundamentals half of the desk score come from the saved file. No relay: the saved chart stands.
+  var WANT=null;
+  function within(p,ms){return Promise.race([p,new Promise(function(ok){setTimeout(function(){ok(null);},ms);})]);}
+  function getHist(sym){return fetch(RELAY+(RELAY.indexOf('?')<0?'?':'&')+'hist='+encodeURIComponent(sym)).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  function newer(j,d){var s=d&&d.series;if(!j||!j.d||!j.d.length||!s||!s.d||!s.d.length)return false;
+    var a=j.d.length-1,b=s.d.length-1;return j.d[a]>s.d[b]||(j.d[a]===s.d[b]&&j.v[a]>s.v[b]*1.05);}
+  function refreshed(old,j,x){
+    var d=null;try{d=build(old.sym,j,x[0],x[1]);}catch(e){}if(!d)return old;
+    d.name=old.name||d.name;d.industry=old.industry||d.industry;d.next_earnings=old.next_earnings;if(d.rs_rank==null)d.rs_rank=old.rs_rank;
+    var o=old.desk_score,n=d.desk_score;
+    if(o&&n){var m={};for(var k in o)m[k]=o[k];m.rs_pts=n.rs_pts;m.tech_pts=n.tech_pts;m.tech_parts=n.tech_parts;
+      m.score=+(m.rs_pts+m.tech_pts+(+m.eps_pts||0)+(+m.rev_pts||0)).toFixed(1);d.desk_score=m;}
+    else if(o)d.desk_score=o;
+    return d;
+  }
+  function build(sym,j,scores,sp){
+    var d=window.BWA&&BWA.analyze(sym,j,{buyZonePct:{{ desk.buy_zone_pct or 5 }},chartBars:{{ desk.chart_bars or 130 }}});if(!d)return null;
+    d.name=j.name;d.industry=j.industry||j.sector;d.rs_rank=BWA.rsRank(d.rs_score,scores);d.__hist=j;
+    try{enrichFresh(d,j,sp);}catch(e){}
+    return d;
+  }
   function enrichFresh(d,j,sp){
     var rsBy=null;
     if(sp&&sp.c){var sm={};for(var i=0;i<sp.d.length;i++)sm[sp.d[i]]=sp.c[i];rsBy={};for(var i=0;i<j.d.length;i++){if(sm[j.d[i]])rsBy[j.d[i]]=j.c[i]/sm[j.d[i]];}
@@ -223,14 +251,13 @@
     return d;
   }
   function fresh(sym){
-    scrim.classList.add('on');body.className='wait';body.textContent='Charting '+sym+'…';
-    Promise.all([fetch(RELAY+(RELAY.indexOf('?')<0?'?':'&')+'hist='+encodeURIComponent(sym)).then(function(r){return r.ok?r.json():null;}),dist(),spx()]).then(function(x){
+    scrim.classList.add('on');body.className='wait';body.textContent='Charting '+sym+'…';WANT=sym;
+    Promise.all([getHist(sym),dist(),spx()]).then(function(x){
+      if(WANT!==sym)return;
       var j=x[0];if(!j||!j.c||!j.c.length)throw new Error('none');
-      var d=window.BWA&&BWA.analyze(sym,j,{buyZonePct:{{ desk.buy_zone_pct or 5 }},chartBars:{{ desk.chart_bars or 130 }}});if(!d)throw new Error('short');
-      d.name=j.name;d.industry=j.industry||j.sector;d.rs_rank=BWA.rsRank(d.rs_score,x[1]);d.__hist=j;
-      try{enrichFresh(d,j,x[2]);}catch(e){}
+      var d=build(sym,j,x[1],x[2]);if(!d)throw new Error('short');
       render(d);
-    }).catch(function(){body.className='wait';body.textContent='Couldn\'t find '+sym+'. Check the ticker (class shares use a dash, like BRK-B).';});
+    }).catch(function(){if(WANT!==sym)return;body.className='wait';body.textContent='Couldn\'t find '+sym+'. Check the ticker (class shares use a dash, like BRK-B).';});
   }
   function render(d){
       var b=d.base||{},h='<div class="kick"><span class="st">'+esc(STATUS[d.status]||d.status||'')+'</span>'+esc(d.industry||'')+'</div>';
