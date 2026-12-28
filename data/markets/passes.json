@@ -12343,5 +12343,52 @@
 "day": 61,
 "pass": 7,
 "no": "61.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-28",
+"at": "2026-12-28T22:50:37+00:00",
+"href": "movers/2026-12-28-1550.html",
+"syms": [
+"DRTS",
+"MP",
+"AB",
+"PDO",
+"BPRE",
+"MLYS",
+"BOOT"
+],
+"heads": [
+"DRTS +5.0% on 2.3x volume, big move on the day"
+],
+"extra": "1 qualifiers",
+"live": false,
+"day": 61,
+"pass": 8,
+"no": "61.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-28",
+"at": "2026-12-28T23:02:39+00:00",
+"href": "2026-12-28.html",
+"syms": [
+"MA",
+"CEG",
+"BRVE",
+"CRWD"
+],
+"heads": [
+"Mastercard Slips But Holds Near Its High As Visa Sets A Record",
+"Constellation Energy Dips 2% As Its Down Year Nears An End",
+"Braveheart Bio Slips 2.7% But Holds Its Gains In 100th Session",
+"CrowdStrike Holds Steady As CEO Questions Anthropic Over PC Inspection Tool",
+"Company of the Day: Shopify Slips 2.7% As Cathie Wood Sells $11.8 Million Of Stock"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 61,
+"pass": 9,
+"no": "61.9"
 }
 ]
