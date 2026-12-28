@@ -12302,5 +12302,46 @@
 "day": 61,
 "pass": 5,
 "no": "61.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-28",
+"at": "2026-12-28T20:22:03+00:00",
+"href": "movers/2026-12-28-1322.html",
+"syms": [
+"DRTS",
+"MP",
+"AB",
+"PDO"
+],
+"heads": [
+"DRTS +5.4% on 2.3x volume, big move on the day"
+],
+"extra": "1 qualifiers",
+"live": true,
+"day": 61,
+"pass": 6,
+"no": "61.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-28",
+"at": "2026-12-28T20:30:31+00:00",
+"href": "2026-12-28.html#pass-midday",
+"syms": [
+"LYNX",
+"GE",
+"LHX"
+],
+"heads": [
+"Lyntris Edges Higher, Sits 7.8% Under Its High After Drone Order",
+"GE Aerospace Edges Lower As Veteran Bank Issues Rare Sell Rating",
+"L3Harris Gives Back 0.5% Days After $6 Billion Army Contract Extension"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 61,
+"pass": 7,
+"no": "61.7"
 }
 ]
