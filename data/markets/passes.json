@@ -12154,5 +12154,67 @@
 "day": 60,
 "pass": 1,
 "no": "60.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-28",
+"at": "2026-12-28T13:56:48+00:00",
+"href": "2026-12-28.html#premarket",
+"syms": [
+"MP",
+"DAR",
+"TALO",
+"SSL",
+"BILI",
+"SHAZ",
+"IREN",
+"SMCI",
+"SKHY",
+"SNDK",
+"ASST",
+"AXTI",
+"MU",
+"AEHR"
+],
+"heads": [
+"MP +4.5% premarket, no base",
+"DAR +2.8% premarket, in base",
+"TALO +2.5% premarket, no base",
+"SSL +2.0% premarket, no base",
+"BILI -6.0% premarket, no base",
+"SHAZ -5.3% premarket, no base",
+"IREN -5.1% premarket, no base",
+"SMCI -5.1% premarket, no base",
+"SKHY -5.0% premarket, in base",
+"SNDK -5.0% premarket, no base",
+"ASST -4.9% premarket, no base",
+"AXTI -4.7% premarket, no base"
+],
+"extra": "14 movers",
+"live": false,
+"day": 61,
+"pass": 1,
+"no": "61.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-28",
+"at": "2026-12-28T14:00:33+00:00",
+"href": "2026-12-28.html#pass-premarket",
+"syms": [
+"GEMI",
+"SMCI",
+"MU"
+],
+"heads": [
+"Gemini Gives Back 6% Premarket After Its 9.8% Christmas Eve Jump",
+"Super Micro Drops 5% Premarket, Seeks 750 Million More Shares",
+"Micron Falls 4.9% Premarket, Trimming A 166.4% Gain For 2026"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 61,
+"pass": 2,
+"no": "61.2"
 }
 ]
