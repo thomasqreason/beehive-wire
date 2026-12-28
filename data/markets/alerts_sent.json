@@ -188,5 +188,10 @@
 "bo:TKO:2026-12-24": "2026-12-24",
 "ee:LYCA:2026-12-24:10-day line reclaim": "2026-12-24",
 "ee:BX:2026-12-24:21-day line reclaim": "2026-12-24",
-"bo:TMO:2026-12-24": "2026-12-24"
+"bo:TMO:2026-12-24": "2026-12-24",
+"ee:BRK-B:2026-12-28:downtrend line break": "2026-12-28",
+"ee:COST:2026-12-28:21-day line reclaim": "2026-12-28",
+"ee:HD:2026-12-28:10-day line reclaim": "2026-12-28",
+"ee:NVO:2026-12-28:21-day line reclaim": "2026-12-28",
+"ee:GILD:2026-12-28:21-day line reclaim": "2026-12-28"
 }
