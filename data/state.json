@@ -2,20 +2,58 @@
  "rationed": {
   "mormon_wives": "2026-12-24T23:13:46+00:00"
  },
- "updated": "2026-12-28T11:11:03+00:00",
+ "updated": "2026-12-28T20:57:32+00:00",
  "top": {
-  "id": "21ad88f6e0",
-  "url": "https://www.dailymail.com/news/article-16397113/US-attacks-Cuba-live-updates-Trump-precision-strike.html?ns_mchannel=rss&ns_campaign=1490",
-  "title": "War in the Caribbean: Trump won't rule out regime change in Cuba after US stealth fighters bomb drone warehouse - live updates",
-  "source": "Daily Mail",
-  "published": "2026-12-28T10:46:47+00:00",
-  "image": "https://i.dailymail.com/1s/2026/12/28/08/113304199-0-image-a-49_1798446159545.jpg",
-  "first_seen": "2026-12-28T11:11:03+00:00",
-  "topic": "weird",
-  "headline": "TRUMP WEIGHS CUBA REGIME CHANGE...",
-  "urgent": false
+  "id": "a016afa8f4",
+  "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFAzOGQtelF1elZCU3FxU2NoQUpDbGMweEszcGlpNmM4VTFtSGE0bkFZOU12M1dUcjQxbFVvS2VkcXpEb3p3SmdCWHhaRFY4ZGlJR1dsTk5YSENTd3dKZWNtZjB3VTFVQ1pVY3dMWVEtV3JfelhOb2YyTWxjRENnWlU?oc=5",
+  "title": "US strikes Cuba in a major escalation leading to a diplomatic rupture",
+  "source": "AP News",
+  "published": "2026-12-28T20:49:00+00:00",
+  "topic": "investing",
+  "headline": "US STRIKES CUBA...",
+  "urgent": true
  },
  "flash": [
+  {
+   "id": "9d2a430766",
+   "url": "https://www.dailymail.com/news/article-16397543/donald-trump-press-conference-cuba.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Trump threatens Cuba with 'crippling and devastating' attack 'the likes of which they've never contemplated' as Americans in Havana are warned to shelter in place",
+   "source": "Daily Mail US",
+   "published": "2026-12-28T20:39:06+00:00",
+   "topic": "american_life",
+   "headline": "TRUMP THREATENS 'MORE SEVERE' ATTACK IF CUBA HITS BACK..."
+  },
+  {
+   "id": "2dcb146743",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOazZpU2VqQ2FzRnczVjFkZUpyaXdRamRCZzlLTVNaUy1ieFVNVklGSU5SWXVoMklkTmhQUERuVHRkSmxHbjhGdFN4dXdWem5JbzVrTVpSYWd4TzBpM2hkVmt4a2NFQWhjdS1PcXFVWEZyU190UjRnQURjRmw2T29IYVhFOU8yc2Y3OEkwT2h2T1J1Zw?oc=5",
+   "title": "Trump calls Macron 'soon to be the former President of France' after Cuba criticism",
+   "source": "RBC-Ukraine",
+   "published": "2026-12-28T20:50:00+00:00",
+   "topic": "world",
+   "headline": "TRUMP TO MACRON: YOU'RE 'SOON TO BE FORMER PRESIDENT'..."
+  },
+  {
+   "id": "138e3f2817",
+   "url": "https://www.dailymail.com/news/article-16398153/Ro-Khanna-demands-Trumps-impeachment-Cuba.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Kamala Harris breaks silence on Trump's Cuba blitz as another top 2028 Democratic hopeful demands President's impeachment on day one",
+   "source": "Daily Mail US",
+   "published": "2026-12-28T20:52:46+00:00",
+   "topic": "american_life",
+   "headline": "KHANNA DEMANDS IMPEACHMENT OVER CUBA STRIKE..."
+  }
+ ],
+ "items": [
+  {
+   "id": "21ad88f6e0",
+   "url": "https://www.dailymail.com/news/article-16397113/US-attacks-Cuba-live-updates-Trump-precision-strike.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "War in the Caribbean: Trump won't rule out regime change in Cuba after US stealth fighters bomb drone warehouse - live updates",
+   "source": "Daily Mail",
+   "published": "2026-12-28T10:46:47+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/28/08/113304199-0-image-a-49_1798446159545.jpg",
+   "first_seen": "2026-12-28T11:11:03+00:00",
+   "topic": "weird",
+   "headline": "TRUMP WEIGHS CUBA REGIME CHANGE..."
+  },
   {
    "id": "3ecef24191",
    "url": "https://nypost.com/2026/12/28/us-news/cubas-government-put-out-a-statement-condemning-the-attack-as-an-act-that-violates-international-law-and-the-islands-sovereignty/",
@@ -48,9 +86,7 @@
    "first_seen": "2026-12-28T11:11:03+00:00",
    "topic": "economy",
    "headline": "SAUDIS: 'WE WARNED' WASHINGTON BEFORE GULF HIT..."
-  }
- ],
- "items": [
+  },
   {
    "id": "1b4553dd89",
    "url": "https://www.zerohedge.com/geopolitical/us-military-buildup-accelerates-ngos-prep-nationwide-protests-over-cuba-spotlighting",
@@ -4362,5 +4398,8 @@
   "16889f5f0d": "2026-12-28T11:11:03+00:00",
   "96b4151571": "2026-12-28T11:11:03+00:00"
  },
- "notes": "Re-led on Cuba's regime-change turn; stacked the Hezbollah-commander and Anthropic device-check clusters; swapped the vague deportations item for the specific Ethiopian-migrant case to keep the ICE cap at 2. Immigration_enforcement and h1b_workforce benched per rotation -- skipped a large pile of H-"
+ "notes": "EXTRA: A US military strike on another country: F-35s hit sites in Havana, confirmed by AP, CBS and the Pentagon-beat wires, not a single-sourced or contested report.",
+ "extra": true,
+ "extra_seq": 2,
+ "last_extra_at": "2026-12-28T20:57:32+00:00"
 }
