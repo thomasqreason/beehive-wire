@@ -12249,5 +12249,58 @@
 "day": 61,
 "pass": 3,
 "no": "61.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-28",
+"at": "2026-12-28T15:51:47+00:00",
+"href": "movers/2026-12-28-0851.html",
+"syms": [
+"DRTS",
+"CHA",
+"CHWY",
+"ANF",
+"NZF",
+"AB",
+"BOOT",
+"BPRE",
+"MLYS",
+"PDO",
+"RDY",
+"ASML",
+"TPR"
+],
+"heads": [
+"DRTS +7.3% on 6.4x volume, big move on the day",
+"CHA +2.9% on 3.0x volume, nearing buy point",
+"CHWY +1.4% on 2.3x volume, nearing buy point",
+"ANF +5.7% on 1.9x volume, new 52-week high"
+],
+"extra": "4 qualifiers",
+"live": true,
+"day": 61,
+"pass": 4,
+"no": "61.4"
+},
+{
+"kind": "open",
+"date": "2026-12-28",
+"at": "2026-12-28T15:58:18+00:00",
+"href": "2026-12-28.html#pass-open",
+"syms": [
+"RBRK",
+"ABBV",
+"SBUX"
+],
+"heads": [
+"Rubrik Gives Back 1.7% After Wedbush Names It A 2027 Top Pick",
+"AbbVie Edges Up As Weight-Loss Race Lands It On 2027 Watchlists",
+"Starbucks Climbs 1.4% As Cramer Backs Its Turnaround Despite Slipping Sales"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 61,
+"pass": 5,
+"no": "61.5"
 }
 ]
