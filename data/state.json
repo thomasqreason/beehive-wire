@@ -2,20 +2,58 @@
  "rationed": {
   "mormon_wives": "2026-12-24T23:13:46+00:00"
  },
- "updated": "2026-12-27T23:03:17+00:00",
+ "updated": "2026-12-28T10:01:21+00:00",
  "top": {
-  "id": "69aa96df36",
-  "url": "https://www.dailymail.com/news/article-16396467/don-jr-dad-iran-war-military-report-badly-planned-weapons-fight-chinese.html?ns_mchannel=rss&ns_campaign=1490",
-  "title": "Shock as Don Jr slates his dad's disastrous Iran war, with new military report revealing bombing was so badly planned that US no longer has enough weapons to see off China",
-  "source": "Daily Mail",
-  "published": "2026-12-27T21:59:10+00:00",
-  "image": "https://i.dailymail.com/1s/2026/12/27/21/113299563-0-image-a-128_1798406939405.jpg",
-  "first_seen": "2026-12-27T23:03:17+00:00",
-  "topic": "weird",
-  "headline": "DON JR SLAMS DAD'S IRAN WAR...",
-  "urgent": false
+  "id": "0c54916caa",
+  "url": "https://www.dailymail.com/news/article-16397107/Trump-stike-Cuba-drone-building.html?ns_mchannel=rss&ns_campaign=1490",
+  "title": "Trump announces US military strike against Cuba's drone-building operation and threatens 'much more powerful and severe attack'",
+  "source": "Daily Mail US",
+  "published": "2026-12-28T09:28:35+00:00",
+  "topic": "american_life",
+  "headline": "TRUMP STRIKES CUBA...",
+  "urgent": true
  },
  "flash": [
+  {
+   "id": "a41bcaef19",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZWpnUVB0d1lzdnVOdWdIXzYtekxmV2puTGs0emN4enZIQ3VmRnpvX3cwMFRocXlYcnRhQ1AwTlVCN1lBR0poUUNSX3kwdWh0ekx0azVzZ0I2SDQzUVV4MVpOUWUtQTJaODBUQVh6ejB3RTViZ0M1eE9lT2d2MjdIUE4xMW5yQ2VvSU5Ia1J1MFF5Z19MM1ptS1IyamdaR2RDQzNaMWx4ZmZzZVVnaWg5bEh6Q0REZzF0cUxmeTlYazJHVlk?oc=5",
+   "title": "Kremlin calls US strike on Cuba an 'unprovoked act of aggression' that may hurt US-Russia ties",
+   "source": "Reuters",
+   "published": "2026-12-28T09:41:33+00:00",
+   "topic": "ukraine_russia",
+   "headline": "KREMLIN: 'UNPROVOKED ACT OF AGGRESSION'..."
+  },
+  {
+   "id": "ea4329ed44",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWmc2SWhiUEF6NmN1OEdBUERWeFByTVdaOTVVcjc5UmpucVdiV2VKRGUzVDlUX19HdlM3Qm41aXBRYnNKNEpXRGEzNEIzaUxVOXVGcUQ1MjF0eDB3Y0tCT2EwcXhTNXAwQTEzN3RWc290ZEpVSHJDX1JnT0RRcFRUS3lfVU1xelF6QzIwUzlDbVRkYlpNUFhIaVU4NXRBMlh4cFI5cld4dGhCc1VZdzlFZjVsVjJoOTZuNXFrQjlkazBiUDNEVnc?oc=5",
+   "title": "Cuban Ministry of Communications calls US military strike a violation of international law",
+   "source": "5 EYEWITNESS NEWS",
+   "published": "2026-12-28T09:05:32+00:00",
+   "topic": "military",
+   "headline": "CUBA CALLS STRIKE A VIOLATION OF LAW..."
+  },
+  {
+   "id": "d5823e7b4c",
+   "url": "https://www.dailymail.com/news/article-16397155/What-does-strike-Cuba-mean-Caribbean-US-holidays-Brits-warned-against-essential-travel.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "What does strike on Cuba mean for Caribbean and US holidays? Brits warned against all but essential travel to the island nation as American airlines are banned from airspace",
+   "source": "Daily Mail",
+   "published": "2026-12-28T09:43:31+00:00",
+   "topic": "weird",
+   "headline": "BRITS WARNED OFF ALL BUT ESSENTIAL CUBA TRAVEL..."
+  }
+ ],
+ "items": [
+  {
+   "id": "69aa96df36",
+   "url": "https://www.dailymail.com/news/article-16396467/don-jr-dad-iran-war-military-report-badly-planned-weapons-fight-chinese.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "Shock as Don Jr slates his dad's disastrous Iran war, with new military report revealing bombing was so badly planned that US no longer has enough weapons to see off China",
+   "source": "Daily Mail",
+   "published": "2026-12-27T21:59:10+00:00",
+   "image": "https://i.dailymail.com/1s/2026/12/27/21/113299563-0-image-a-128_1798406939405.jpg",
+   "first_seen": "2026-12-27T23:03:17+00:00",
+   "topic": "weird",
+   "headline": "DON JR SLAMS DAD'S IRAN WAR..."
+  },
   {
    "id": "8736db0ed7",
    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNV9qM0NvRnkxNllQaGs0OUpOek9mM1g4bmY0U2ZHMkRDYXIxNzlid2JsUFJpYmJ1XzBOd3ZNNmE4cXgwclVMUWE5Y253TWFjY2d2U0V5VGc3VFh3Nm9aOGc3TFhtT3lKWWhVV1dmdHQtaGFpSUZybVZQWENsckFjdjJSZXlfYjdMMEdNVGxxWmtyWXAwVllLSHRmZkRaeFA0V3pXb25URGlROUU?oc=5",
@@ -48,9 +86,7 @@
    "first_seen": "2026-12-27T23:03:17+00:00",
    "topic": "politics_culture_world",
    "headline": "TRUMP WON'T SIGN BILL LIMITING CHIP SALES TO CHINA..."
-  }
- ],
- "items": [
+  },
   {
    "id": "6d2425c4e0",
    "url": "https://www.zerohedge.com/geopolitical/desperation-vance-bessent-send-secret-letter-iran-order-negotiate-offramp",
@@ -4478,5 +4514,8 @@
   "2af3ac14a0": "2026-12-27T23:03:17+00:00",
   "b511715f5b": "2026-12-27T23:03:17+00:00"
  },
- "notes": "Top repicked to Don Jr's break with his father over the Iran war, paired with the Vance/Bessent offramp letter; war links held at the 4-link ceiling (1 in top four). Immigration spotlight ran the Somalia remittance/welfare-fraud story as a 2-link stack; h1b_workforce and election_integrity stayed be"
+ "notes": "EXTRA: A US military strike on another country, confirmed by Trump himself and corroborated by over a dozen independent wire sources.",
+ "extra": true,
+ "extra_seq": 1,
+ "last_extra_at": "2026-12-28T10:01:21+00:00"
 }
