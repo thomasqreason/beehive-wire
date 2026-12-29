@@ -2000,9 +2000,9 @@ def movers(cfg: dict) -> dict:
     save_series(mv_facts)
     try:
         from desk_extras import webster_screen
-        # strongest names first: the Industry button's top tens need those, and the wide scan left ~1,000 names unlabelled
+        # strongest names first; the bulk of the labels come from the nightly `markets.py names` job
         by_rs = sorted(prices, key=lambda s: -(rs_all.get(s) if rs_all.get(s) is not None else -9e9))
-        webster_screen(prices, rs_rank_of, identities(by_rs, max_fetch=300, seconds=150), cfg, now, live, frac)
+        webster_screen(prices, rs_rank_of, identities(by_rs), cfg, now, live, frac)
     except Exception as e:  # noqa: BLE001
         log(f"webster screen skipped ({e})")
     # phone alerts: watch-list names clearing a buy point right now (volume shown, not required), and the holdings' sell rules
@@ -2100,16 +2100,17 @@ def identities(syms: list[str], max_fetch: int = 40, seconds: float | None = Non
         missing.append(sym)
     if missing:
         import yfinance as yf
-        fetched, t0 = 0, time.time()
+        fetched, misses, t0 = 0, 0, time.time()
         for sym in missing[:max_fetch]:
-            if seconds and time.time() - t0 > seconds:
+            if misses >= 12 or (seconds and time.time() - t0 > seconds):   # Yahoo is refusing this process: stop asking
                 break
+            misses += 1
             try:
                 info = yf.Ticker(sym).info or {}
                 nm = info.get("longName") or info.get("shortName")
                 if nm:
                     names[sym] = out[sym] = {"name": nm, "industry": info.get("industry"), "sector": info.get("sector")}
-                    fetched += 1
+                    fetched, misses = fetched + 1, 0
             except Exception as e:  # noqa: BLE001
                 log(f"{sym}: name lookup failed ({e})")
             time.sleep(0.15)
@@ -2831,6 +2832,7 @@ def main() -> int:
     sub.add_parser("premarket")
     sub.add_parser("lists")
     sub.add_parser("due")
+    sub.add_parser("names")
     a = ap.parse_args()
     cfg = load_cfg()
 
@@ -2842,6 +2844,11 @@ def main() -> int:
                 fh.write("desk=" + (kind or "none") + chr(10))
         return 0
 
+    if a.cmd == "names":     # industry labels for every screened stock, strongest first (.github/workflows/names.yml)
+        scr = json.loads((DATA / "screen.json").read_text(encoding="utf-8"))
+        rs = scr["cols"].index("rs")
+        identities([x[0] for x in sorted(scr["rows"], key=lambda x: -(x[rs] or 0))], max_fetch=2000, seconds=1500)
+        return 0
     if a.cmd == "movers":
         save_movers(movers(cfg))
         render_site()

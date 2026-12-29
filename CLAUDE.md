@@ -59,6 +59,7 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
 
 - The chart pop-up's Industry button reads `site/markets/industry.json`, built at render by `markets.py industry_book()` from
   screen.json plus the name caches (Yahoo's industry labels). Groups of 3+ are ranked by median RS.
+  Labels are fetched nightly by names.yml (`markets.py names`): Yahoo refuses them right after a pass's price download.
 - The A-E accumulation/distribution grade is the desk's own formula, not IBD's: `acc_dist()` in markets.py and its port
   `BWA.accDist` in templates/markets_analyze.js. Change both, then run `python tests/test_industry.py`. It is shown on the
   chart and in the Industry table only; it feeds no screen, score or buy point.
