@@ -12497,5 +12497,71 @@
 "day": 62,
 "pass": 3,
 "no": "62.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-29",
+"at": "2026-12-29T15:51:36+00:00",
+"href": "movers/2026-12-29-0851.html",
+"syms": [
+"IONQ",
+"HLIT",
+"YOU",
+"RGTI",
+"MANU",
+"BWLP",
+"UTI",
+"BEP",
+"QNT",
+"CMBT",
+"KODK",
+"LPG",
+"ECO",
+"MP",
+"BPRE",
+"IREN",
+"AMSC",
+"ASTS",
+"MSDL",
+"LI"
+],
+"heads": [
+"IONQ +12.0% on 6.3x volume, big move on the day",
+"HLIT +3.7% on 4.9x volume, no base",
+"YOU +4.3% on 3.9x volume, big move on the day",
+"RGTI +6.3% on 3.5x volume, big move on the day",
+"MANU +1.7% on 3.5x volume, still in buy range after breakout",
+"BWLP +1.7% on 2.6x volume, in base",
+"UTI +5.9% on 2.6x volume, big move on the day",
+"BEP +5.5% on 2.6x volume, nearing buy point",
+"QNT +3.0% on 2.6x volume, no base",
+"CMBT +3.4% on 2.3x volume, breakout past buy point"
+],
+"extra": "13 qualifiers",
+"live": true,
+"day": 62,
+"pass": 4,
+"no": "62.4"
+},
+{
+"kind": "open",
+"date": "2026-12-29",
+"at": "2026-12-29T15:59:25+00:00",
+"href": "2026-12-29.html#pass-open",
+"syms": [
+"SBUX",
+"ABBV",
+"ARM"
+],
+"heads": [
+"Starbucks Holds Flat Near Its High As Focus Turns To Efficiency",
+"AbbVie Holds Near Its High As Drug Deals Draw A Second Look",
+"Arm Slips 1.4% As Chipmakers Face Export Curbs And CPU Talk"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 62,
+"pass": 5,
+"no": "62.5"
 }
 ]
