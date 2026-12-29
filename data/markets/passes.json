@@ -12452,5 +12452,50 @@
 "day": 62,
 "pass": 2,
 "no": "62.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-29",
+"at": "2026-12-29T14:51:33+00:00",
+"href": "movers/2026-12-29-0751.html",
+"syms": [
+"IONQ",
+"HLIT",
+"AVAH",
+"YOU",
+"RGTI",
+"KODK",
+"CMBT",
+"QNT",
+"UTI",
+"ECO",
+"BEP",
+"BWLP",
+"DRTS",
+"FRO",
+"MP",
+"IREN",
+"LI",
+"ASTS",
+"RKLB",
+"APLD"
+],
+"heads": [
+"IONQ +14.5% on 9.3x volume, big move on the day",
+"HLIT +1.5% on 6.9x volume, no base",
+"AVAH +1.5% on 5.5x volume, nearing buy point",
+"YOU +3.3% on 5.2x volume, in base",
+"RGTI +9.6% on 4.7x volume, big move on the day",
+"KODK +3.6% on 3.9x volume, extended",
+"CMBT +2.9% on 3.2x volume, breakout past buy point",
+"QNT +6.4% on 3.0x volume, big move on the day",
+"UTI +3.1% on 3.0x volume, no base",
+"ECO +2.3% on 2.9x volume, breakout past buy point, already extended"
+],
+"extra": "14 qualifiers",
+"live": true,
+"day": 62,
+"pass": 3,
+"no": "62.3"
 }
 ]
