@@ -12390,5 +12390,67 @@
 "day": 61,
 "pass": 9,
 "no": "61.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-29",
+"at": "2026-12-29T13:56:48+00:00",
+"href": "2026-12-29.html#premarket",
+"syms": [
+"IONQ",
+"UTI",
+"AVAH",
+"YOU",
+"RGTI",
+"LI",
+"KODK",
+"QNT",
+"FSLY",
+"OKTA",
+"UNFI",
+"AXTI",
+"AMKR",
+"BTI"
+],
+"heads": [
+"IONQ +7.4% premarket, no base",
+"UTI +5.7% premarket, no base",
+"AVAH +5.5% premarket, in buy range",
+"YOU +4.8% premarket, in base",
+"RGTI +3.9% premarket, no base",
+"LI +3.0% premarket, no base",
+"KODK +2.9% premarket, extended",
+"QNT +2.4% premarket, no base",
+"FSLY +2.1% premarket, no base",
+"OKTA +2.0% premarket, in buy range",
+"UNFI -15.0% premarket, back below buy point",
+"AXTI -2.3% premarket, no base"
+],
+"extra": "14 movers",
+"live": false,
+"day": 62,
+"pass": 1,
+"no": "62.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-29",
+"at": "2026-12-29T13:59:41+00:00",
+"href": "2026-12-29.html#pass-premarket",
+"syms": [
+"GEMI",
+"KMI",
+"V"
+],
+"heads": [
+"Gemini Jumps 11% Premarket After Winklevoss Twins Buy More Shares",
+"Kinder Morgan Slips 2% Premarket, Sits 3% Under Its Yearly High",
+"Visa Holds Near Yearly High As It Targets Telehealth Payments"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 62,
+"pass": 2,
+"no": "62.2"
 }
 ]
