@@ -418,5 +418,19 @@
     return STATUS_LABEL[f.status].toLowerCase();
   }
 
-  root.BWA = { analyze: analyze, earlyEntries: earlyEntries, rsScore: rsScore, rsRank: rsRank, angle: angle };
+  // Accumulation / distribution over 65 sessions, -100..100; `m` = how many bars count. Port of markets.py acc_dist().
+  function accDist(h, l, c, v, m) {
+    var n = 65, i, avg = 0, num = 0, den = 0;
+    if (m == null) m = c.length;
+    if (m < n + 1) return null;
+    for (i = m - n; i < m; i++) avg += Math.abs(c[i] / c[i - 1] - 1);
+    avg = avg / n || 1e-9;
+    for (i = m - n; i < m; i++) {
+      var r = h[i] - l[i], loc = r > 0 ? (2 * c[i] - h[i] - l[i]) / r : 0;
+      num += v[i] * (Math.max(-1, Math.min(1, (c[i] / c[i - 1] - 1) / avg)) + loc) / 2; den += v[i];
+    }
+    return den > 0 ? Math.round(1000 * num / den) / 10 : null;
+  }
+
+  root.BWA = { analyze: analyze, earlyEntries: earlyEntries, rsScore: rsScore, rsRank: rsRank, angle: angle, accDist: accDist };
 })(typeof window !== "undefined" ? window : globalThis);

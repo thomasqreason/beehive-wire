@@ -1292,6 +1292,11 @@ def render_site(site_cfg: dict | None = None) -> int:
         if (DATA / name).is_file():
             import shutil
             shutil.copy2(DATA / name, SITE / name)
+    try:   # the chart pop-up's Industry button
+        book = industry_book(json.loads((DATA / "screen.json").read_text(encoding="utf-8")), known_identities())
+        (SITE / "industry.json").write_text(json.dumps(book, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        log(f"industry groups skipped ({e})")
     try:   # the growth columns on every list (templates/markets_growth.js)
         import quarters
         s = json.loads((DATA / "screen.json").read_text(encoding="utf-8"))
@@ -1995,7 +2000,9 @@ def movers(cfg: dict) -> dict:
     save_series(mv_facts)
     try:
         from desk_extras import webster_screen
-        webster_screen(prices, rs_rank_of, identities(list(prices)), cfg, now, live, frac)
+        # strongest names first: the Industry button's top tens need those, and the wide scan left ~1,000 names unlabelled
+        by_rs = sorted(prices, key=lambda s: -(rs_all.get(s) if rs_all.get(s) is not None else -9e9))
+        webster_screen(prices, rs_rank_of, identities(by_rs, max_fetch=300, seconds=150), cfg, now, live, frac)
     except Exception as e:  # noqa: BLE001
         log(f"webster screen skipped ({e})")
     # phone alerts: watch-list names clearing a buy point right now (volume shown, not required), and the holdings' sell rules
@@ -2060,7 +2067,7 @@ def movers(cfg: dict) -> dict:
 NAMES_FILE = DATA / "names.json"
 
 
-def identities(syms: list[str], max_fetch: int = 40) -> dict:
+def identities(syms: list[str], max_fetch: int = 40, seconds: float | None = None) -> dict:
     """{sym: {"name", "industry"}} for the chart headers. Reads the fundamentals cache first (any age — a company's
     name and industry do not go stale), then a small names cache, and fetches at most `max_fetch` unknown names
     per run so a pass never stalls on Yahoo; the rest fill in over the next passes."""
@@ -2093,8 +2100,10 @@ def identities(syms: list[str], max_fetch: int = 40) -> dict:
         missing.append(sym)
     if missing:
         import yfinance as yf
-        fetched = 0
+        fetched, t0 = 0, time.time()
         for sym in missing[:max_fetch]:
+            if seconds and time.time() - t0 > seconds:
+                break
             try:
                 info = yf.Ticker(sym).info or {}
                 nm = info.get("longName") or info.get("shortName")
@@ -2107,7 +2116,7 @@ def identities(syms: list[str], max_fetch: int = 40) -> dict:
         if fetched:
             DATA.mkdir(parents=True, exist_ok=True)
             NAMES_FILE.write_text(json.dumps(names, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
-        log(f"identities: {len(out)} known, {fetched} fetched, {max(0, len(missing) - max_fetch)} left for later passes")
+        log(f"identities: {len(out)} known, {fetched} fetched, {max(0, len(missing) - fetched)} left for later passes")
     return out
 
 
@@ -2513,6 +2522,65 @@ def up_down_volume(C, V, n: int = 50):
     return round(float(v[chg > 0].sum()) / down, 1) if down > 0 else None
 
 
+def acc_dist(H, L, C, V, n: int = 65):
+    """Accumulation/distribution, -100..100, last `n` sessions (13 weeks): each day's volume times the average of (a) its
+    move, scaled by the stock's own average daily move and capped at 1, and (b) where it closed in its range. Letter
+    grades are cut in the page. Same maths as BWA.accDist in templates/markets_analyze.js (tests/test_industry.py).
+    Information only (Todd, Dec 29, 2026): no screen, score or buy point uses it."""
+    import numpy as np
+    if len(C) < n + 1:
+        return None
+    chg = C[-n:] / C[-n - 1:-1] - 1
+    avg = float(np.mean(np.abs(chg))) or 1e-9
+    h, l, c, v = H[-n:], L[-n:], C[-n:], V[-n:]
+    rng = h - l
+    loc = np.where(rng > 0, (2 * c - h - l) / np.where(rng > 0, rng, 1), 0.0)
+    tot = float(v.sum())
+    return round(100 * float((v * (np.clip(chg / avg, -1, 1) + loc) / 2).sum()) / tot, 1) if tot > 0 else None
+
+
+def industry_book(scr: dict, idents: dict) -> dict:
+    """site/markets/industry.json, behind the chart pop-up's Industry button (Todd, Dec 29, 2026). Every screened name
+    filed under its industry and sorted by RS; groups of three or more ranked against each other by median RS."""
+    from statistics import median
+    ix = {c: i for i, c in enumerate(scr["cols"])}
+    get = lambda r, k: r[ix[k]] if k in ix else None  # noqa: E731
+    groups, unfiled = {}, 0
+    for r in scr["rows"]:
+        who, rs = idents.get(r[0]) or {}, get(r, "rs")
+        ind = re.sub(r"\s*[\u2013\u2014]\s*", " - ", who.get("industry") or "")
+        if not ind or ind == "Shell Companies":
+            unfiled += 1
+            continue
+        if rs is not None:
+            groups.setdefault(ind, []).append([r[0], who.get("name") or "", rs, get(r, "prev"), get(r, "bp"), get(r, "bm"), get(r, "ad")])
+    out = {}
+    for g, m in groups.items():
+        m.sort(key=lambda x: (-x[2], x[0]))
+        out[g] = {"n": len(m), "med": median(x[2] for x in m), "m": m}
+    ranked = sorted((g for g in out if out[g]["n"] >= 3), key=lambda g: (-out[g]["med"], g))
+    for i, g in enumerate(ranked):
+        out[g]["rank"] = i + 1
+    return {"as_of": scr.get("built"), "of": len(ranked), "unfiled": unfiled, "cols": ["sym", "name", "rs", "prev", "bp", "bm", "ad"], "groups": out}
+
+
+def known_identities() -> dict:
+    """{sym: {name, industry}} from the caches alone, no fetching (render time)."""
+    out = {}
+    try:
+        out = json.loads(NAMES_FILE.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        pass
+    for p in FUND_CACHE.glob("*.json") if FUND_CACHE.is_dir() else []:
+        try:
+            c = json.loads(p.read_text(encoding="utf-8"))
+            if isinstance(c, dict) and c.get("industry"):
+                out[p.stem] = {"name": c.get("name"), "industry": c["industry"]}
+        except Exception:  # noqa: BLE001
+            pass
+    return out
+
+
 def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today: str, now: datetime, live: bool, m: dict) -> None:
     """The page's live screen (templates/markets_live.js) re-runs Volume Surges and the buy-range watch lists
     every minute of the regular session from live quotes. Everything it needs that does NOT change during the day is
@@ -2553,7 +2621,7 @@ def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today:
             f = None
         if not f:
             continue
-        C, H, V = (hist[k].to_numpy(dtype=float) for k in ("Close", "High", "Volume"))
+        C, H, L, V = (hist[k].to_numpy(dtype=float) for k in ("Close", "High", "Low", "Volume"))
         s50 = sma(C, 50)
         b = f.get("base") or {}
         n50 = min(50, len(C))
@@ -2567,7 +2635,7 @@ def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today:
                      bool(np.nanmax(C[-5:]) > np.nanmax(s50[-5:])) if not np.all(np.isnan(s50[-5:])) else False,
                      len(C) if len(C) < 129 else None,
                      *outer_base(b, [x.date().isoformat() for x in syn.index], cfg),
-                     next_earnings_cached(sym, fetch=False) if next_earnings_cached else None, up_down_volume(C, V)])
+                     next_earnings_cached(sym, fetch=False) if next_earnings_cached else None, up_down_volume(C, V), acc_dist(H, L, C, V)])
     try:
         earnings_soon(datetime.fromisoformat(today).date())
     except Exception as e:  # noqa: BLE001
@@ -2583,7 +2651,7 @@ def save_screen(prices: dict, bench, cfg: dict, rs_all: dict, rs_rank_of, today:
                         "buy_zone_pct": float(cfg["desk"].get("buy_zone_pct", 5))},
            "early_closes": early, "universe_size": len(prices),
            "cols": ["sym", "prev", "avgv", "rs", "rsd", "bp", "bm", "kind", "wk", "pv", "dsb", "s49", "a50", "n50", "hip", "bdp", "ipo",
-                    "opv", "obp", "obm", "okind", "owk", "ne", "ud"],
+                    "opv", "obp", "obm", "okind", "owk", "ne", "ud", "ad"],
            "rows": rows}
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "screen.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

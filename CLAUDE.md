@@ -55,6 +55,14 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
   `python tests/test_trendlines.py`. KEYS Dec 2026 is the model case (near Dec 9-11, breaking Dec 14, just broke Dec 15-16).
 - Volume is never a condition here either. Thresholds live in markets.yaml `trendlines`.
 
+## Industry groups and accumulation/distribution (Dec 29, 2026)
+
+- The chart pop-up's Industry button reads `site/markets/industry.json`, built at render by `markets.py industry_book()` from
+  screen.json plus the name caches (Yahoo's industry labels). Groups of 3+ are ranked by median RS.
+- The A-E accumulation/distribution grade is the desk's own formula, not IBD's: `acc_dist()` in markets.py and its port
+  `BWA.accDist` in templates/markets_analyze.js. Change both, then run `python tests/test_industry.py`. It is shown on the
+  chart and in the Industry table only; it feeds no screen, score or buy point.
+
 ## The Market Desk gate (Oct 30, 2026)
 
 - `/markets/` is for readers with a code. `desk_gate.py` seals every desk page at render time. Codes are

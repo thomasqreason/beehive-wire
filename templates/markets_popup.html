@@ -110,7 +110,7 @@
     var lg=s.legend||['21-day','50-day','200-day'];
     // the next report rides the legend line (top left), clear of the breakout marker over the newest bars
     var ek=earnLabel(d.next_earnings),et=ek?'  <tspan class="earn'+(ek[1]?' soon':'')+'">\u00b7 '+ek[0]+'</tspan>':'';
-    o.push('<text x="'+(W-PR+4)+'" y="'+(VT+12)+'" class="lbl">vol</text><text x="'+(PL+4)+'" y="'+(PT+12)+'" class="lbl"><tspan fill="var(--ma21)">'+lg[0]+'</tspan>  <tspan fill="var(--ma50)">'+lg[1]+'</tspan>  <tspan fill="var(--ma200)">'+lg[2]+'</tspan>'+et+'</text></svg>');
+    o.push('<text x="'+(W-PR+4)+'" y="'+(VT+12)+'" class="lbl">vol '+vshort(s.v[n-1])+'</text><text x="'+(PL+4)+'" y="'+(PT+12)+'" class="lbl"><tspan fill="var(--ma21)">'+lg[0]+'</tspan>  <tspan fill="var(--ma50)">'+lg[1]+'</tspan>  <tspan fill="var(--ma200)">'+lg[2]+'</tspan>'+et+'</text></svg>');
     return o.join('');
   }
   // Daily, Weekly, Monthly, then Intraday last on the right (Todd, Oct 28, 2026) — on every chart, desk-list
@@ -285,10 +285,46 @@
       box.querySelectorAll('.qs').forEach(function(s){s.scrollLeft=s.scrollWidth;});
     });
   }
+  // Accumulation / distribution (Todd, Dec 29, 2026): BWA.accDist over 13 weeks, today's unfinished bar left out so it
+  // matches the pass's own figure in the Industry table. Grades cut on the desk's own universe. Shown, never scored.
+  function vshort(v){return v==null?'':v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(v);}
+  function adGrade(x){return x==null?null:x>=8?'A':x>=2?'B':x>=-4?'C':x>=-10?'D':'E';}
+  var ADW={A:'heavy buying',B:'moderate buying',C:'balanced',D:'moderate selling',E:'heavy selling'};
+  function adCell(x){var g=adGrade(x);return g?'<span class="ad'+(g<'C'?' pos':g>'C'?' neg':'')+'" title="'+ADW[g]+', last 13 weeks">'+g+'</span>':'&ndash;';}
+  function marketOpen(){try{var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date()).split(':');return +p[0]<16;}catch(e){return false;}}
+  function adOf(d){var s=d.series;if(!s||!s.c||!s.l||!window.BWA||!BWA.accDist)return null;var n=s.c.length;if(s.d[n-1]===etDate()&&marketOpen())n--;return BWA.accDist(s.h,s.l,s.c,s.v,n);}
+  function adFact(d){var x=adOf(d),g=adGrade(x);return '<div><b>Accum / distrib</b>'+(g?adCell(x)+' <span class="st">'+ADW[g]+', 13 weeks</span>':'<span class="st">needs 13 weeks of trading</span>')+'</div>';}
+  function volText(d){var s=d.series||{},v=s.v&&s.v[s.v.length-1];return v==null?'&ndash;':vshort(v)+(d.vol_ratio==null?'':' <span class="st">('+Number(d.vol_ratio).toFixed(1)+'x the 50-day average)</span>');}
+  // The Industry button under the chart: the group's rank among all groups (median RS), this stock's place in it, and
+  // the group's ten strongest by RS. A ticker in the table opens its chart; the arrows then step through the ten.
+  var IND=null;
+  function ibook(){return IND||(IND=fetch(MBASE+'industry.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;}).catch(function(){IND=null;return null;}));}
+  function industry(d){
+    ibook().then(function(b){
+      var box=body.querySelector('.ind');if(!box||!b||!b.groups||body.getAttribute('data-sym')!==d.sym)return;
+      var name=null,at=-1;Object.keys(b.groups).some(function(k){at=b.groups[k].m.findIndex(function(x){return x[0]===d.sym;});if(at>=0)name=k;return at>=0;});
+      if(!name){var k=String(d.industry||'').replace(/\s*[\u2013\u2014]\s*/g,' - ');if(b.groups[k])name=k;}
+      if(!name)return;
+      var g=b.groups[name],top=g.m.slice(0,10),rows=at>=10?top.concat([g.m[at]]):top;
+      box.innerHTML='<button type="button" class="indb" aria-expanded="false"><span class="ibn">'+esc(name)+': top '+top.length+' by RS</span><span class="ibs">'
+        +(g.rank?'Group ranks '+g.rank+' of '+b.of:'Too few stocks to rank the group')+(at>=0?' &middot; '+esc(d.sym)+' is '+(at+1)+' of '+g.n:' &middot; '+g.n+' stocks')+'</span><span class="ibc">+</span></button>'
+        +'<div class="indp" data-label="'+esc(name)+'" hidden><div class="iscroll"><table class="indt"><tr><th>#</th><th>Sym</th><th>RS</th><th>A/D</th><th>Last</th><th>vs buy pt</th><th>Company</th></tr>'
+        +rows.map(function(x,i){var me=x[0]===d.sym;return '<tr data-s="'+esc(x[0])+'"'+(me?' class="me"':'')+'><td class="st">'+(i<10?i+1:at+1)+'</td><td class="sym"><a class="tk" href="#chart='+esc(x[0])+'" data-sym="'+esc(x[0])+'">'+esc(x[0])+'</a></td><td><b>'+x[2]+'</b></td><td>'+adCell(x[6])+'</td><td class="il">'+f2(x[3])+'</td><td class="ib">'+vsbp(x[3],x[4])+'</td><td class="st">'+esc(x[1])+'</td></tr>';}).join('')
+        +'</table></div><div class="st inote">RS is each stock\u2019s price strength against the whole market, 1 to 99. Groups are ranked by their median RS.'+(b.unfiled>150?' '+b.unfiled+' stocks are still waiting for an industry label, so ranks will shift over the next passes.':'')+'</div></div>';
+      box.hidden=false;
+      var btn=box.querySelector('.indb'),pan=box.querySelector('.indp'),got=false;
+      btn.addEventListener('click',function(){pan.hidden=!pan.hidden;btn.setAttribute('aria-expanded',String(!pan.hidden));btn.querySelector('.ibc').textContent=pan.hidden?'+':'\u2212';
+        if(pan.hidden||got||!RELAY)return;got=true;
+        fetch(RELAY+(RELAY.indexOf('?')<0?'?':'&')+'q='+rows.map(function(x){return encodeURIComponent(x[0]);}).join(',')).then(function(r){return r.ok?r.json():null;}).then(function(j){
+          if(!j||!j.quotes)return;rows.forEach(function(x,i){var q=j.quotes[x[0]];if(!q||q[0]==null)return;var tr=pan.querySelectorAll('tr')[i+1];
+            tr.querySelector('.il').textContent=f2(q[0]);tr.querySelector('.ib').innerHTML=vsbp(q[0],x[4]);});}).catch(function(){});});
+    });
+  }
+  function vsbp(p,bp){if(!bp||p==null)return '<span class="st">no base</span>';var v=(p/bp-1)*100;return '<span class="'+cls(v)+'">'+pc(v)+'</span>';}
   function render(d){
       var b=d.base||{},h='<div class="kick"><span class="st">'+esc(STATUS[d.status]||d.status||'')+'</span>'+esc(d.industry||'')+'</div>';
       h+='<h2>'+esc(d.sym)+(d.name?' <span class="nm">&middot; '+esc(d.name)+'</span>':'')+' <span class="px">'+f2(d.close)+'</span> <span class="pchg '+cls(d.chg)+'" style="font-size:16px">'+(d.chg>=0?'+':'')+f2(d.chg)+' ('+pc(d.chg_pct)+')</span></h2>';
-      h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d')+'<div class="qtr" hidden></div>';
+      h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d')+'<div class="ind" hidden></div><div class="qtr" hidden></div>';
       h+='<div class="facts">';
       (d.aggressive||[]).forEach(function(a){if(a)h+='<div class="ee"><b>Early entry: '+esc(a.kind)+(a.today?' <span class="eetd">TODAY</span>':'')+'</b>'+f2(a.price)+' <span class="st">('+pc(a.from_price)+' from here)</span><br><span class="st">'+esc(a.note||'')+'</span></div>';});
       if(!(d.aggressive||[]).length&&d.status!=='extended'&&d.days_since_breakout==null)h+='<div class="ee"><b>Early entry</b><span class="st">none set up today</span></div>';
@@ -297,7 +333,7 @@
       var ds=d.desk_score;if(ds){h+='<div><b>Desk score</b><span style="font-size:16px;font-weight:900">'+ds.score+'</span> <span class="st">of 100</span><br><span class="st">RS '+ds.rs_pts+' + EPS '+ds.eps_pts+(ds.eps_yoy!=null?' ('+(ds.eps_yoy>=0?'+':'')+Math.round(ds.eps_yoy)+'%)':'')+' + Rev '+ds.rev_pts+(ds.rev_yoy!=null?' ('+(ds.rev_yoy>=0?'+':'')+Math.round(ds.rev_yoy)+'%)':'')+' + Chart '+ds.tech_pts+(ds.tech_parts&&ds.tech_parts.length?' ('+esc(ds.tech_parts.join(', '))+')':'')+(ds.note?' · '+esc(ds.note):'')+'</span></div>';}
       if(b.buy_point)h+='<div><b>Buy point</b>'+f2(b.buy_point)+'</div><div><b>Buy range</b>'+f2(b.buy_point)+' &ndash; '+f2(b.buy_max)+'</div><div><b>From buy point</b><span class="'+cls(d.from_pivot)+'">'+pc(d.from_pivot)+'</span></div><div><b>Base</b>'+esc(b.weeks)+'-week '+esc(b.kind)+', '+Math.round(b.depth||0)+'% deep</div>'+(b.handle?'<div><b>Handle</b>'+f2(b.handle.high)+' high '+esc(b.handle.high_date)+', '+f2(b.handle.low)+' low '+esc(b.handle.low_date)+'</div>':'')+(b.alts&&b.alts.length?'<div><b>Also fits</b><span class="st">'+b.alts.map(function(a){return esc(a.kind)+' '+f2(a.pivot+0.10);}).join(' &middot; ')+'</span></div>':'')+(b.breakout_date?'<div><b>Breakout</b>'+esc(b.breakout_date)+'</div>':'');
       else h+='<div><b>Base</b><span class="st">no buy point yet &mdash; '+(d.from_hi52!=null?Math.round(-d.from_hi52)+'% off the 52-week high':'no base')+'</span></div>';
-      h+='<div><b>RS rank</b>'+esc(d.rs_rank==null?'–':d.rs_rank)+'</div><div><b>Volume vs 50-day</b>'+(d.vol_ratio==null?'–':Number(d.vol_ratio).toFixed(1)+'x')+'</div><div><b>52-week high</b>'+f2(d.hi52)+' ('+pc(d.from_hi52)+')</div><div><b>vs 50-day line</b>'+pc(d.vs_sma50)+'</div><div><b>vs 21-day line</b>'+pc(d.vs_ema21)+(d.ext_atr==null?'':' <span class="st">('+(d.ext_atr>0?'+':'')+Number(d.ext_atr).toFixed(1)+' ATR)</span>')+'</div>'+(d.ipo_sessions?'<div><b>New issue</b>'+d.ipo_sessions+' sessions</div>':'')+'</div>';
+      h+='<div><b>RS rank</b>'+esc(d.rs_rank==null?'–':d.rs_rank)+'</div>'+adFact(d)+'<div><b>Volume</b>'+volText(d)+'</div><div><b>52-week high</b>'+f2(d.hi52)+' ('+pc(d.from_hi52)+')</div><div><b>vs 50-day line</b>'+pc(d.vs_sma50)+'</div><div><b>vs 21-day line</b>'+pc(d.vs_ema21)+(d.ext_atr==null?'':' <span class="st">('+(d.ext_atr>0?'+':'')+Number(d.ext_atr).toFixed(1)+' ATR)</span>')+'</div>'+(d.ipo_sessions?'<div><b>New issue</b>'+d.ipo_sessions+' sessions</div>':'')+'</div>';
       body.className='';body.innerHTML=h;body.setAttribute('data-sym',d.sym);
       if(NAV&&NAV.syms[NAV.i]!==d.sym){NAV=null;paintNav();}   // opened some other way (watchlist browse, quote box): no table arrows
       lastW=width();
@@ -308,6 +344,7 @@
       live(d);
       deepen(d);
       growth(d);
+      industry(d);
   }
   // Live price from the quote relay (markets.yaml desk.quote_relay). The pass price stays if it fails.
   var SESSION={pre:'Pre-market',post:'After hours'};
