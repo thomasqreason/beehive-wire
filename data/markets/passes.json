@@ -12857,5 +12857,51 @@
 "day": 63,
 "pass": 5,
 "no": "63.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-30",
+"at": "2026-12-30T19:48:36+00:00",
+"href": "movers/2026-12-30-1248.html",
+"syms": [
+"BB",
+"S",
+"IONQ",
+"AVPT",
+"RBRK"
+],
+"heads": [
+"BB +11.0% on 3.0x volume, new 52-week high",
+"S +7.8% on 2.5x volume, new 52-week high",
+"IONQ +6.4% on 2.3x volume, big move on the day",
+"AVPT +13.6% on 2.1x volume, new 52-week high",
+"RBRK +9.3% on 1.9x volume, new 52-week high"
+],
+"extra": "5 qualifiers",
+"live": true,
+"day": 63,
+"pass": 6,
+"no": "63.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-30",
+"at": "2026-12-30T19:55:43+00:00",
+"href": "2026-12-30.html#pass-midday",
+"syms": [
+"ACCV",
+"ATTO",
+"CHYM"
+],
+"heads": [
+"Power Gear Maker Accelevation Slides 8% In Its 60th Session",
+"Itch-Drug Developer Attovia Sinks 7%, Giving Back Its December Advance",
+"Chime Rises 1.7% As Stride Bank Deal Is Tied To $100M Synergies"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 63,
+"pass": 7,
+"no": "63.7"
 }
 ]
