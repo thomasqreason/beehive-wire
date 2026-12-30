@@ -12746,5 +12746,50 @@
 "day": 63,
 "pass": 2,
 "no": "63.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-30",
+"at": "2026-12-30T14:51:46+00:00",
+"href": "movers/2026-12-30-0751.html",
+"syms": [
+"BB",
+"SHAZ",
+"IONQ",
+"S",
+"RBRK",
+"KODK",
+"YOU",
+"OKTA",
+"AVPT",
+"NTSK",
+"RSKD",
+"PANW",
+"CMBT",
+"RPD",
+"CRWD",
+"PLTR",
+"AKAM",
+"NET",
+"RDWR",
+"TENB"
+],
+"heads": [
+"BB +9.9% on 8.7x volume, new 52-week high",
+"SHAZ +3.7% on 6.5x volume, no base",
+"IONQ +2.5% on 5.7x volume, no base",
+"S +8.7% on 4.9x volume, new 52-week high",
+"RBRK +9.1% on 4.4x volume, new 52-week high",
+"KODK +5.5% on 3.9x volume, big move on the day",
+"YOU +1.9% on 3.6x volume, in base",
+"OKTA +7.6% on 3.5x volume, breakout past buy point, already extended",
+"AVPT +7.3% on 3.3x volume, new 52-week high",
+"NTSK +5.9% on 3.0x volume, new 52-week high"
+],
+"extra": "20 qualifiers",
+"live": true,
+"day": 63,
+"pass": 3,
+"no": "63.3"
 }
 ]
