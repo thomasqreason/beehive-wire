@@ -12903,5 +12903,56 @@
 "day": 63,
 "pass": 7,
 "no": "63.7"
+},
+{
+"kind": "movers",
+"date": "2026-12-30",
+"at": "2026-12-30T22:42:54+00:00",
+"href": "movers/2026-12-30-1542.html",
+"syms": [
+"BB",
+"S",
+"AVPT",
+"IONQ",
+"RBRK",
+"CVLT"
+],
+"heads": [
+"BB +11.7% on 3.0x volume, new 52-week high",
+"S +7.7% on 2.8x volume, new 52-week high",
+"AVPT +13.5% on 2.5x volume, new 52-week high",
+"IONQ +5.8% on 2.4x volume, big move on the day",
+"RBRK +10.2% on 2.0x volume, new 52-week high",
+"CVLT +5.3% on 1.5x volume, new 52-week high"
+],
+"extra": "6 qualifiers",
+"live": false,
+"day": 63,
+"pass": 8,
+"no": "63.8"
+},
+{
+"kind": "edition",
+"date": "2026-12-30",
+"at": "2026-12-30T22:53:58+00:00",
+"href": "2026-12-30.html",
+"syms": [
+"PLTR",
+"LHX",
+"LYNX",
+"RTX"
+],
+"heads": [
+"Palantir Rises 2% To Intraday Record Despite Fresh Short Interest",
+"L3Harris Edges Up With $53 Billion Backlog And Virginia Rocket Motor Expansion",
+"Lyntris Rises 1% As Armed MV-20 Drone Order Keeps Rally Going",
+"RTX Edges Up After Defense Stocks Slip Early On Cuba Talks",
+"Company of the Day: Accelevation Slides 6.5% As 65.9% Revenue Growth Meets A Rough IPO Record"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 63,
+"pass": 9,
+"no": "63.9"
 }
 ]
