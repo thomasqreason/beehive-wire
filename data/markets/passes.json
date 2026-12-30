@@ -12676,5 +12676,75 @@
 "day": 62,
 "pass": 9,
 "no": "62.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-30",
+"at": "2026-12-30T13:55:28+00:00",
+"href": "2026-12-30.html#premarket",
+"syms": [
+"SHAZ",
+"BB",
+"NTSK",
+"RPD",
+"FROG",
+"IONQ",
+"BILI",
+"RSKD",
+"NRG",
+"AKAM",
+"OKTA",
+"S",
+"CRWD",
+"BMNR",
+"ZS",
+"TENB",
+"FSLY",
+"RBRK",
+"IREN",
+"PANW",
+"NOG",
+"NIQ"
+],
+"heads": [
+"SHAZ +8.6% premarket, no base",
+"BB +5.8% premarket, extended",
+"NTSK +3.8% premarket, extended",
+"RPD +3.7% premarket, extended",
+"FROG +3.6% premarket, in buy range",
+"IONQ +3.6% premarket, no base",
+"BILI +3.5% premarket, no base",
+"RSKD +3.5% premarket, setting up",
+"NRG +3.4% premarket, no base",
+"AKAM +3.3% premarket, breakout",
+"OKTA +3.3% premarket, extended",
+"S +3.3% premarket, extended"
+],
+"extra": "22 movers",
+"live": false,
+"day": 63,
+"pass": 1,
+"no": "63.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-30",
+"at": "2026-12-30T13:57:54+00:00",
+"href": "2026-12-30.html#pass-premarket",
+"syms": [
+"VENU",
+"NRG",
+"CRWD"
+],
+"heads": [
+"Venu Holding Slides 4.1% Premarket, Down 88.9% For The Year",
+"NRG Energy Rises 3.4% Premarket, Extending Its Month-Long Rebound",
+"CrowdStrike Rises 3.2% Premarket As Wyoming Cyberattack Spotlights Security Stocks"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 63,
+"pass": 2,
+"no": "63.2"
 }
 ]
