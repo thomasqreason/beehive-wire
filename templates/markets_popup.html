@@ -20,7 +20,7 @@
   // the screen: a phone held upright shows fewer bars, turned sideways it shows more, a desktop more still —
   // nothing is squeezed to fit or stretched to fill (Todd, Oct 28, 2026). Intraday is pitched so a portrait
   // phone shows one full trading day of 5-minute bars (78); the others keep the desk's usual density.
-  var PL=8,PR=62,H=420,PT=10,PH=290,VT=318,VH=90;
+  var PL=8,PR=62,PT=10,PH=290,VT=318,VH=90;
   // Nov 4, 2026 (Todd): every tab packs bars as tight as Intraday, and the pop-up spans the screen, so a desktop
   // shows ~1.5 years of daily bars, ~7 years of weekly and ~30 years of monthly.
   var PITCH={d:4.5,w:4.5,m:4.5,i:4.5},DAY_BARS=78;
@@ -37,7 +37,47 @@
     else if(mode==='w'&&d.series&&d.series.w){var w=d.series.w;f={d:w.d,o:w.o,h:w.h,l:w.l,c:w.c,v:w.v,e21:smaArr(w.c,10),s50:smaArr(w.c,40),s200:[],avgv50:null,rs:w.rs,rsdot:w.rsdot,legend:['10-wk','40-wk',''],months:false,mode:'w'};}
     else if(mode==='m'&&d.series&&d.series.m){var m=d.series.m;f={d:m.d,o:m.o,h:m.h,l:m.l,c:m.c,v:m.v,e21:smaArr(m.c,10),s50:[],s200:[],avgv50:null,legend:['10-mo','',''],months:false,years:true,mode:'m'};}
     else{var s=d.series;f={d:s.d,o:s.o,h:s.h,l:s.l,c:s.c,v:s.v,e21:s.e21,s50:s.s50,s200:s.s200,avgv50:s.avgv50,rim_i:s.rim_i,low_i:s.low_i,bo_i:s.bo_i,rs:s.rs,rsdot:s.rsdot,legend:['21-day','50-day','200-day'],months:true,mode:'d'};}
+    if(fundOn(d)&&f.mode!=='i'&&d.__fund){var st=BWA.strip(d.__fund,f.d);for(var k in st)f[k]=st[k];}
     return W?clip(f,fit(f.mode,W)):f;
+  }
+  // EPS + Sales strip (Todd, Dec 29, 2026): twelve-month earnings per share and sales in their own panel under the
+  // volume, lined up with the bars above so they never cover a price. On by default; the button in the key hides it
+  // and the browser remembers. d.__fund: undefined = still loading (the room is held), null = no figures, no strip.
+  var FT=424,FH=92,FUND=true;try{FUND=localStorage.getItem('bw-fund')!=='0';}catch(e){}
+  function fundOn(d){return FUND&&d.__fund!==null;}
+  function gch(v){return v==null?'':' ('+(v>0?'+':'')+Math.round(v).toLocaleString('en-US')+'%)';}
+  window.BWFCAP=function(s,i){if(!s.fe)return '';var e=s.fe[i],v=s.fs[i];
+    return '<tspan class="fe">EPS '+(e==null?'–':f2(e)+gch(s.fey[i]))+'</tspan><tspan class="fs" dx="12">Sales '+(v==null?'–':qmoney(v)+gch(s.fsy[i]))+'</tspan>';};
+  function fundStrip(o,s,xs,W,n){
+    o.push('<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+FT+'" y2="'+FT+'" stroke="var(--soft)" stroke-width="1"/>');
+    if(!s.fe){o.push('<text x="'+(PL+4)+'" y="'+(FT+15)+'" class="lbl">Loading EPS and sales\u2026</text>');return;}
+    o.push('<text x="'+(PL+4)+'" y="'+(FT+15)+'" class="lbl fcap">'+BWFCAP(s,n-1)+'</text>');
+    var top=FT+26,bot=FT+FH-6,ends=[];
+    [['fls','--sales','Sales'],['fle','--eps','EPS']].forEach(function(k){
+      var a=s[k[0]],seen=a.filter(function(v){return v!=null;});if(!seen.length)return;
+      // each line on its own log scale, so equal slopes are equal growth; a line that moved under 50% keeps a gentle slope
+      var lo=Math.log(Math.min.apply(null,seen)),hi=Math.log(Math.max.apply(null,seen)),sp=Math.max(hi-lo,Math.log(1.5)),mid=(hi+lo)/2;
+      var y=function(v){return (top+bot)/2-(Math.log(v)-mid)/sp*(bot-top);},run=[],col='var('+k[1]+')',last=-1;
+      var flush=function(){if(run.length>1)o.push('<polyline points="'+run.join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2"/>');run=[];};
+      for(var i=0;i<n;i++){if(a[i]==null){flush();continue;}run.push(xs(i).toFixed(1)+','+y(a[i]).toFixed(1));last=i;}flush();
+      for(var i=0;i<n;i++)if(s.fdot[i]&&a[i]!=null)o.push('<circle cx="'+xs(i).toFixed(1)+'" cy="'+y(a[i]).toFixed(1)+'" r="2.4" fill="'+col+'"/>');
+      if(last===n-1)ends.push([y(a[last]),k[2],col]);});
+    ends.sort(function(a,b){return a[0]-b[0];});if(ends.length>1&&ends[1][0]-ends[0][0]<13){var m=(ends[0][0]+ends[1][0])/2;ends[0][0]=m-6.5;ends[1][0]=m+6.5;}
+    ends.forEach(function(e){o.push('<text x="'+(W-PR+4)+'" y="'+(e[0]+4).toFixed(1)+'" class="lbl" style="fill:'+e[2]+';font-weight:700">'+e[1]+'</text>');});
+  }
+  // The key under the chart: every line that is on it, by color.
+  function key(d,mode){
+    var s=frameOf(d,mode),lg=s.legend,h='',it=function(c,t,x){h+='<span class="ck"><i style="'+(x||'border-top:3px solid')+' var('+c+')"></i>'+t+'</span>';};
+    var has=function(a){return a&&a.some(function(v){return v!=null;});},vis=clip(s,fit(s.mode,width())),nm=function(t){return t+(/bar$/.test(t)?' average':' line');};
+    [['e21','--ma21',0],['s50','--ma50',1],['s200','--ma200',2]].forEach(function(k){var a=vis[k[0]];if(!lg[k[2]]||!has(a))return;var mn=Math.min.apply(null,vis.l),mx=Math.max.apply(null,vis.h),z=a[a.length-1];
+      it(k[1],nm(lg[k[2]])+(z!=null&&(z<mn||z>mx)?' (now '+f2(z)+', '+(z<mn?'below':'above')+' this view)':''));});
+    if(has(vis.rs))it('--rs','RS line (vs S&amp;P 500; dot = new high)');
+    if(d.base&&d.base.buy_point)it('--pivot','Buy point, shaded buy range','border-top:3px dashed');
+    if(s.mode==='d'&&((d.aggressive||[]).length||(window.BW_TL&&BW_TL[d.sym])))it('--early','Trend line / early entry');
+    if(s.avgv50)it('--avgv','50-day average volume (on the volume bars)');
+    if(s.mode!=='i'&&d.__fund){if(FUND){it('--eps','EPS, last 12 months');it('--sales','Sales, last 12 months');}
+      h+='<button type="button" class="ckb" aria-pressed="'+FUND+'">'+(FUND?'Hide':'Show')+' EPS + sales</button>';}
+    return h+'<span class="ckt">Tap the chart for the crosshair, drag to move it, tap again to close.</span>';
   }
   function chart(d,mode){
     var W=width(),s=frameOf(d,mode||'d',W),n=s.c.length,b=d.base;
@@ -49,8 +89,8 @@
     var pad=(hi-lo)*0.06||1;lo-=pad;hi+=pad;
     var ys=function(p){return PT+(hi-p)/(hi-lo)*PH;};
     var vmax=Math.max.apply(null,s.v)||1,yv=function(v){return VT+VH-v/vmax*VH;};
-    var bw=Math.max(1,(W-PL-PR)/slots*0.6),o=[];
-    o.push('<svg class="chart" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="var(--chart-bg)"/>');
+    var bw=Math.max(1,(W-PL-PR)/slots*0.6),o=[],FS=fundOn(d)&&!s.intra,H=FS?FT+FH:420,AX=416;
+    o.push('<svg class="chart" data-slots="'+slots+'" data-bot="'+(FS?FT+FH:VT+VH)+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="var(--chart-bg)"/><clipPath id="bwpp"><rect x="'+PL+'" y="'+PT+'" width="'+(W-PL-PR)+'" height="'+(VT-PT)+'"/></clipPath>');
     // Intraday: a dotted line down the whole chart between one day's close and the next day's open.
     if(s.intra){var dk=null;for(var i=0;i<n;i++){var k=s.d[i].slice(0,10);if(k!==dk){if(dk!==null){var bx=(xs(i)-(W-PL-PR)/slots/2).toFixed(1);o.push('<line x1="'+bx+'" x2="'+bx+'" y1="'+PT+'" y2="'+(VT+VH)+'" stroke="var(--mut)" stroke-width="1" stroke-dasharray="1.5 3.5" opacity=".8"/>');}dk=k;}}}
     // Intraday, the buy point is drawn only when it falls inside the five days' own range; the zone never stretches the scale.
@@ -60,7 +100,7 @@
       o.push('<text x="'+(W-PR+4)+'" y="'+(y2+4).toFixed(1)+'" class="lbl pivot">buy '+f2(b.buy_point)+'</text>');
       if(s.rim_i!=null&&s.rim_i>=0&&s.rim_i<n)o.push('<circle cx="'+xs(s.rim_i).toFixed(1)+'" cy="'+ys(s.h[s.rim_i]).toFixed(1)+'" r="4" fill="none" stroke="var(--pivot)" stroke-width="1.5"/>');
       if(s.low_i!=null&&s.low_i>=0&&s.low_i<n)o.push('<circle cx="'+xs(s.low_i).toFixed(1)+'" cy="'+ys(s.l[s.low_i]).toFixed(1)+'" r="4" fill="none" stroke="var(--pivot)" stroke-width="1.5"/>');
-      if(s.bo_i!=null&&s.bo_i>=0&&s.bo_i<n)o.push('<text x="'+xs(s.bo_i).toFixed(1)+'" y="'+(ys(s.h[s.bo_i])-8).toFixed(1)+'" class="lbl bo" text-anchor="middle">breakout</text>');}
+      if(s.bo_i!=null&&s.bo_i>=0&&s.bo_i<n)o.push('<text x="'+Math.min(xs(s.bo_i),W-PR-34).toFixed(1)+'" y="'+(ys(s.h[s.bo_i])-8).toFixed(1)+'" class="lbl bo" text-anchor="middle">breakout</text>');}
     // Early entries on the Daily chart (Dec 3, 2026): the downtrend line itself, a tick at each live trigger price,
     // and a marker under the bar that fired today's signal. Desk names carry them from the pass; typed tickers and
     // ETFs from BWA.analyze() in the browser.
@@ -89,10 +129,10 @@
     while(g<hi){var y=ys(g);o.push('<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--grid)" stroke-width="0.6"/><text x="'+(W-PR+4)+'" y="'+(y+4).toFixed(1)+'" class="lbl">'+(+g.toPrecision(6))+'</text>');g+=step;}
     var last=null,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
     if(s.intra){var spans=[],ks=null;for(var i=0;i<n;i++){var kk=s.d[i].slice(0,10);if(kk!==ks){ks=kk;spans.push([i,i]);}else spans[spans.length-1][1]=i;}
-      spans.forEach(function(sp){var dd=new Date(s.d[sp[0]].slice(0,10)+'T12:00:00');o.push('<text x="'+xs((sp[0]+sp[1])/2).toFixed(1)+'" y="'+(H-4)+'" class="lbl" text-anchor="middle">'+DOW[dd.getDay()]+' '+MON[dd.getMonth()]+' '+dd.getDate()+'</text>');});}
+      spans.forEach(function(sp){var dd=new Date(s.d[sp[0]].slice(0,10)+'T12:00:00');o.push('<text x="'+xs((sp[0]+sp[1])/2).toFixed(1)+'" y="'+AX+'" class="lbl" text-anchor="middle">'+DOW[dd.getDay()]+' '+MON[dd.getMonth()]+' '+dd.getDate()+'</text>');});}
     for(var i=0;i<n&&!s.intra;i++){var key=s.years?s.d[i].slice(0,4):(s.months?s.d[i].slice(0,7):s.d[i].slice(0,7));
       if(key!==last){last=key;if(i>0){var lab=s.years?key:(s.months?MON[parseInt(s.d[i].slice(5,7),10)-1]:(s.d[i].slice(5,7)==='01'?s.d[i].slice(0,4):MON[parseInt(s.d[i].slice(5,7),10)-1]));
-        if(s.months||s.years||(parseInt(s.d[i].slice(5,7),10)%3===1))o.push('<text x="'+xs(i).toFixed(1)+'" y="'+(H-4)+'" class="lbl" text-anchor="middle">'+lab+'</text>');}}}
+        if(s.months||s.years||(parseInt(s.d[i].slice(5,7),10)%3===1))o.push('<text x="'+xs(i).toFixed(1)+'" y="'+AX+'" class="lbl" text-anchor="middle">'+lab+'</text>');}}}
     var rs=s.rs||[],rv=rs.filter(function(v){return v!=null;});
     if(rv.length>5){var rlo=Math.min.apply(null,rv),rhi=Math.max.apply(null,rv),rng=(rhi-rlo)||1e-9,rp=[],li=-1;
       for(var i=0;i<n;i++){if(rs[i]!=null){rp.push(xs(i).toFixed(1)+','+(PT+PH*(0.95-0.33*(rs[i]-rlo)/rng)).toFixed(1));li=i;}}
@@ -101,16 +141,16 @@
       o.push('<text x="'+(xs(li)+5).toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" class="lbl rsl">RS'+(d.rs_rank!=null?' '+d.rs_rank:'')+'</text>');
       (s.rsdot||[]).forEach(function(di){if(di>=0&&di<n&&rs[di]!=null)o.push('<circle cx="'+xs(di).toFixed(1)+'" cy="'+(PT+PH*(0.95-0.33*(rs[di]-rlo)/rng)).toFixed(1)+'" r="3.2" fill="var(--rs)"/>');});
       if((s.rsdot||[]).indexOf(li)>=0){o.push('<text x="'+(PL+4)+'" y="'+(PT+28)+'" class="lbl rsl">RS line at a new 52-week high</text>');}}
-    [['s200','var(--ma200)'],['s50','var(--ma50)'],['e21','var(--ma21)']].forEach(function(k){var arr=s[k[0]]||[],pts=[];for(var i=0;i<n;i++){var v=arr[i];if(v!=null)pts.push(xs(i).toFixed(1)+','+ys(v).toFixed(1));}if(pts.length>1)o.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+k[1]+'" stroke-width="1.3"/>');});
+    [['s200','var(--ma200)'],['s50','var(--ma50)'],['e21','var(--ma21)']].forEach(function(k){var arr=s[k[0]]||[],pts=[];for(var i=0;i<n;i++){var v=arr[i];if(v!=null)pts.push(xs(i).toFixed(1)+','+ys(v).toFixed(1));}if(pts.length>1)o.push('<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+k[1]+'" stroke-width="1.3" clip-path="url(#bwpp)"/>');});
     for(var i=0;i<n;i++){var up=s.c[i]>=(i?s.c[i-1]:s.o[i]),col=up?'var(--up)':'var(--dn)',x=xs(i);
       o.push('<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+ys(s.h[i]).toFixed(1)+'" y2="'+ys(s.l[i]).toFixed(1)+'" stroke="'+col+'" stroke-width="1.2"/>');
       o.push('<line x1="'+x.toFixed(1)+'" x2="'+(x+bw/2+1).toFixed(1)+'" y1="'+ys(s.c[i]).toFixed(1)+'" y2="'+ys(s.c[i]).toFixed(1)+'" stroke="'+col+'" stroke-width="1.6"/>');
       o.push('<rect x="'+(x-bw/2).toFixed(1)+'" y="'+yv(s.v[i]).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(VT+VH-yv(s.v[i])).toFixed(1)+'" fill="'+col+'" opacity=".75"/>');}
     if(s.avgv50)o.push('<line x1="'+PL+'" x2="'+(W-PR)+'" y1="'+yv(s.avgv50).toFixed(1)+'" y2="'+yv(s.avgv50).toFixed(1)+'" stroke="var(--avgv)" stroke-width="1.1"/>');
-    var lg=s.legend||['21-day','50-day','200-day'];
-    // the next report rides the legend line (top left), clear of the breakout marker over the newest bars
-    var ek=earnLabel(d.next_earnings),et=ek?'  <tspan class="earn'+(ek[1]?' soon':'')+'">\u00b7 '+ek[0]+'</tspan>':'';
-    o.push('<text x="'+(W-PR+4)+'" y="'+(VT+12)+'" class="lbl">vol '+vshort(s.v[n-1])+'</text><text x="'+(PL+4)+'" y="'+(PT+12)+'" class="lbl"><tspan fill="var(--ma21)">'+lg[0]+'</tspan>  <tspan fill="var(--ma50)">'+lg[1]+'</tspan>  <tspan fill="var(--ma200)">'+lg[2]+'</tspan>'+et+'</text></svg>');
+    if(FS)fundStrip(o,s,xs,W,n);
+    // the next report rides the top left corner; the colors are named in the key under the chart (key())
+    var ek=earnLabel(d.next_earnings),et=ek?'<tspan class="earn'+(ek[1]?' soon':'')+'">'+ek[0]+'</tspan>':'';
+    o.push('<text x="'+(W-PR+4)+'" y="'+(VT+12)+'" class="lbl">vol '+vshort(s.v[n-1])+'</text><text x="'+(PL+4)+'" y="'+(PT+12)+'" class="lbl">'+et+'</text></svg>');
     return o.join('');
   }
   // Daily, Weekly, Monthly, then Intraday last on the right (Todd, Oct 28, 2026) — on every chart, desk-list
@@ -129,7 +169,9 @@
     var cur='d';
     function draw(mode){cur=mode;var old=container.querySelector('svg.chart');if(!old)return;var tmp=document.createElement('div');tmp.innerHTML=chart(d,mode);var sv=tmp.firstChild;
       old.parentNode.replaceChild(sv,old);
-      if(window.BWXH){if(d.base&&d.base.buy_max&&mode!=='i')sv.setAttribute('data-buymax',d.base.buy_max);BWXH.attach(sv,frameOf(d,mode,width()));}}
+      if(window.BWXH){if(d.base&&d.base.buy_max&&mode!=='i')sv.setAttribute('data-buymax',d.base.buy_max);BWXH.attach(sv,frameOf(d,mode,width()),d.sym+'|'+mode);}
+      var kb=container.querySelector('.ckey');if(kb)kb.innerHTML=key(d,mode);}
+    var kb0=container.querySelector('.ckey');if(kb0)kb0.addEventListener('click',function(e){if(!e.target.closest('.ckb'))return;FUND=!FUND;try{localStorage.setItem('bw-fund',FUND?'1':'0');}catch(x){}draw(cur);});
     REDRAW=function(){if(body.getAttribute('data-sym')===d.sym)draw(cur);};
     function pick(b){box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});}
     box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled||!b.hasAttribute('data-fr'))return;
@@ -148,6 +190,7 @@
   window.addEventListener('orientationchange',function(){clearTimeout(rt);rt=setTimeout(onResize,250);});
   function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function show(sym){
+    if(window.BWXH)BWXH.off();
     if(window.BW_LIVE_ON&&RELAY)return fresh(sym);   // tables are live, so the chart is too: same price, same status
     scrim.classList.add('on');body.className='wait';body.textContent='Loading '+sym+'…';WANT=sym;
     var hist=RELAY?within(getHist(sym),4000):Promise.resolve(null);
@@ -324,7 +367,7 @@
   function render(d){
       var b=d.base||{},h='<div class="kick"><span class="st">'+esc(STATUS[d.status]||d.status||'')+'</span>'+esc(d.industry||'')+'</div>';
       h+='<h2>'+esc(d.sym)+(d.name?' <span class="nm">&middot; '+esc(d.name)+'</span>':'')+' <span class="px">'+f2(d.close)+'</span> <span class="pchg '+cls(d.chg)+'" style="font-size:16px">'+(d.chg>=0?'+':'')+f2(d.chg)+' ('+pc(d.chg_pct)+')</span></h2>';
-      h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d')+'<div class="ind" hidden></div><div class="qtr" hidden></div>';
+      h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d')+'<div class="ckey">'+key(d,'d')+'</div><div class="ind" hidden></div><div class="qtr" hidden></div>';
       h+='<div class="facts">';
       (d.aggressive||[]).forEach(function(a){if(a)h+='<div class="ee"><b>Early entry: '+esc(a.kind)+(a.today?' <span class="eetd">TODAY</span>':'')+'</b>'+f2(a.price)+' <span class="st">('+pc(a.from_price)+' from here)</span><br><span class="st">'+esc(a.note||'')+'</span></div>';});
       if(!(d.aggressive||[]).length&&d.status!=='extended'&&d.days_since_breakout==null)h+='<div class="ee"><b>Early entry</b><span class="st">none set up today</span></div>';
@@ -337,12 +380,13 @@
       body.className='';body.innerHTML=h;body.setAttribute('data-sym',d.sym);
       if(NAV&&NAV.syms[NAV.i]!==d.sym){NAV=null;paintNav();}   // opened some other way (watchlist browse, quote box): no table arrows
       lastW=width();
-      var sv=body.querySelector('svg.chart');if(sv&&window.BWXH){if(d.base&&d.base.buy_max)sv.setAttribute('data-buymax',d.base.buy_max);BWXH.attach(sv,frameOf(d,'d',lastW));}
+      var sv=body.querySelector('svg.chart');if(sv&&window.BWXH){if(d.base&&d.base.buy_max)sv.setAttribute('data-buymax',d.base.buy_max);BWXH.attach(sv,frameOf(d,'d',lastW),d.sym+'|d');}
       wireTabs(body,d);
       if(HOOK.render)try{HOOK.render(d);}catch(e){}
       try{window.dispatchEvent(new CustomEvent('bw-chart',{detail:d}));}catch(e){}
       live(d);
       deepen(d);
+      qbook().then(function(b){var f=b[d.sym]?BWA.trailing(b[d.sym]):[];d.__fund=f.length?f:null;if(body.getAttribute('data-sym')===d.sym&&REDRAW)REDRAW();});
       growth(d);
       industry(d);
   }
@@ -397,14 +441,14 @@
     var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
     e.preventDefault();navGo(e.shiftKey?-1:1);},true);
   // Phone (Todd, Dec 18, 2026): thumb swipe left = next, right = back, through the same table; stops at the ends.
-  // A quick flick anywhere counts, the chart included; press-hold-drag on the chart stays the crosshair.
+  // A quick flick anywhere counts, the chart included; press-hold-drag stays the crosshair, and so does any drag while it is on.
   var mdl=document.getElementById('modal'),nsw=null;
   if(mdl){
     mdl.addEventListener('touchstart',function(e){nsw=null;if(!NAV||e.touches.length!==1)return;var el=e.target;
       if(el.closest&&el.closest('.tabsw,.wlmenu,.alpanel,input,textarea,.tblwrap,.mnav'))return;
-      var t=e.touches[0];nsw={x:t.clientX,y:t.clientY,t:Date.now(),chart:!!(el.closest&&el.closest('svg.chart'))};},{passive:true});
+      var t=e.touches[0];nsw={x:t.clientX,y:t.clientY,t:Date.now(),chart:!!(el.closest&&el.closest('svg.chart')),xh:!!(el.closest&&el.closest('svg.xhon'))};},{passive:true});
     mdl.addEventListener('touchend',function(e){var s=nsw;nsw=null;if(!s||!NAV||!e.changedTouches.length)return;var t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
-      if(s.chart&&Date.now()-s.t>280)return;
+      if(s.chart&&(s.xh||Date.now()-s.t>280))return;
       if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy)*1.5)navGo(dx<0?1:-1);},{passive:true});
   }
   // The phone's Back button closes the chart, same as the X (Todd, Dec 24, 2026). The open pop-up owns exactly one
@@ -415,7 +459,7 @@
   function marked(){return !!(history.state&&history.state.bwpop);}
   function mark(h){try{history[marked()?'replaceState':'pushState']({bwpop:1},'',h);}catch(e){}}
   function isOpen(){return scrim.classList.contains('on');}
-  function shut(){if(!isOpen())return;NAV=null;paintNav();scrim.classList.remove('on');if(HOOK.closed)try{HOOK.closed();}catch(e){}}
+  function shut(){if(!isOpen())return;if(window.BWXH)BWXH.off();NAV=null;paintNav();scrim.classList.remove('on');if(HOOK.closed)try{HOOK.closed();}catch(e){}}
   function hide(){if(!isOpen())return;shut();
     if(marked())history.back();
     else if(POPHASH.test(location.hash))history.replaceState(null,'',location.pathname+location.search);}

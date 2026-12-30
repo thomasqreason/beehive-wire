@@ -1,11 +1,11 @@
 <style>
   :root{color-scheme:light;
     --bg:#fff;--ink:#000;--mut:#666;--rule:#000;--soft:#e6e6e6;--card:#f6f6f3;
-    --chart-bg:#fff;--grid:#ddd;--up:#2457c5;--dn:#d63384;--ma21:#1f9d55;--ma50:#d62828;--ma200:#333;--avgv:#d62828;--rs:#2457c5;
+    --chart-bg:#fff;--grid:#ddd;--up:#2457c5;--dn:#d63384;--ma21:#1f9d55;--ma50:#d62828;--ma200:#333;--avgv:#d62828;--rs:#2457c5;--eps:#7b3fc4;--sales:#0b7f8a;
     --zone:rgba(31,157,85,.13);--pivot:#1f9d55;--pos:#177245;--neg:#b3261e;--tag:#000;--tagink:#fff;--coral:#d9532f;--early:#c77700}
   html[data-theme="dark"]{color-scheme:dark;
     --bg:#12161b;--ink:#f2efe9;--mut:#99a3ad;--rule:#f2efe9;--soft:#39434f;--card:#1b212a;
-    --chart-bg:#161b22;--grid:#2a323c;--up:#6aa0ff;--dn:#ff6aa8;--ma21:#3ccf7a;--ma50:#ff6b6b;--ma200:#c9d1d9;--avgv:#ff6b6b;--rs:#6aa0ff;
+    --chart-bg:#161b22;--grid:#2a323c;--up:#6aa0ff;--dn:#ff6aa8;--ma21:#3ccf7a;--ma50:#ff6b6b;--ma200:#c9d1d9;--avgv:#ff6b6b;--rs:#6aa0ff;--eps:#c4a1ff;--sales:#35c9d6;
     --zone:rgba(60,207,122,.16);--pivot:#3ccf7a;--pos:#3ccf7a;--neg:#ff6b6b;--tag:#fdb512;--tagink:#12161b;--coral:#ff8a65;--early:#fdb512}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
   body{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.45}
@@ -38,12 +38,25 @@
   .chart{width:100%;height:auto;display:block;border:1px solid var(--soft);margin:6px 0 10px}
   .chart .lbl{font:11px Arial,Helvetica,sans-serif;fill:var(--mut)}
   .chart .lbl.pivot{fill:var(--pivot);font-weight:700}
-  .chart{touch-action:pan-y;cursor:crosshair}
+  .chart{touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
   .chart .xh line{stroke:var(--ink);stroke-width:.8;stroke-dasharray:3 3;opacity:.7}
-  .chart .xh rect.box{fill:var(--card);stroke:var(--soft);opacity:.96}
-  .chart .xh text{font:11.5px Arial,Helvetica,sans-serif;fill:var(--ink)}
-  .chart .xh text .k{fill:var(--mut);font-size:9.5px;letter-spacing:.1em}
-  .chart .xh text .pos{fill:var(--pos)} .chart .xh text .neg{fill:var(--neg)}
+  .chart .xh rect.ptag{fill:var(--ink)}
+  .chart .xh text.ptxt{font:700 11.5px Arial,Helvetica,sans-serif;fill:var(--bg)}
+  .chart .fcap{font-weight:700;font-size:12px}
+  .chart .fcap .fe{fill:var(--eps)} .chart .fcap .fs{fill:var(--sales)}
+  /* The crosshair's read-out (markets_crosshair.html): over the quote lines above the chart, never on the chart. */
+  .xhr{position:fixed;z-index:70;display:none;flex-wrap:wrap;align-content:flex-start;gap:2px 20px;box-sizing:border-box;padding:2px 4px 3px 0;background:var(--bg);color:var(--ink);border-bottom:2px solid var(--tag);font:14px/1.4 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+  .xhr span{white-space:nowrap}
+  .xhr i{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--mut);margin:0 4px 0 6px}
+  .xhr span i:first-child{margin-left:0}
+  .xhr .pos{color:var(--pos)} .xhr .neg{color:var(--neg)}
+  /* The key to the chart's lines */
+  .ckey{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;margin:0 0 10px;font-size:12px;color:var(--mut)}
+  .ck{display:inline-flex;align-items:center;gap:6px}
+  .ck i{display:inline-block;width:18px;height:0}
+  .ckb{font:700 12px/1 Arial,sans-serif;border:1px solid var(--soft);background:var(--bg);color:var(--ink);padding:8px 10px;cursor:pointer}
+  .ckt{display:none;flex-basis:100%}
+  @media (any-pointer:coarse){.ckt{display:block}}
   .chart .xh circle{fill:var(--ink)}
   .chart .lbl.rsl{fill:var(--rs);font-weight:700}
   .chart .lbl.early{fill:var(--early);font-weight:700}

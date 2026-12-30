@@ -432,5 +432,62 @@
     return den > 0 ? Math.round(1000 * num / den) / 10 : null;
   }
 
-  root.BWA = { analyze: analyze, earlyEntries: earlyEntries, rsScore: rsScore, rsRank: rsRank, angle: angle, accDist: accDist };
+  // Twelve-month sales and earnings per share for the EPS + Sales strip under the chart (Dec 29, 2026), from one
+  // quarters.json record: [{t: ms, e, s}] oldest first. The quarters give a figure at each quarter's end (a missing
+  // year-ago quarter is worked back from the change column); the fiscal years carry it further back.
+  function trailing(rec) {
+    var DAY = 864e5, ms = function (d) { return Date.parse(d + "T12:00:00Z"); };
+    function near(a, t, n) { for (var i = 0; i < a.length; i++) if (Math.abs(a[i].t - t) <= n * DAY) return a[i]; return null; }
+    function back(v, ch) { return v != null && typeof ch === "number" && ch > -99 ? v / (1 + ch / 100) : null; }
+    // A whole split ratio between two readings of the same earnings, or 1.
+    function split(a, b) { if (!(a > 0.2 && b > 0.2)) return 1; var r = a / b, k = r >= 1 ? Math.round(r * 2) / 2 : 1 / (Math.round(2 / r) / 2); return k !== 1 && Math.abs(r / k - 1) < 0.06 && (r > 1.4 || r < 0.7) ? k : 1; }
+    var q = (rec && rec.q || []).map(function (r) { return { t: ms(r[0]), e: r[1], s: r[3], ec: r[2], sc: r[4] }; }).sort(function (a, b) { return b.t - a.t; });
+    q.slice().forEach(function (r) {
+      var t0 = r.t - 365 * DAY, o = near(q, t0, 20), e = back(r.e, r.ec), s = back(r.s, r.sc);
+      if (!o) { if (e != null || s != null) q.push({ t: t0, e: e, s: s, ec: null, sc: null }); return; }
+      if (o.e == null) o.e = e; if (o.s == null) o.s = s;
+      if (e != null && o.e != null) { var k = split(o.e, e); if (k !== 1) o.e /= k; }
+    });
+    q.sort(function (a, b) { return b.t - a.t; });
+    var out = [];
+    for (var i = 0; i + 3 < q.length; i++) {
+      var w = q.slice(i, i + 4), span = (w[0].t - w[3].t) / DAY;
+      if (span < 245 || span > 300) continue;
+      var add = function (k) { return w.every(function (x) { return x[k] != null; }) ? w.reduce(function (a, x) { return a + x[k]; }, 0) : null; };
+      var p = { t: w[0].t, e: add("e"), s: add("s") };
+      if (p.e != null || p.s != null) out.push(p);
+    }
+    var f = 1;
+    (rec && rec.y || []).forEach(function (y) {
+      var t = ms(y[0]), o = near(out, t, 20);
+      if (o && o.e != null && y[1] != null && f === 1) f = split(y[1], o.e);
+      var e = y[1] == null ? null : y[1] / f;
+      if (!o) { if (e != null || y[3] != null) out.push({ t: t, e: e, s: y[3] }); }
+      else { if (o.e == null) o.e = e; if (o.s == null) o.s = y[3]; }
+    });
+    return out.sort(function (a, b) { return a.t - b.t; });
+  }
+  // The strip's per-bar arrays: fe/fs = the last twelve-month figure at each bar, fey/fsy = its change on a year
+  // earlier (percent), fle/fls = the line between figures (even growth between two; none while earnings are at or
+  // under zero), fdot = bars where a new figure lands.
+  function strip(pts, dates) {
+    var DAY = 864e5, o = { fe: [], fs: [], fey: [], fsy: [], fle: [], fls: [], fdot: [] };
+    function one(k, val, yoy, line) {
+      var p = pts.filter(function (x) { return x[k] != null; }), j = -1;
+      dates.forEach(function (d) {
+        var t = Date.parse(d.slice(0, 10) + "T12:00:00Z"), was = j; while (j + 1 < p.length && p[j + 1].t <= t) j++;
+        if (j < 0) { o[val].push(null); o[yoy].push(null); o[line].push(null); if (k === "s") o.fdot.push(0); return; }
+        var a = p[j], b = p[j + 1], y = null, i;
+        for (i = 0; i < j; i++) if (Math.abs(a.t - p[i].t - 365 * DAY) <= 20 * DAY) y = p[i];
+        o[val].push(a[k]); o[yoy].push(y && y[k] > 0 ? (a[k] / y[k] - 1) * 100 : null);
+        var gap = b ? b.t - a.t : 0;
+        o[line].push(a[k] <= 0 ? null : !b ? a[k] : b[k] <= 0 || gap > 400 * DAY ? null : a[k] * Math.pow(b[k] / a[k], (t - a.t) / gap));
+        if (k === "s") o.fdot.push(j !== was && was >= 0 ? 1 : 0);
+      });
+    }
+    one("e", "fe", "fey", "fle"); one("s", "fs", "fsy", "fls");
+    return o;
+  }
+
+  root.BWA = { trailing: trailing, strip: strip, analyze: analyze, earlyEntries: earlyEntries, rsScore: rsScore, rsRank: rsRank, angle: angle, accDist: accDist };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -182,9 +182,9 @@
   if(modal){
     modal.addEventListener('touchstart',function(e){sw=null;if(!LM||e.touches.length!==1)return;var el=e.target;
       if(el.closest&&el.closest('.tabsw,.wlmenu,.alpanel,input,textarea,.tblwrap'))return;
-      var t=e.touches[0];sw={x:t.clientX,y:t.clientY,t:Date.now(),chart:!!(el.closest&&el.closest('svg.chart'))};},{passive:true});
+      var t=e.touches[0];sw={x:t.clientX,y:t.clientY,t:Date.now(),chart:!!(el.closest&&el.closest('svg.chart')),xh:!!(el.closest&&el.closest('svg.xhon'))};},{passive:true});
     modal.addEventListener('touchend',function(e){var s=sw;sw=null;if(!s||!LM||!e.changedTouches.length)return;var t=e.changedTouches[0],dx=t.clientX-s.x,dy=t.clientY-s.y;
-      if(s.chart&&Date.now()-s.t>280)return;              // press, hold and drag on a chart is the crosshair
+      if(s.chart&&(s.xh||Date.now()-s.t>280))return;              // press, hold and drag on a chart is the crosshair
       if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);},{passive:true});
   }
 

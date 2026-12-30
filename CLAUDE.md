@@ -55,6 +55,15 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
   `python tests/test_trendlines.py`. KEYS Dec 2026 is the model case (near Dec 9-11, breaking Dec 14, just broke Dec 15-16).
 - Volume is never a condition here either. Thresholds live in markets.yaml `trendlines`.
 
+## Crosshair and the EPS + Sales strip (Dec 29, 2026)
+
+- Nothing the crosshair says may sit on the chart (Todd). The read-out takes the place of the At close / After hours
+  lines, or sits just above the chart when those are scrolled off. Touch: tap = on, drag = move, tap = off; hold-and-drag works.
+- Every line on the pop-up chart is named in the key under it (`key()` in markets_popup.html). A new line needs a key entry.
+- EPS and sales are trailing twelve months from quarters.json (`BWA.trailing`, `BWA.strip`), in their own panel under the
+  volume, each on its own log scale. Test: `node tests/test_trailing.js`.
+- Check chart changes at phone portrait, phone landscape and desktop before pushing (Todd: "work on each type of device").
+
 ## Industry groups and accumulation/distribution (Dec 29, 2026)
 
 - The chart pop-up's Industry button reads `site/markets/industry.json`, built at render by `markets.py industry_book()` from
