@@ -12791,5 +12791,71 @@
 "day": 63,
 "pass": 3,
 "no": "63.3"
+},
+{
+"kind": "movers",
+"date": "2026-12-30",
+"at": "2026-12-30T15:51:52+00:00",
+"href": "movers/2026-12-30-0851.html",
+"syms": [
+"BB",
+"IONQ",
+"S",
+"RBRK",
+"KODK",
+"YOU",
+"RPD",
+"OKTA",
+"AVPT",
+"NTSK",
+"RSKD",
+"CRWD",
+"CMBT",
+"TENB",
+"PANW",
+"CVLT",
+"NET",
+"IQMX",
+"PLTR",
+"SAIL"
+],
+"heads": [
+"BB +12.9% on 6.4x volume, new 52-week high",
+"IONQ +4.1% on 4.4x volume, big move on the day",
+"S +11.8% on 4.4x volume, new 52-week high",
+"RBRK +10.9% on 4.0x volume, new 52-week high",
+"KODK +2.7% on 3.5x volume, extended",
+"YOU +2.4% on 3.0x volume, in base",
+"RPD +9.1% on 2.6x volume, new 52-week high",
+"OKTA +8.4% on 2.5x volume, breakout past buy point, already extended",
+"AVPT +10.5% on 2.4x volume, new 52-week high",
+"NTSK +6.7% on 2.2x volume, new 52-week high"
+],
+"extra": "20 qualifiers",
+"live": true,
+"day": 63,
+"pass": 4,
+"no": "63.4"
+},
+{
+"kind": "open",
+"date": "2026-12-30",
+"at": "2026-12-30T15:59:22+00:00",
+"href": "2026-12-30.html#pass-open",
+"syms": [
+"PLTR",
+"V",
+"SBUX"
+],
+"heads": [
+"Palantir Rises 2.6% Near Its High After 95.9% Revenue Jump",
+"Visa Holds Within 0.5% Of Its 52-Week High In Quiet Trade",
+"Starbucks Edges Up As It Targets $11 Billion Afternoon Market"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 63,
+"pass": 5,
+"no": "63.5"
 }
 ]
