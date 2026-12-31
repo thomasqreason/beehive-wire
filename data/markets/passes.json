@@ -13126,5 +13126,46 @@
 "day": 64,
 "pass": 5,
 "no": "64.5"
+},
+{
+"kind": "movers",
+"date": "2026-12-31",
+"at": "2026-12-31T20:03:36+00:00",
+"href": "movers/2026-12-31-1303.html",
+"syms": [
+"RBRK",
+"FCX",
+"HBM",
+"CEF"
+],
+"heads": [
+"RBRK +1.4% on 1.8x volume, new 52-week high"
+],
+"extra": "1 qualifiers",
+"live": true,
+"day": 64,
+"pass": 6,
+"no": "64.6"
+},
+{
+"kind": "midday",
+"date": "2026-12-31",
+"at": "2026-12-31T20:10:54+00:00",
+"href": "2026-12-31.html#pass-midday",
+"syms": [
+"ANET",
+"CLF",
+"DUOL"
+],
+"heads": [
+"Arista Networks Dips 2% As It Closes Out A 74% Year",
+"Cleveland-Cliffs Gives Back 4% After CEO's Son Named To Top Job",
+"Duolingo Edges Higher On Light Trade After 50% Six-Month Climb"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 64,
+"pass": 7,
+"no": "64.7"
 }
 ]
