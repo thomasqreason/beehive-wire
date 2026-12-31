@@ -13026,5 +13026,45 @@
 "day": 64,
 "pass": 2,
 "no": "64.2"
+},
+{
+"kind": "movers",
+"date": "2026-12-31",
+"at": "2026-12-31T14:51:22+00:00",
+"href": "movers/2026-12-31-0751.html",
+"syms": [
+"RBRK",
+"BB",
+"AGLT",
+"CVLT",
+"ZIM",
+"FCX",
+"SCCO",
+"SLV",
+"HBM",
+"MSTR",
+"ERO",
+"BILI",
+"RIO",
+"PSLV",
+"BMNR",
+"CRCL",
+"ASST",
+"COIN",
+"AG",
+"TECK"
+],
+"heads": [
+"RBRK +2.6% on 6.5x volume, new 52-week high",
+"BB +2.0% on 6.3x volume, new 52-week high",
+"AGLT +3.5% on 2.8x volume, extended",
+"CVLT +1.5% on 1.7x volume, new 52-week high",
+"ZIM +1.2% on 1.6x volume, new 52-week high"
+],
+"extra": "5 qualifiers",
+"live": true,
+"day": 64,
+"pass": 3,
+"no": "64.3"
 }
 ]
