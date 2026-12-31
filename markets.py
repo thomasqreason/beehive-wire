@@ -1288,7 +1288,7 @@ def render_site(site_cfg: dict | None = None) -> int:
         (SITE / "series").mkdir(exist_ok=True)
         for f in SERIES_DIR.glob("*.json"):
             shutil.copy2(f, SITE / "series" / f.name)
-    for name in ("rs_dist.json", "screen.json", "early.json", "trendlines.json", "quarters.json"):
+    for name in ("rs_dist.json", "screen.json", "early.json", "trendlines.json", "quarters.json", "companies.json"):
         if (DATA / name).is_file():
             import shutil
             shutil.copy2(DATA / name, SITE / name)

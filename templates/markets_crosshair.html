@@ -46,7 +46,7 @@ window.BWXH=(function(){
   // Where the read-out goes. It is fixed to the screen, so nothing on the page moves when it comes and goes.
   function place(){
     if(!ACT||!bar)return;if(!ACT.svg.isConnected)return off();
-    var r=ACT.svg.getBoundingClientRect(),m=ACT.svg.closest('.modal'),h2=m&&m.querySelector('h2'),tb=m&&m.querySelector('.tabs');
+    var r=ACT.svg.getBoundingClientRect(),m=ACT.svg.closest('.modal'),h2=m&&(m.querySelector('.co:not([hidden])')||m.querySelector('h2')),tb=m&&m.querySelector('.tabs');
     bar.style.left=r.left+'px';bar.style.width=r.width+'px';bar.style.minHeight='0';
     var top=null;if(h2&&tb){var a=h2.getBoundingClientRect().bottom,b=tb.getBoundingClientRect().top;if(a>=0&&b>a){top=a;bar.style.minHeight=(b-a-2)+'px';}}
     if(top==null)top=Math.max(0,r.top-bar.offsetHeight);

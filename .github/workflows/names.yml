@@ -2,7 +2,7 @@ name: names
 
 # Industry labels for the chart pop-up's Industry button (Dec 29, 2026). Yahoo refuses company lookups made right after a
 # pass's bulk price download, so they run here at night on a fresh connection. Free: no Claude call. It only commits
-# data/markets/names.json; the next desk pass or edition puts it on the site. Nothing missing = done in seconds.
+# data/markets/names.json and companies.json (websites and short interest, companies.py); the next desk pass or edition puts it on the site. Nothing missing = done in seconds.
 
 on:
   schedule:
@@ -19,7 +19,7 @@ concurrency:
 jobs:
   names:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,11 +31,16 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python markets.py names
+      - name: Websites and short interest
+        if: always()
+        run: python companies.py
       - name: Commit the labels
+        if: always()
         run: |
           git config user.name "beehive-wire-bot"
           git config user.email "beehive-wire-bot@users.noreply.github.com"
           git add data/markets/names.json
+          [ -f data/markets/companies.json ] && git add data/markets/companies.json
           if ! git diff --cached --quiet; then
             git commit -m "names: $(date -u +'%Y-%m-%d %H:%M UTC')"
             git pull --rebase -X theirs --autostash origin main

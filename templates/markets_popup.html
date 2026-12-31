@@ -338,6 +338,23 @@
   function adOf(d){var s=d.series;if(!s||!s.c||!s.l||!window.BWA||!BWA.accDist)return null;var n=s.c.length;if(s.d[n-1]===etDate()&&marketOpen())n--;return BWA.accDist(s.h,s.l,s.c,s.v,n);}
   function adFact(d){var x=adOf(d),g=adGrade(x);return '<div><b>Accum / distrib</b>'+(g?adCell(x)+' <span class="st">'+ADW[g]+', 13 weeks</span>':'<span class="st">needs 13 weeks of trading</span>')+'</div>';}
   function volText(d){var s=d.series||{},v=s.v&&s.v[s.v.length-1];return v==null?'&ndash;':vshort(v)+(d.vol_ratio==null?'':' <span class="st">('+Number(d.vol_ratio).toFixed(1)+'x the 50-day average)</span>');}
+  // The line under the name (Todd, Dec 31, 2026): the company's own website and its short interest in days to cover
+  // (companies.py, refreshed at night; the exchanges publish the figure twice a month). The rest is in the facts below.
+  var COS=null;
+  function cbook(){return COS||(COS=fetch(MBASE+'companies.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():{};}).catch(function(){COS=null;return {};}));}
+  function company(d){
+    cbook().then(function(b){
+      var co=body.querySelector('.co');if(!co||body.getAttribute('data-sym')!==d.sym)return;
+      var r=b[d.sym]||{},h='',site=/^https?:\/\//.test(r.w||'')?r.w:null,days=r.dc==null?'':Number(r.dc).toFixed(1)+(Number(r.dc)===1?' day':' days')+' to cover';
+      if(site)h+='<a href="'+esc(site)+'" target="_blank" rel="noopener noreferrer">'+esc(site.replace(/^https?:\/\/(www\.)?/,'').replace(/[\/:?#].*$/,''))+' &#8599;</a>';
+      if(days)h+='<span>Short interest: <b>'+days+'</b></span>';
+      if(!h){co.hidden=true;return;}co.innerHTML=h;
+      var fx=body.querySelector('.facts');if(!days||!fx)return;
+      var ch=r.sp?(r.ss/r.sp-1)*100:null,el=document.createElement('div');
+      el.innerHTML='<b>Short interest</b>'+days+'<br><span class="st">'+vshort(r.ss)+' shares short'+(r.pf!=null?', '+r.pf+'% of the float':'')+(ch!=null?'; '+pc(ch)+' in a month':'')+(r.d?'; as of '+MONS[+r.d.slice(5,7)-1]+' '+(+r.d.slice(8,10)):'')+'</span>';
+      fx.appendChild(el);
+    });
+  }
   // The Industry button under the chart: the group's rank among all groups (median RS), this stock's place in it, and
   // the group's ten strongest by RS. A ticker in the table opens its chart; the arrows then step through the ten.
   var IND=null;
@@ -366,7 +383,7 @@
   function vsbp(p,bp){if(!bp||p==null)return '<span class="st">no base</span>';var v=(p/bp-1)*100;return '<span class="'+cls(v)+'">'+pc(v)+'</span>';}
   function render(d){
       var b=d.base||{},h='<div class="kick"><span class="st">'+esc(STATUS[d.status]||d.status||'')+'</span>'+esc(d.industry||'')+'</div>';
-      h+='<h2>'+esc(d.sym)+(d.name?' <span class="nm">&middot; '+esc(d.name)+'</span>':'')+' <span class="px">'+f2(d.close)+'</span> <span class="pchg '+cls(d.chg)+'" style="font-size:16px">'+(d.chg>=0?'+':'')+f2(d.chg)+' ('+pc(d.chg_pct)+')</span></h2>';
+      h+='<h2>'+esc(d.sym)+(d.name?' <span class="nm">&middot; '+esc(d.name)+'</span>':'')+' <span class="px">'+f2(d.close)+'</span> <span class="pchg '+cls(d.chg)+'" style="font-size:16px">'+(d.chg>=0?'+':'')+f2(d.chg)+' ('+pc(d.chg_pct)+')</span></h2><div class="co"></div>';
       h+='<div class="sub">'+esc(d.angle||'')+' &middot; prices through '+esc(d.date)+'</div>'+tabs(d)+chart(d,'d')+'<div class="ckey">'+key(d,'d')+'</div><div class="ind" hidden></div><div class="qtr" hidden></div>';
       h+='<div class="facts">';
       (d.aggressive||[]).forEach(function(a){if(a)h+='<div class="ee"><b>Early entry: '+esc(a.kind)+(a.today?' <span class="eetd">TODAY</span>':'')+'</b>'+f2(a.price)+' <span class="st">('+pc(a.from_price)+' from here)</span><br><span class="st">'+esc(a.note||'')+'</span></div>';});
@@ -388,6 +405,7 @@
       deepen(d);
       qbook().then(function(b){var f=b[d.sym]?BWA.trailing(b[d.sym]):[];d.__fund=f.length?f:null;if(body.getAttribute('data-sym')===d.sym&&REDRAW)REDRAW();});
       growth(d);
+      company(d);
       industry(d);
   }
   // Live price from the quote relay (markets.yaml desk.quote_relay). The pass price stays if it fails.
@@ -412,7 +430,7 @@
       try{earnFromQuote(d,q);}catch(e){}
       var r=q.regular,x=q.extended,h=body.querySelector('h2'),el=document.createElement('div');el.className='lquote';
       el.innerHTML=line(q.live?'Live':'At close',r.price,r.chg,r.chgPct,r.time,q.live?'on':'')+(x&&SESSION[x.session]?line(SESSION[x.session],x.price,x.chg,x.chgPct,x.time,'on'):'');
-      if(h){h.parentNode.insertBefore(el,h.nextSibling);
+      if(h){var co=body.querySelector('.co')||h;co.parentNode.insertBefore(el,co.nextSibling);
         var top=x||r,px=h.querySelector('.px'),pg=h.querySelector('.pchg');   // the headline shows the freshest price
         if(px)px.textContent=f2(top.price);
         if(pg){pg.className='pchg '+cls(top.chg);pg.textContent=(top.chg>=0?'+':'')+f2(top.chg)+' ('+pc(top.chgPct)+')';}}

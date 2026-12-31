@@ -64,6 +64,12 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
   volume, each on its own log scale. Test: `node tests/test_trailing.js`.
 - Check chart changes at phone portrait, phone landscape and desktop before pushing (Todd: "work on each type of device").
 
+## Company website and short interest (Dec 31, 2026)
+
+- The line under the name on the chart pop-up. `companies.py` reads both from Yahoo's company record at night (names.yml) into
+  `data/markets/companies.json`; each name is refreshed every four days (the exchanges publish short interest twice a month).
+  A typed ticker outside the saved names shows neither. Test: `python tests/test_companies.py`.
+
 ## Industry groups and accumulation/distribution (Dec 29, 2026)
 
 - The chart pop-up's Industry button reads `site/markets/industry.json`, built at render by `markets.py industry_book()` from
