@@ -68,6 +68,7 @@ Use the `set_session_title` tool when it is available. Rename again if the sessi
 
 - The line under the name on the chart pop-up. `companies.py` reads both from Yahoo's company record at night (names.yml) into
   `data/markets/companies.json`; each name is refreshed every four days (the exchanges publish short interest twice a month).
+  First full run Dec 31, 2026: 1,889 names in about 9 minutes. A names.yml run only commits data; the next pass or push shows it.
   A typed ticker outside the saved names shows neither. Test: `python tests/test_companies.py`.
 
 ## Industry groups and accumulation/distribution (Dec 29, 2026)
