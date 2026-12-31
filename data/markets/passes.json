@@ -12954,5 +12954,77 @@
 "day": 63,
 "pass": 9,
 "no": "63.9"
+},
+{
+"kind": "premarket",
+"date": "2026-12-31",
+"at": "2026-12-31T13:56:13+00:00",
+"href": "2026-12-31.html#premarket",
+"syms": [
+"FCX",
+"HBM",
+"ASST",
+"ERO",
+"MSTR",
+"SCCO",
+"BMNR",
+"TECK",
+"SLV",
+"PSLV",
+"RBRK",
+"CAI",
+"BHP",
+"CRCL",
+"COIN",
+"CVLT",
+"LBRT",
+"SM",
+"FSLY",
+"VET",
+"NLY",
+"BXSL",
+"STWD",
+"HLIO"
+],
+"heads": [
+"FCX +10.7% premarket, no base",
+"HBM +10.0% premarket, no base",
+"ASST +6.7% premarket, no base",
+"ERO +6.5% premarket, no base",
+"MSTR +6.2% premarket, no base",
+"SCCO +5.9% premarket, no base",
+"BMNR +5.5% premarket, no base",
+"TECK +5.4% premarket, no base",
+"SLV +5.2% premarket, no base",
+"PSLV +5.0% premarket, no base",
+"RBRK +4.8% premarket, extended",
+"CAI +4.5% premarket, no base"
+],
+"extra": "30 movers",
+"live": false,
+"day": 64,
+"pass": 1,
+"no": "64.1"
+},
+{
+"kind": "premarket",
+"date": "2026-12-31",
+"at": "2026-12-31T13:58:45+00:00",
+"href": "2026-12-31.html#pass-premarket",
+"syms": [
+"FCX",
+"MSTR",
+"SLV"
+],
+"heads": [
+"Freeport-McMoRan Jumps 10.6% Premarket Amid Copper Tariff Headlines",
+"Strategy Gains 6.1% Premarket, Still Down 58.9% For The Year",
+"Silver ETF Jumps 5.2% Premarket At End Of Worst Year Since 1981"
+],
+"extra": "Confirmed uptrend",
+"live": false,
+"day": 64,
+"pass": 2,
+"no": "64.2"
 }
 ]
