@@ -24,6 +24,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import zlib
 from datetime import datetime, timezone
 from pathlib import Path
@@ -56,6 +57,34 @@ def _jwk_to_pem(jwk: dict) -> bytes:
         serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo)
 
 
+PUBKEY_CACHE = Path(__file__).resolve().parent / "data" / "markets" / "gate_pub.json"
+
+
+def _relay_jwk(requests, relay: str, log) -> dict:
+    """The relay's public key: four tries, then the last one a build saw. One failed fetch on Dec 31, 2026
+    published the desk locked for everyone for three hours. The key is public, so keeping a copy is safe."""
+    err = None
+    for wait in (0, 5, 15, 30):
+        time.sleep(wait)
+        try:
+            r = requests.get(relay + "/gate/pubkey", timeout=15)
+            r.raise_for_status()
+            jwk = {k: r.json()["jwk"][k] for k in ("kty", "n", "e")}
+            text = json.dumps({"relay": relay, "jwk": jwk}, indent=1) + "\n"
+            if not PUBKEY_CACHE.exists() or PUBKEY_CACHE.read_text(encoding="utf-8") != text:
+                PUBKEY_CACHE.parent.mkdir(parents=True, exist_ok=True)
+                PUBKEY_CACHE.write_text(text, encoding="utf-8")
+            return jwk
+        except Exception as e:  # noqa: BLE001
+            err = e
+    if PUBKEY_CACHE.exists():
+        saved = json.loads(PUBKEY_CACHE.read_text(encoding="utf-8"))
+        if saved.get("relay") == relay:
+            log(f"market desk gate: relay unreachable ({err}); sealing to the saved public key")
+            return saved["jwk"]
+    raise err
+
+
 def gate_site(cfg: dict, site_dir: Path, site_name: str, log=print) -> int:
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -76,9 +105,7 @@ def gate_site(cfg: dict, site_dir: Path, site_name: str, log=print) -> int:
             import requests
             from cryptography.hazmat.primitives import hashes, serialization
             from cryptography.hazmat.primitives.asymmetric import padding
-            r = requests.get(relay + "/gate/pubkey", timeout=15)
-            r.raise_for_status()
-            jwk = r.json()["jwk"]
+            jwk = _relay_jwk(requests, relay, log)
             pub = serialization.load_pem_public_key(_jwk_to_pem(jwk))
             wrapped = _b64(pub.encrypt(key, padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()), algorithm=hashes.SHA256(), label=None)))
             log(f"market desk gate: build {build} sealed to the relay's key")

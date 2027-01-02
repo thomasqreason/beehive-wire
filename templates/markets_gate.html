@@ -95,13 +95,19 @@
     for (var i = 0; i < G.wraps.length && !raw; i++) {
       try { raw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(G.wraps[i].iv) }, wk, b64(G.wraps[i].ct)); } catch (e) {}
     }
-    if (!raw && GATE && G.wrapped) {          // not a hand code: the relay opens the page's sealed key for an active code
-      try {
-        var r = await fetch(GATE + '/gate/unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, wrapped: G.wrapped }), cache: 'no-store' });
-        if (r.ok) raw = b64((await r.json()).key);
-      } catch (e) {}
+    if (!raw) {          // not a hand code: the relay opens the page's sealed key for an active code
+      // Only the relay's 403 means "bad code". A build without a sealed key, a dropped connection or a relay
+      // error says nothing about the code, so those throw and the saved code is kept (Dec 31, 2026).
+      if (!GATE || !G.wrapped) { if (GATE) throw new Error('relay'); return false; }
+      for (var t = 0; t < 3 && !raw; t++) {
+        if (t) await new Promise(function (ok) { setTimeout(ok, 1500); });
+        var r = null;
+        try { r = await fetch(GATE + '/gate/unlock', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: code, wrapped: G.wrapped }), cache: 'no-store' }); } catch (e) {}
+        if (r && r.status === 403) return false;
+        if (r && r.ok) raw = b64((await r.json()).key);
+      }
+      if (!raw) throw new Error('relay');
     }
-    if (!raw) return false;
     var k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(G.iv) }, k, b64(G.ct));
     var html = await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
@@ -116,7 +122,7 @@
       msg.className = 'msg bad'; msg.textContent = quiet ? 'Your saved code no longer opens the desk. Enter a current one.' : 'That code doesn’t open the desk.';
       try { if (quiet) localStorage.removeItem(KEY); } catch (e) {}
     } catch (e) {
-      msg.className = 'msg bad'; msg.textContent = (!window.crypto || !window.crypto.subtle || !window.DecompressionStream) ? 'This browser is too old to open the desk. Try a current Chrome, Safari or Firefox.' : 'Something went wrong opening the page. Reload and try again.';
+      msg.className = 'msg bad'; msg.textContent = (!window.crypto || !window.crypto.subtle || !window.DecompressionStream) ? 'This browser is too old to open the desk. Try a current Chrome, Safari or Firefox.' : e && e.message === 'relay' ? 'The desk can’t check codes right now. This isn’t a problem with your code. Reload in a few minutes.' : 'Something went wrong opening the page. Reload and try again.';
     }
     go.disabled = false;
   }
