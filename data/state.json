@@ -294,7 +294,8 @@
    "image": null,
    "first_seen": "2027-01-02T13:07:37+00:00",
    "topic": "trump_watch",
-   "headline": "JOHNSON: HISTORY WILL BE KIND TO TRUMP..."
+   "headline": "JOHNSON: HISTORY WILL BE KIND TO TRUMP...",
+   "video": true
   },
   {
    "id": "097ded1f6a",
@@ -756,7 +757,7 @@
    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6OUhDUHFwRWJNYUFMODFseTlkY2xTTWI4SHpLdWlLeDZfVmo4SGg3VFFrenVRM3g2U25KTjQ1dHlER1J5RllIemQzNU1xaDFoTW45OVhFcmxqWm5fVUltLTdhclhMWlBX?oc=5",
    "title": "Jemele Hill Urges Fever to Hire Phil Jackson Style Coach",
    "source": "Peradaban.id",
-   "published": "2027-01-01T21:52:00+00:00",
+   "published": "2027-01-01T21:52:04+00:00",
    "image": null,
    "first_seen": "2027-01-01T23:04:07+00:00",
    "topic": "sports",
@@ -851,7 +852,8 @@
    "first_seen": "2027-01-02T13:07:37+00:00",
    "topic": "weather_disasters",
    "headline": "TORNADOES, A BLIZZARD ALSO SLAM THE STATE...",
-   "under": "949673b041"
+   "under": "949673b041",
+   "video": true
   },
   {
    "id": "99e1c2467e",
@@ -1067,7 +1069,8 @@
    "image": null,
    "first_seen": "2027-01-02T13:07:37+00:00",
    "topic": "weird",
-   "headline": "SECOND JETBLUE SCARE: HYDRAULIC ISSUE FORCES LANDING..."
+   "headline": "SECOND JETBLUE SCARE: HYDRAULIC ISSUE FORCES LANDING...",
+   "video": true
   },
   {
    "id": "f75e24b519",
@@ -1150,7 +1153,8 @@
    "image": "https://i4.ytimg.com/vi/KBHU3Rr911s/hqdefault.jpg",
    "first_seen": "2027-01-02T13:07:37+00:00",
    "topic": "video",
-   "headline": "WATCH: TUCKER ON A CORRUPT SYSTEM, A NEW YEAR..."
+   "headline": "WATCH: TUCKER ON A CORRUPT SYSTEM, A NEW YEAR...",
+   "video": true
   },
   {
    "id": "b3ff106e52",
@@ -1161,7 +1165,8 @@
    "image": "https://i4.ytimg.com/vi/39BOgPIfT8E/hqdefault.jpg",
    "first_seen": "2027-01-02T13:07:37+00:00",
    "topic": "video",
-   "headline": "WATCH: TUCKER'S MESSAGE BEFORE THE NEW YEAR..."
+   "headline": "WATCH: TUCKER'S MESSAGE BEFORE THE NEW YEAR...",
+   "video": true
   },
   {
    "id": "707866bd52",
