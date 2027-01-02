@@ -1505,7 +1505,8 @@ def verify_dates(stories: list[dict], cfg: dict, now: datetime, cache: dict) -> 
 
 
 def drop_stale(stories: list[dict], limit_hours: float, cfg: dict, now: datetime, cache: dict, what: str) -> list[dict]:
-    """The stories whose publisher date is within `limit_hours`, or unknown. Logs every one it drops."""
+    """The stories whose publisher date is within `limit_hours`. An unknown date passes for a direct feed
+    but not for a Google News link. Logs every one it drops."""
     if not stories:
         return stories
     dates = verify_dates(stories, cfg, now, cache)
@@ -1518,6 +1519,12 @@ def drop_stale(stories: list[dict], limit_hours: float, cfg: dict, now: datetime
         if rec.get("v") or is_video_url(it["url"]):
             it["video"] = True
         dt = dates.get(it["id"])
+        if dt is None and "news.google.com" in it["url"]:
+            # Fail closed (Todd, Jan 2, 2027). Google re-stamps old pages as new, so its date alone is worth
+            # nothing: a Sep 14 Supreme Court ruling topped the Jan 2 page on Google's word, KSDK having given none.
+            log(f"UNDATED {what}: {it.get('source')} — {str(it.get('title'))[:70]} — Google News link with no "
+                f"publisher date, dropped (the feed said {it.get('published')})")
+            continue
         age = (now - dt).total_seconds() / 3600 if dt else None
         if age is not None and age > limit_hours:
             log(f"STALE {what}: {it.get('source')} — {str(it.get('title'))[:70]} — the publisher dates it "
