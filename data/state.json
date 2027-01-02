@@ -2,20 +2,58 @@
  "rationed": {
   "mormon_wives": "2026-12-29T23:04:29+00:00"
  },
- "updated": "2027-01-01T23:04:07+00:00",
+ "updated": "2027-01-02T08:09:43+00:00",
  "top": {
-  "id": "2315838c5c",
-  "url": "https://www.dailymail.com/news/article-16406313/JetBlue-plane-carrying-141-people-crash-lands-without-nose-gear-Fort-Lauderdale-passengers-flee-inflatable-slides.html?ns_mchannel=rss&ns_campaign=1490",
-  "title": "JetBlue plane carrying 141 people crash lands without nose gear in Fort Lauderdale as passengers flee down inflatable slides",
-  "source": "Daily Mail",
-  "published": "2027-01-01T22:32:33+00:00",
-  "image": "https://i.dailymail.com/1s/2027/01/01/22/113386361-0-image-a-2_1798842525792.jpg",
-  "first_seen": "2027-01-01T23:04:07+00:00",
-  "topic": "weird",
-  "headline": "JETBLUE JET LOSES NOSE GEAR...",
-  "urgent": false
+  "id": "9b87e94439",
+  "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+  "title": "US, Israel strike Iran in major escalation of 10-month-old war",
+  "source": "Reuters",
+  "published": "2027-01-02T07:58:41+00:00",
+  "topic": "energy",
+  "headline": "US, ISRAEL HIT IRAN AGAIN...",
+  "urgent": true
  },
  "flash": [
+  {
+   "id": "710fbaf8fb",
+   "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+   "title": "Trump says the U.S. has launched new airstrikes against Iran, as Tehran retaliates",
+   "source": "CNBC Top",
+   "published": "2027-01-02T08:03:57+00:00",
+   "topic": "economy",
+   "headline": "TRUMP WARNS OF MORE STRIKES IF IRAN RETALIATES..."
+  },
+  {
+   "id": "2ddba383f4",
+   "url": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+   "title": "What we know about US and Israel's latest strikes on Iran",
+   "source": "BBC World",
+   "published": "2027-01-02T07:48:16+00:00",
+   "topic": "world",
+   "headline": "US DROPS 'MOTHER OF ALL BOMBS' ON IRAN..."
+  },
+  {
+   "id": "489f332c7f",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaGpXZmlheEV0VWFmZjBKR25fSTAxYTlmRmVpZFZnX3VxN1pQUTRMWjMzcV90ckRnZnY2djNjM1AzVG5uTVNOdVpoUVpUekpWT0dZdXd5UC05VHN6SFVWN2s4OG9TRjcxaU11UzFXNzduaVVQT1ZaTlNCdUlybVZCZHctbmcwWjc2LUJXX0dsR2ZLaWxnbHNDcnBwUHYzeGc2YmFtRERtcmRJUERUMlE?oc=5",
+   "title": "Renewed attacks on Iran put fresh upward pressure on oil prices",
+   "source": "Reuters",
+   "published": "2027-01-02T07:51:58+00:00",
+   "topic": "economy",
+   "headline": "OIL PRICES JUMP ON RENEWED IRAN STRIKES..."
+  }
+ ],
+ "items": [
+  {
+   "id": "2315838c5c",
+   "url": "https://www.dailymail.com/news/article-16406313/JetBlue-plane-carrying-141-people-crash-lands-without-nose-gear-Fort-Lauderdale-passengers-flee-inflatable-slides.html?ns_mchannel=rss&ns_campaign=1490",
+   "title": "JetBlue plane carrying 141 people crash lands without nose gear in Fort Lauderdale as passengers flee down inflatable slides",
+   "source": "Daily Mail",
+   "published": "2027-01-01T22:32:33+00:00",
+   "image": "https://i.dailymail.com/1s/2027/01/01/22/113386361-0-image-a-2_1798842525792.jpg",
+   "first_seen": "2027-01-01T23:04:07+00:00",
+   "topic": "weird",
+   "headline": "JETBLUE JET LOSES NOSE GEAR..."
+  },
   {
    "id": "72822c887a",
    "url": "https://www.theamericanconservative.com/iran-war-day-308-trump-says-no-imminent-action-against-iran-but-uk-yanks-regional-diplomats/",
@@ -48,9 +86,7 @@
    "first_seen": "2027-01-01T23:04:07+00:00",
    "topic": "elections",
    "headline": "SUPREME COURT REJECTS TRUMP MAIL-BALLOT LIMITS AHEAD OF MIDTERMS..."
-  }
- ],
- "items": [
+  },
   {
    "id": "a2e4cbb0e9",
    "url": "https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss",
@@ -4519,5 +4555,8 @@
   "40f15f098e": "2027-01-01T23:04:07+00:00",
   "8f9ba97daa": "2027-01-01T23:04:07+00:00"
  },
- "notes": "Top swapped off the stale Anthropic-lawsuit story (past the 16h age limit) to the fresh JetBlue nose-gear emergency landing. Iran/strike reporting is contested and single-sourced against Trump's own 'nothing imminent' line, so it runs as a running-day-counter flash plus a CLAIM:-framed item rather t"
+ "notes": "EXTRA: Clears the bar: a US military strike on another country, confirmed by Reuters, BBC, CBS and CNBC, not single-sourced.",
+ "extra": true,
+ "extra_seq": 1,
+ "last_extra_at": "2027-01-02T08:09:43+00:00"
 }
